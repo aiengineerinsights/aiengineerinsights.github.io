@@ -10,6 +10,7 @@ import ExploreWithAI from "@/components/ExploreWithAI";
 import TableOfContents from "@/components/TableOfContents";
 import ColumnsHeroDiagram from "@/components/ColumnsHeroDiagram";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import GuardrailMapDiagram from "@/components/GuardrailMapDiagram";
 
 const PATH = "/blog/autonomous-ai-agent-guardrails";
 
@@ -354,8 +355,11 @@ const RunawayAutomationPost = () => {
                   Our original pipeline had one path from folder to paid call, with nothing in between. The redesign
                   puts independent gates on that path, so one mistake has to defeat all of them to cost real money. Any
                   one of these seven would have capped our loss. Together they turn an unbounded failure into a
-                  bounded, boring one.
+                  bounded, boring one. Here is the whole picture, with the processing system as one block and
+                  everything we now expect around it:
                 </P>
+
+                <GuardrailMapDiagram />
 
                 <H3 id="idempotent">Layer 1: Make processing idempotent</H3>
                 <P>
