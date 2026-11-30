@@ -29,6 +29,24 @@ const AUTHORS = {
 
 const pages = [
   {
+    path: '/blog/autonomous-ai-agent-guardrails',
+    title: "The $10,000 Folder: Runaway Automation and the Guardrails Autonomous AI Systems Need",
+    seoTitle: "Autonomous AI Agents Need Guardrails: The $10,000 Folder",
+    description:
+      "A working pipeline spent $10,000 on duplicate documents. What runaway automation is, and the budgets, circuit breakers and kill switch autonomous AI needs.",
+    date: '2026-11-30',
+    author: 'poorna',
+    image: '/og-autonomous-ai-agent-guardrails.png',
+    faqs: [
+      { q: "What is runaway automation?", a: "Runaway automation is an autonomous process that keeps executing a costly action at machine speed after a person would have stopped. Nothing is technically broken: every step succeeds, but there is no ceiling on how many times it runs, so one bad input becomes a large bill or a large amount of damage." },
+      { q: "What guardrails do autonomous AI agents need?", a: "At minimum: idempotent actions so repeats are free, a hard spend budget enforced in your own code, a circuit breaker that pauses on unusual volume, human approval for large or irreversible actions, a cost estimate before execution, a tested kill switch, credentials that reach only what the task needs, and alerts on spend and throughput." },
+      { q: "What is a Denial of Wallet attack?", a: "Denial of Wallet is when pay-per-use billing is driven up until the cost becomes the outage. OWASP lists it under unbounded consumption in its top 10 risks for LLM applications, as something an attacker does. A runaway pipeline can do the same thing to you with no attacker involved." },
+      { q: "What is an AI kill switch?", a: "An AI kill switch is a single control that halts an autonomous system quickly, usually a flag the system checks before every costly action. It only counts if it is tested regularly and people know who may use it. The EU AI Act requires a comparable stop mechanism for high-risk AI systems." },
+      { q: "Do LLM providers' spend limits stop runaway costs?", a: "Only partly. OpenAI, Anthropic and Google all offer hard spend limits, but they are monthly, mostly opt-in or tied to an account tier, and enforcement lags usage. They cap the worst month, not a single run, so you still need a budget counter in your own application." },
+      { q: "Do autonomous systems still need a human in the loop?", a: "For the common, cheap and reversible cases, no. For large batches, irreversible actions and anything outside the conditions you tested, yes: the system should pause and ask, with a cost estimate, and a person should approve." },
+    ],
+  },
+  {
     path: '/blog/why-business-teams-resist-ai',
     title: "The 100% Illusion: Why Business Teams Resist AI (and How to Build Systems They'll Trust)",
     seoTitle: "Why Teams Don't Trust AI (and How to Build Systems They Will)",

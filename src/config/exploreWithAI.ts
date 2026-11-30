@@ -23,6 +23,15 @@ export interface ExploreConfig {
 }
 
 export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
+  "/blog/autonomous-ai-agent-guardrails": {
+    topic: "guardrails for autonomous AI systems",
+    questions: [
+      { q: "Which guardrails is our autonomous pipeline missing?", askFor: "what the pipeline does, what each run costs, and what stops it today" },
+      { q: "Design a spend budget and kill switch for our agent", askFor: "the agent's tools, typical cost per run, and who should be able to stop it" },
+      { q: "What is our worst-case cost for a single mistake?", askFor: "the paid services the system calls, their prices, and any limits already set" },
+      { q: "Where should a human approve in our workflow?", askFor: "the actions the system takes and which of them are costly or hard to undo" },
+    ],
+  },
   "/blog/why-business-teams-resist-ai": {
     topic: "getting business teams to trust AI",
     questions: [

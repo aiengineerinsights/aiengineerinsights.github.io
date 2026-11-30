@@ -7,6 +7,11 @@ const SITE = "https://aiengineerinsights.com";
 
 const ALL_POSTS = [
   {
+    slug: "/blog/autonomous-ai-agent-guardrails",
+    title: "The $10,000 Folder: Runaway Automation and the Guardrails Autonomous AI Systems Need",
+    tag: "AI Architecture",
+  },
+  {
     slug: "/blog/why-business-teams-resist-ai",
     title: "The 100% Illusion: Why Business Teams Resist AI (and How to Build Systems They'll Trust)",
     tag: "AI Architecture",
@@ -391,6 +396,7 @@ const CURATED: Record<string, string[]> = {
   "/blog/hermes-agent-vs-openclaw": ["/blog/agent-zero-vs-hermes-agent", "/blog/hermes-agent-alternatives", "/blog/hermes-agent-nous-research-guide"],
   "/blog/claude-code-vs-cursor": ["/blog/what-is-an-agent-harness", "/blog/best-ai-coding-agents", "/blog/claude-code-skills"],
   "/blog/openclaw-alternatives": ["/blog/hermes-agent-vs-openclaw", "/blog/hermes-agent-alternatives", "/blog/agent-zero-vs-hermes-agent"],
+  "/blog/autonomous-ai-agent-guardrails": ["/blog/what-is-an-agent-harness", "/blog/why-business-teams-resist-ai", "/blog/ai-guardrails"],
   "/blog/why-business-teams-resist-ai": ["/blog/fallacies-of-llm-systems", "/blog/conways-law-ai", "/blog/ai-guardrails"],
   "/blog/conways-law-ai": ["/blog/ai-agent-observability", "/blog/llm-routing", "/blog/ai-guardrails"],
   "/blog/fallacies-of-llm-systems": ["/blog/llm-deployment-challenges", "/blog/ai-guardrails", "/blog/rag-evaluation-metrics"],
