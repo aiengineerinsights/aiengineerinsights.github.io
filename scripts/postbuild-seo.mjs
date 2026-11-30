@@ -492,7 +492,7 @@ const posts = [
     seoTitle: 'AI Agent Runtimes Explained (2026)',
     description:
       'AI agent runtimes explained: the production layer (durable state, sandboxed tools, retries, observability, approval gates), the landscape, and how to ship one.',
-    date: '2026-09-25',
+    date: '2026-11-30',
     author: 'poorna',
     image: '/og-agent-runtimes-explained.png',
     faqs: [
@@ -502,6 +502,7 @@ const posts = [
       { q: 'How do you sandbox tool execution for an agent?', a: "Never run model-generated code or shell commands directly on a host that has real credentials or data. Use an isolated execution environment — a microVM (E2B), a container with strict resource/network limits (Modal, Docker), or a managed code-interpreter tool (OpenAI, Bedrock, Vertex) — so a bad or adversarial tool call can't escape its sandbox, exhaust the host, or exfiltrate secrets." },
       { q: 'What should I use to trace and monitor an agent runtime in production?', a: 'Instrument every model call and tool call as a span so you can see the full execution tree, not just the final answer. LangSmith, Langfuse, and Arize Phoenix are the common purpose-built options; several now follow the OpenTelemetry GenAI semantic conventions, so you can also route agent traces into a general-purpose observability stack. Track token usage and cost per span, not just per request, since a single agent turn can trigger many nested calls.' },
       { q: "What's a good default production stack for agent runtimes in 2026?", a: 'For most teams: LangGraph for the agent graph with Postgres-backed checkpointing for durable state, E2B or Modal for sandboxed tool/code execution, Langfuse for tracing and cost observability, and a queue (SQS or Redis) in front of a worker pool for scaling. Move the durability layer to Temporal or Restate once you need cross-service sagas, very long-running workflows (days+), or strict enterprise reliability guarantees that a single framework\'s checkpointer doesn\'t give you.' },
+      { q: 'Does a managed agent runtime like AgentCore actually save on compute cost?', a: "It saves on CPU, not on holding capacity. A November 2026 measurement study found agents on Amazon Bedrock AgentCore spend a median 2.7 seconds waiting on the model per step but compute for only 5-40 milliseconds, and AgentCore doesn't bill CPU during that wait (confirmed on AWS's own pricing page). But each session still reserves a dedicated, isolated microVM for its full life, so the real constraint becomes how many held environments your session quota allows, not your token bill. Closing sessions promptly instead of relying on the default idle timeout cut held environments by 28x in the study's own deployment." },
     ],
   },
   {

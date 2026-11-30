@@ -67,6 +67,10 @@ const faqs = [
     q: "LangGraph vs Temporal: which one do you actually need?",
     a: "They're not really competitors — LangGraph is an agent graph framework with its own checkpointer for durable state; Temporal is a general-purpose durable execution engine with no agent-specific concepts at all. Most teams run LangGraph for the agent's reasoning graph and only reach for Temporal (or Restate) underneath it once they need cross-service sagas, multi-day workflows, or durability guarantees stronger than a single framework's built-in checkpointer.",
   },
+  {
+    q: "Does a managed agent runtime like AgentCore actually save on compute cost?",
+    a: "It saves on CPU, not on holding capacity. A November 2026 measurement study found agents on Amazon Bedrock AgentCore spend a median 2.7 seconds waiting on the model per step but compute for only 5-40 milliseconds, and AgentCore doesn't bill CPU during that wait (confirmed on AWS's own pricing page). But each session still reserves a dedicated, isolated microVM for its full life, so the real constraint becomes how many held environments your session quota allows, not your token bill. Closing sessions promptly instead of relying on the default idle timeout cut held environments by 28x in the study's own deployment.",
+  },
 ];
 
 const AgentRuntimesPost = () => {
@@ -125,11 +129,11 @@ const AgentRuntimesPost = () => {
                     </div>
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      Sep 25, 2026
+                      Updated Nov 30, 2026
                     </div>
                     <div className="flex items-center">
                       <Clock className="h-4 w-4 mr-1" />
-                      16 min read
+                      18 min read
                     </div>
                   </div>
                 </div>
@@ -323,6 +327,48 @@ const AgentRuntimesPost = () => {
               </section>
 
               <section className="mb-6 sm:mb-8">
+                <h2 id="whats-new" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">What changed in agent runtimes (late 2026)</h2>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  Two things moved fast enough in Q4 2026 to update a "landscape" post on: durable execution went from
+                  a LangGraph/Temporal feature to an industry-wide integration layer, and independent measurement
+                  finally showed what "durable" actually costs when an agent sits idle in a managed runtime.
+                </p>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  <strong>Durable execution became a plug-in, not a framework choice.</strong> On November 19, 2026,
+                  Temporal announced its{" "}
+                  <RefLink href="https://temporal.io/blog/temporal-ai-partner-ecosystem">AI Partner Ecosystem</RefLink>,
+                  shipping durable-execution integrations with NVIDIA, Google Cloud, AWS, Cursor, Lovable, MongoDB,
+                  and Baseten — on top of the framework integrations (Google ADK, OpenAI Agents SDK, AWS Strands,
+                  LangGraph) it made generally available on October 30, 2026. The same week, Microsoft shipped a
+                  parallel path: <RefLink href="https://techcommunity.microsoft.com/blog/appsonazureblog/introducing-azure-durable-task-for-langgraph-agents/4574019">Azure Durable Task for LangGraph agents</RefLink>{" "}
+                  (public preview, <code>langchain-azure-compute[durabletask]</code> 0.2.0+) lets an existing{" "}
+                  <code>StateGraph</code> or DeepAgents workflow gain crash recovery and per-tool retry policies via{" "}
+                  <code>attach_durability()</code>, without a rewrite — and Temporal Cloud reached public preview on
+                  Azure the same week. Read together, the two announcements say the same thing: durability is no
+                  longer something you pick a framework for, it's a layer you attach to whichever framework you
+                  already run.
+                </p>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  <strong>Measured data on what a "serverless" agent runtime actually bills for arrived.</strong> A
+                  November 2026 study, <RefLink href="https://arxiv.org/html/2611.26480v1">"Held While Waiting"</RefLink>,
+                  instrumented 3,549 production-style steps on Amazon Bedrock AgentCore and found agents spend a
+                  median 2.7 seconds waiting on the model per step but compute for only 5–40 milliseconds — under
+                  1.5% of step time. AgentCore doesn't bill CPU during that wait, a behavior{" "}
+                  <RefLink href="https://aws.amazon.com/bedrock/agentcore/pricing">AWS's own pricing page</RefLink>{" "}
+                  confirms ("CPU scales to zero during I/O wait"). But the study's point is what CPU billing hides:
+                  each session still reserves a dedicated, isolated microVM for its entire life, so 1,000 concurrent
+                  conversations reserve 1,000 environments to do work that 2–15 processor cores could cover — roughly
+                  70–600 held environments per core actually busy. Their fix needs no platform change: sharing 64
+                  sessions per environment instead of isolating each one held 59x fewer environments for at most 40ms
+                  of added p99 latency against a 2.7s model call, and closing a session promptly instead of leaving it
+                  to the default idle timeout cut held environments by 28x in their deployment. The practical
+                  takeaway for anyone sizing a managed runtime: don't estimate capacity from your session quota or
+                  your token bill — estimate it from how long sessions stay open, and close them the moment a
+                  conversation ends.
+                </p>
+              </section>
+
+              <section className="mb-6 sm:mb-8">
                 <h2 id="faq" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Frequently Asked Questions</h2>
                 {faqs.map((f) => (
                   <div key={f.q} className="mb-4">
@@ -350,6 +396,10 @@ const AgentRuntimesPost = () => {
                   <li>• <RefLink href="https://github.com/e2b-dev/E2B">E2B (GitHub)</RefLink></li>
                   <li>• <RefLink href="https://github.com/modal-labs/modal-examples">Modal examples (GitHub)</RefLink></li>
                   <li>• <RefLink href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">OpenTelemetry GenAI semantic conventions</RefLink></li>
+                  <li>• <RefLink href="https://temporal.io/blog/temporal-ai-partner-ecosystem">Temporal AI Partner Ecosystem announcement (Nov 2026)</RefLink></li>
+                  <li>• <RefLink href="https://techcommunity.microsoft.com/blog/appsonazureblog/introducing-azure-durable-task-for-langgraph-agents/4574019">Azure Durable Task for LangGraph agents (Microsoft, Nov 2026)</RefLink></li>
+                  <li>• <RefLink href="https://arxiv.org/html/2611.26480v1">"Held While Waiting" — agent session resource study (arXiv, Nov 2026)</RefLink></li>
+                  <li>• <RefLink href="https://aws.amazon.com/bedrock/agentcore/pricing">Amazon Bedrock AgentCore pricing documentation</RefLink></li>
                 </ul>
               </section>
             </article>
