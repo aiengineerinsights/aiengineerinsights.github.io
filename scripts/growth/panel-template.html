@@ -1,0 +1,509 @@
+<title>Growth Control Panel</title>
+<style>
+  :root {
+    --bg: #f4f3ef; --panel: #ffffff; --sunk: #ecebe6; --fg: #1b212d; --muted: #5c6575; --line: #d2d5dc;
+    --red: #c0362c; --red-bg: #fbe9e7; --amber: #b7791f; --amber-bg: #fdf3dc; --green: #1f7a4a; --green-bg: #e4f4ea; --grey: #6b7280; --grey-bg: #eceef1;
+    --accent: #2f5fd0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1319; --panel: #171c25; --sunk: #11151c; --fg: #e6eaf2; --muted: #98a2b4; --line: #333b4a;
+      --red: #f08a80; --red-bg: #3a1a18; --amber: #f0c060; --amber-bg: #3a2c10; --green: #6fd09a; --green-bg: #143024; --grey: #9aa3b2; --grey-bg: #232a36;
+      --accent: #8fb0ff; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1319; --panel: #171c25; --sunk: #11151c; --fg: #e6eaf2; --muted: #98a2b4; --line: #333b4a;
+    --red: #f08a80; --red-bg: #3a1a18; --amber: #f0c060; --amber-bg: #3a2c10; --green: #6fd09a; --green-bg: #143024; --grey: #9aa3b2; --grey-bg: #232a36;
+    --accent: #8fb0ff; color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--fg); font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; padding-block: 22px 56px; display: flex; flex-direction: column; gap: 18px; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 1.4rem; margin: 0; line-height: 1.2; }
+  h2 { font-size: 1.05rem; margin: 0; }
+  h3 { font-size: 0.78rem; margin: 0; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .asof { color: var(--muted); font-size: 0.85rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); }
+  .tab { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; padding: 9px 12px; cursor: pointer; border-bottom: 2px solid transparent; }
+  .tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+  section[role="tabpanel"] { display: flex; flex-direction: column; gap: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 0.82rem; }
+  .bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--sunk); }
+  .bar i { display: block; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 0.84rem; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
+  .chip[aria-pressed="true"] { border-color: var(--fg); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .layer { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; align-items: start; padding-block: 12px; border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .layer { grid-template-columns: minmax(0, 1fr); } }
+  .layer .name { font-weight: 700; }
+  .layer .prio { color: var(--muted); font-size: 0.8rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-left-width: 5px; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .tile .t { font-weight: 600; }
+  .tile .m { color: var(--muted); font-size: 0.8rem; }
+  .tile .s { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .red { border-left-color: var(--red); } .red .s { color: var(--red); }
+  .amber { border-left-color: var(--amber); } .amber .s { color: var(--amber); }
+  .green { border-left-color: var(--green); } .green .s { color: var(--green); }
+  .grey { border-left-color: var(--grey); } .grey .s { color: var(--grey); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  ol.today { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .rule { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .rule div { border-radius: 8px; padding: 9px 11px; font-size: 0.86rem; }
+  .flow { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 0; overflow-x: auto; }
+  .step { border: 1px solid var(--line); background: var(--panel); padding: 9px 11px; font-size: 0.84rem; min-width: 150px; position: relative; }
+  .step + .step { border-left: 0; }
+  .step .k { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+  .step.pend { background: var(--sunk); color: var(--muted); }
+  .pill { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 0.72rem; font-weight: 700; }
+  .p-green { background: var(--green-bg); color: var(--green); } .p-amber { background: var(--amber-bg); color: var(--amber); } .p-red { background: var(--red-bg); color: var(--red); } .p-grey { background: var(--grey-bg); color: var(--grey); }
+  .lane { display: flex; flex-direction: column; gap: 8px; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.87rem; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.6px; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.n { white-space: nowrap; font-weight: 600; }
+  .btn { border: 1px solid var(--accent); background: var(--accent); color: var(--panel); border-radius: 8px; padding: 7px 14px; font: inherit; font-weight: 600; cursor: pointer; align-self: flex-start; }
+  pre { margin: 0; background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 0.8rem; overflow-x: auto; white-space: pre-wrap; }
+  .loop { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.86rem; }
+  .loop span.b { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 10px; font-weight: 600; }
+  .loop span.a { color: var(--muted); }
+  p { margin: 0; } .muted { color: var(--muted); font-size: 0.87rem; }
+  .gstage { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 12px; }
+  @media (max-width: 860px) { .gstage { grid-template-columns: minmax(0, 1fr); } }
+  .gcanvas { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 0; }
+  .gcanvas svg { display: block; width: 100%; height: 660px; touch-action: none; cursor: grab; }
+  #gside { align-self: start; font-size: 0.87rem; }
+  #gside ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  #gside .rel { color: var(--muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.6px; }
+  #gside button { all: unset; cursor: pointer; } #gside button:hover { text-decoration: underline; }
+  .gl { font-size: 10px; fill: var(--fg); pointer-events: none; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
+  .ge { font-size: 7.5px; fill: var(--muted); pointer-events: none; letter-spacing: 0.4px; }
+  .gh { font-size: 12px; font-weight: 700; fill: var(--muted); letter-spacing: 1px; pointer-events: none; }
+  .gdim { opacity: 0.1; }
+  a { color: var(--accent); }
+  [hidden] { display: none !important; }
+  .tile, .card, li { overflow-wrap: anywhere; }
+  .stamp { display: flex; flex-direction: column; gap: 2px; align-items: flex-end; }
+  @media (max-width: 760px) { .stamp { align-items: flex-start; } }
+  .asof.stale { color: var(--red); font-weight: 700; }
+  .staleline { background: var(--red-bg); color: var(--fg); border: 1px solid var(--red); border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; font-weight: 600; }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 0.87rem; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Growth control panel · aiengineerinsights.com</h1>
+    <div class="stamp">
+      <span class="asof" id="asof"></span>
+      <span class="asof" id="meta" hidden></span>
+    </div>
+  </header>
+  <div class="staleline" id="stale" role="status" hidden></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="panel" aria-selected="true">Control panel</button>
+    <button class="tab" role="tab" data-t="graph" aria-selected="false">Decision graph</button>
+    <button class="tab" role="tab" data-t="learn" aria-selected="false">Learnings</button>
+    <button class="tab" role="tab" data-t="system" aria-selected="false">How it runs</button>
+  </div>
+
+  <!-- CONTROL PANEL -->
+  <section role="tabpanel" id="panel">
+    <div class="stats" id="stats"></div>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+
+    <div class="card">
+      <h2>Look at these today</h2>
+      <ol class="today" id="today"></ol>
+    </div>
+
+    <div class="card" id="borrows" hidden>
+      <h2 id="borrowsTitle"></h2>
+      <p class="muted">Ideas taken from competitors. Each one either becomes an issue or is marked as decided against, so none are lost.</p>
+      <div class="tablewrap"><table><thead><tr><th>From</th><th>Idea</th><th>Feeds</th><th>Status</th></tr></thead><tbody id="borrowRows"></tbody></table></div>
+    </div>
+
+    <div class="card" id="unassigned" hidden>
+      <h2 id="unassignedTitle"></h2>
+      <p class="muted">These were logged without an item, so they do not change any colour yet. Match each one to an item to count it.</p>
+      <ul class="plain" id="unassignedList"></ul>
+    </div>
+
+    <div class="card" id="warnings" hidden>
+      <h2 id="warningsTitle"></h2>
+      <p class="muted">Lines in the log that could not be read were skipped.</p>
+      <ul class="plain" id="warningsList"></ul>
+    </div>
+
+    <div class="filters" id="filters"><h3>Show</h3></div>
+    <div id="layers"></div>
+
+    <div class="card">
+      <h2>How the colour is decided</h2>
+      <div class="rule">
+        <div style="background:var(--green-bg)"><b style="color:var(--green)">Green</b>: a recurring item worked on within the first 60% of its cycle, or a one-off item that has been worked on.</div>
+        <div style="background:var(--amber-bg)"><b style="color:var(--amber)">Amber</b>: a recurring item between 60% and 100% of its cycle, or a green item with a check due within 7 days.</div>
+        <div style="background:var(--red-bg)"><b style="color:var(--red)">Red</b>: never worked on, a recurring item past its cycle, or any item with an overdue check.</div>
+        <div style="background:var(--grey-bg)"><b style="color:var(--grey)">Grey</b>: parked by a decision, with the condition that reopens it.</div>
+      </div>
+      <p class="muted">Colours are worked out from the log each time the panel is refreshed; none are stored. Cycles are weekly (7 days), every two weeks (14), monthly (30) or quarterly (90), counted from the last time the item was worked on. Items in a Critical layer use 80% of the cycle length, so they turn amber and red sooner.</p>
+    </div>
+  </section>
+
+  <!-- DECISION GRAPH -->
+  <section role="tabpanel" id="graph" hidden>
+    <p class="muted">Every item that has been worked on moves here, grouped by the same layers. Each row is one piece of work: what was done, what has to be measured and by when, whether it was measured on time, what happened, and what was decided.</p>
+    <div class="stats" id="gstats"></div>
+    <div class="filters">
+      <h3>View</h3>
+      <button class="chip" type="button" id="vGraph" aria-pressed="true">Dependency graph</button>
+      <button class="chip" type="button" id="vRows" aria-pressed="false">Rows</button>
+    </div>
+    <div id="gview">
+      <div class="filters" id="glegend"></div>
+      <p class="muted" id="gnote" hidden></p>
+      <div class="gstage">
+        <div class="gcanvas"><svg id="dg" role="img"></svg></div>
+        <aside class="card" id="gside" aria-live="polite"><p class="muted">Click a node to see what it depends on and what depends on it.</p></aside>
+      </div>
+    </div>
+    <div id="lanes" hidden></div>
+  </section>
+
+  <!-- LEARNINGS -->
+  <section role="tabpanel" id="learn" hidden>
+    <p class="muted">One learning per row, tied to the item it came from. "Improve system" takes the learnings that are not yet applied and writes them into the instructions the agents and schedules actually read, as a change you approve.</p>
+    <div class="tablewrap"><table><thead><tr><th>Item</th><th>Learning</th><th>From</th><th>Goes into</th><th>Status</th></tr></thead><tbody id="lrows"></tbody></table></div>
+    <div class="card">
+      <h2>Improve system</h2>
+      <p class="muted" id="improveNote"></p>
+      <button class="btn" id="improve" type="button">Preview changes</button>
+      <pre id="diff" hidden></pre>
+    </div>
+  </section>
+
+  <!-- SYSTEM -->
+  <section role="tabpanel" id="system" hidden>
+    <div class="card">
+      <h2>The loop</h2>
+      <div class="loop">
+        <span class="b">Trigger</span><span class="a">→</span><span class="b">Issue</span><span class="a">→</span><span class="b">Work</span><span class="a">→</span><span class="b">Check due</span><span class="a">→</span><span class="b">Outcome + decision</span><span class="a">→</span><span class="b">Learning</span><span class="a">→</span><span class="b">Improve system</span><span class="a">→ back to Trigger</span>
+      </div>
+      <p class="muted">A trigger is either an agent's analysis finding a problem, or an item turning red on the panel. Nothing is pushed, sent or posted without your go-ahead; agents open issues, draft work and record results.</p>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>Piece</th><th>What it is</th><th>What it does</th></tr></thead><tbody id="srows"></tbody></table></div>
+    <div class="card">
+      <h2>Where the data lives</h2>
+      <div class="tablewrap"><table><thead><tr><th>File or place</th><th>Holds</th></tr></thead><tbody id="drows"></tbody></table></div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>
+const STATE = /*__STATE__*/null;
+const S = Object.assign({ counts: {}, layers: [], attention: [], chains: [], learnings: [], deps: [], openDecisions: [], unassigned: [], borrows: [], warnings: [] }, STATE || {});
+const ISSUE_URL = "https://github.com/aiengineerinsights/aiengineerinsights.github.io/issues/";
+const LABEL = { red: "Needs attention", amber: "Due soon", green: "On track", grey: "Parked" };
+const CYCLE = { weekly: "Weekly", biweekly: "Every 2 weeks", monthly: "Monthly", quarterly: "Quarterly", "one-off": "One-off" };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const $ = id => document.getElementById(id);
+const num = v => (typeof v === "number" ? v : 0);
+const TODAY = String(S.today || "").slice(0, 10);
+// "2026-12-12" -> "12 Dec" (the year is added when it is not this year)
+const fmtDate = ymd => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ymd || "")); if (!m) return String(ymd || ""); return Number(m[3]) + " " + MONTHS[Number(m[2]) - 1] + (m[1] === TODAY.slice(0, 4) ? "" : " " + m[1]); };
+const fmtStamp = iso => { const d = new Date(iso); if (isNaN(d)) return String(iso || "unknown"); return d.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }); };
+const dayNumber = ymd => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ymd || "")); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : NaN; };
+const ago = it => { if (!it.lastWorked) return "never"; let n = it.daysSince; if (typeof n !== "number") n = dayNumber(TODAY) - dayNumber(it.lastWorked); if (isNaN(n)) return fmtDate(it.lastWorked); return n <= 0 ? "today" : n === 1 ? "yesterday" : n + " days ago"; };
+const issueLink = n => { const a = el("a", "", "#" + n); a.href = ISSUE_URL + encodeURIComponent(n); a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+const checkText = c => (c.overdue ? "Check overdue since " : "Check due ") + fmtDate(c.due);
+const short = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n - 2) + "…" : s; };
+const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+const ALL = S.layers.flatMap(L => L.items || []);
+const BY_ID = {}; ALL.forEach(i => { BY_ID[i.id] = i; });
+
+// ---- freshness: computed in the browser from the embedded timestamp ----
+const GENERATED = Date.parse(S.generatedAt);
+function freshness() {
+  const stamp = $("asof"), line = $("stale");
+  stamp.textContent = "Last refreshed " + fmtStamp(S.generatedAt);
+  const stale = isNaN(GENERATED) || Date.now() - GENERATED > 36 * 3600 * 1000;
+  stamp.classList.toggle("stale", stale); line.hidden = !stale;
+  if (stale) line.textContent = "This panel is stale: the daily refresh has not run since " + fmtStamp(S.generatedAt);
+}
+freshness(); setInterval(freshness, 60000);
+{
+  const bits = [];
+  if (S.unassigned.length) bits.push(plural(S.unassigned.length, "logged action", "logged actions") + " not yet matched to an item");
+  if (S.warnings.length) bits.push(plural(S.warnings.length, "log warning", "log warnings"));
+  if (bits.length) { $("meta").hidden = false; $("meta").textContent = bits.join(" · "); }
+}
+
+// ---- stats ----
+const C = S.counts, TOTAL = num(C.total) || ALL.length;
+[[num(C.worked) + " of " + num(C.live), "items worked on at least once"], [num(C.red), "need attention"], [num(C.amber), "due soon"], [num(C.green), "on track"], [num(C.grey), "parked"]].forEach(([b, s]) => {
+  const d = el("div", "stat"); d.append(el("b", "", b), el("span", "", s)); $("stats").append(d);
+});
+["red", "amber", "green", "grey"].forEach(c => { const i = el("i"); i.style.width = (TOTAL ? num(C[c]) / TOTAL * 100 : 0) + "%"; i.style.background = `var(--${c})`; $("bar").append(i); });
+
+// ---- look at these today ----
+S.attention.slice(0, 6).forEach(i => {
+  const li = el("li"); li.append(el("b", "", i.name), document.createTextNode(` (${i.layer}, ${i.priority}). Last worked: ${ago(i)}.${i.note ? " " + i.note + "." : ""}`));
+  (i.openChecks || []).filter(c => c.overdue).forEach(c => li.append(document.createTextNode(" " + checkText(c) + ".")));
+  if (i.issue != null) li.append(document.createTextNode(" Issue "), issueLink(i.issue), document.createTextNode("."));
+  $("today").append(li);
+});
+if (!S.attention.length) { const li = el("li", "muted", "Nothing needs attention today."); li.style.listStyle = "none"; $("today").append(li); }
+else if (S.attention.length > 6) { const li = el("li", "muted", "And " + (S.attention.length - 6) + " more marked red below."); li.style.listStyle = "none"; $("today").append(li); }
+
+// ---- logged actions with no item, and log warnings ----
+if (S.borrows.length) {
+  const openN = S.borrows.filter(b => b.status === "open").length;
+  $("borrows").hidden = false;
+  $("borrowsTitle").textContent = "Borrowed from competitors: " + S.borrows.length + (openN ? " · " + openN + " waiting for a decision" : " · all decided");
+  S.borrows.forEach(b => {
+    const tr = el("tr"); tr.append(el("td", "n", b.from || ""), el("td", "", b.idea || ""), el("td", "", b.itemName || "Not matched"));
+    const st = el("td"); const lab = b.status === "issue" ? ["Issue " + (b.ref || "opened"), "p-green"] : b.status === "declined" ? ["Decided against", "p-grey"] : ["Waiting for a decision", "p-amber"];
+    st.append(el("span", "pill " + lab[1], lab[0])); if (b.text) st.append(document.createTextNode(" " + b.text));
+    tr.append(st); $("borrowRows").append(tr);
+  });
+}
+if (S.unassigned.length) {
+  $("unassigned").hidden = false; $("unassignedTitle").textContent = plural(S.unassigned.length, "logged action", "logged actions") + " not yet matched to an item";
+  S.unassigned.forEach(u => $("unassignedList").append(el("li", "", fmtDate(u.ts) + " · " + (u.summary || "No summary") + (u.ref ? " · " + u.ref : ""))));
+}
+if (S.warnings.length) {
+  $("warnings").hidden = false; $("warningsTitle").textContent = plural(S.warnings.length, "log warning", "log warnings");
+  S.warnings.forEach(w => $("warningsList").append(el("li", "", String(w))));
+}
+
+// ---- layers and tiles ----
+const show = new Set(["red", "amber", "green", "grey"]);
+const layersEl = $("layers");
+function tile(i) {
+  const t = el("div", "tile " + i.color);
+  t.append(el("div", "s", i.label || LABEL[i.color] || ""), el("div", "t", i.name), el("div", "m", "Last worked: " + ago(i) + " · " + (CYCLE[i.cycle] || i.cycle || "")));
+  if (i.parkedUntil) t.append(el("div", "m", "Parked until: " + i.parkedUntil));
+  const checkLines = (i.openChecks || []).map(checkText);
+  // a standing note that only repeats an open check line is not shown twice
+  if (i.note && !checkLines.some(c => c.toLowerCase() === String(i.note).trim().toLowerCase())) t.append(el("div", "m", i.note));
+  (i.openChecks || []).forEach(c => { const d = el("div", "m", checkText(c)); if (c.what) d.title = c.what; if (c.overdue) d.style.color = "var(--red)"; t.append(d); });
+  if (i.issue != null) { const d = el("div", "m", "Issue "); d.append(issueLink(i.issue)); t.append(d); }
+  return t;
+}
+function draw() {
+  layersEl.textContent = "";
+  S.layers.forEach(L => {
+    const all = L.items || [], its = all.filter(i => show.has(i.color)); if (!its.length) return;
+    const row = el("div", "layer"), head = el("div");
+    head.append(el("div", "name", L.name), el("div", "prio", L.priority + " priority · " + num(L.worked) + " of " + all.length + " worked on"));
+    const tiles = el("div", "tiles"); its.forEach(i => tiles.append(tile(i)));
+    row.append(head, tiles); layersEl.append(row);
+  });
+}
+Object.entries(LABEL).forEach(([c, l]) => { const b = el("button", "chip"); b.type = "button"; b.setAttribute("aria-pressed", "true");
+  const d = el("i", "dot"); d.style.background = `var(--${c})`; b.append(d, document.createTextNode(`${l} (${num(C[c])})`));
+  b.addEventListener("click", () => { show.has(c) ? show.delete(c) : show.add(c); b.setAttribute("aria-pressed", String(show.has(c))); draw(); });
+  $("filters").append(b); });
+draw();
+
+// ---- decision graph: rows view ----
+const CHECK = { due: ["Check due", "p-amber"], ontime: ["Checked on time", "p-green"], late: ["Checked late", "p-red"], missed: ["Missed", "p-red"] };
+// a check still waiting whose date has passed is shown as overdue, matching the red tile
+const checkPill = c => (c.state === "due" && c.due && TODAY && c.due < TODAY) ? ["Check overdue", "p-red"] : (CHECK[c.state] || [String(c.state || ""), "p-grey"]);
+const G = S.chains;
+const gc = s => G.filter(g => g.check && g.check.state === s).length;
+[[G.length, "pieces of work"], [gc("due"), "checks coming due"], [gc("ontime"), "checked on time"], [gc("late") + gc("missed"), "late or missed"], [G.filter(g => g.learning).length, "produced a learning"]].forEach(([b, s]) => {
+  const d = el("div", "stat"); d.append(el("b", "", b), el("span", "", s)); $("gstats").append(d); });
+{
+  const order = S.layers.map(L => L.name); G.forEach(g => { if (!order.includes(g.layer)) order.push(g.layer); });
+  order.forEach(L => {
+    const rows = G.filter(g => g.layer === L); if (!rows.length) return;
+    const lane = el("div", "lane"); lane.append(el("h3", "", L));
+    rows.forEach(g => {
+      const f = el("div", "flow"), w = g.work || {};
+      const step = (k, text, pend) => { const s = el("div", "step" + (pend ? " pend" : "")); s.append(el("span", "k", k), document.createTextNode(text || "Not yet")); return s; };
+      const worked = el("div", "step"); worked.append(el("span", "k", "Worked · " + fmtDate(w.ts)), el("b", "", g.itemName || g.item), el("br"), document.createTextNode((w.summary || "") + (w.ref ? " (" + w.ref + ")" : "")));
+      let cap;
+      if (g.check) { const [label, cls] = checkPill(g.check); cap = el("div", "step"); cap.append(el("span", "k", "Check · by " + fmtDate(g.check.due)), document.createTextNode((g.check.what || "") + " "), el("br"), el("span", "pill " + cls, label));
+        if (g.check.on) cap.append(document.createTextNode(" on " + fmtDate(g.check.on))); }
+      else cap = step("Check", "No check set", true);
+      const waiting = g.check && g.check.state === "due";
+      f.append(worked, cap, step("Outcome", g.outcome || (waiting ? "Waiting for the check" : ""), !g.outcome), step("Decision", g.decision, !g.decision), step("Learning", g.learning, !g.learning));
+      lane.append(f);
+    });
+    const c = el("div", "card"); c.append(lane); $("lanes").append(c);
+  });
+  if (!G.length) $("lanes").append(el("p", "muted", "No work has been logged against an item yet."));
+}
+
+// ---- learnings ----
+S.learnings.forEach(l => {
+  const tr = el("tr"), it = BY_ID[l.item], name = l.itemName || (it && it.name) || l.item || "";
+  const status = el("td"); status.append(el("span", "pill " + (l.applied ? "p-green" : "p-amber"), l.applied ? "Applied" : "Not applied")); if (l.applied && l.appliedRef) status.title = l.appliedRef;
+  tr.append(el("td", "n", it ? it.layer + " · " + name : name), el("td", "", l.text), el("td", "", l.source || ""), el("td", "", l.target || ""), status); $("lrows").append(tr);
+});
+if (!S.learnings.length) { const tr = el("tr"), td = el("td", "muted", "No learnings recorded yet."); td.colSpan = 5; tr.append(td); $("lrows").append(tr); }
+const PENDING = S.learnings.filter(l => l.applied === false);
+$("improveNote").textContent = PENDING.length ? "Preview of what the command would propose from the " + plural(PENDING.length, "learning", "learnings") + " not yet applied." : "Every learning recorded so far has been applied. There is nothing to propose.";
+$("improve").addEventListener("click", () => {
+  const d = $("diff"); d.hidden = false;
+  if (!PENDING.length) { d.textContent = "No learnings are waiting to be applied."; return; }
+  const groups = new Map(); PENDING.forEach(l => { const t = l.target || "No target given"; if (!groups.has(t)) groups.set(t, []); groups.get(t).push(l.text); });
+  const out = []; groups.forEach((texts, t) => { out.push(t); texts.forEach(x => out.push("+ " + x)); out.push(""); });
+  out.push(plural(PENDING.length, "change", "changes") + " proposed. Nothing is written until you approve.");
+  d.textContent = out.join("\n");
+});
+
+// ---- how it runs (static description) ----
+[
+  ["Daily check","Scheduled agent, every morning","Recomputes every colour from the log, pulls yesterday's search numbers, lists what turned red, and refreshes this panel"],
+  ["Layer analysts","Six scheduled agents, one layer group each, rotating through the week","Re-run the audit for their layer with real data and open or update an issue when they find a problem"],
+  ["Check runner","Scheduled agent, daily","Looks for checks that are due, pulls the number, records the outcome, and marks the check on time, late or missed"],
+  ["Learning writer","Agent, runs when an outcome and decision are recorded","Writes the learning against its item and proposes where it should be applied"],
+  ["Issue worker","Agent you start for a chosen issue","Does the work on a branch and stops for your go-ahead before anything is pushed or sent"],
+  ["Improve system","Command you run","Collects learnings not yet applied and proposes edits to the instructions the agents and schedules read; you approve the change"],
+  ["Work-logged hook","Automatic, after a push or an issue being closed","Appends the action to the log and updates the item's last-worked date, so colours stay honest without manual entry"],
+  ["Session-start hook","Automatic, when a session opens","Shows the red items and any check due this week"],
+  ["Pre-push check","Automatic, before a push","Confirms the build passes and a new post is registered everywhere"],
+  ["Plugin","One installable bundle","Packages the agents, commands and hooks above so they work in any session on this project"],
+  ["Existing growth plugin","Already installed, not yet set up for this site","Has baseline, audit, plan, measure and report commands built around the same test-then-learn loop; worth setting up and reusing where it fits"],
+].forEach(r => { const tr = el("tr"); r.forEach((c, i) => tr.append(el("td", i === 0 ? "n" : "", c))); $("srows").append(tr); });
+[
+  ["growth/items.json (in the blog repo)","The items: layer, cycle, issue number and standing note, plus the dependencies between them"],
+  ["growth/log.jsonl","Append-only record of every action, check, outcome, decision, learning and parking; the panel and the graph are both drawn from it"],
+  ["GitHub issues","The work queue; one issue per gap"],
+  ["This panel","Reads the two files above; the daily check republishes it"],
+  ["Private project notes","Anything that should not sit in a public repo"],
+].forEach(r => { const tr = el("tr"); r.forEach((c, i) => tr.append(el("td", i === 0 ? "n" : "", c))); $("drows").append(tr); });
+
+// ---- dependency graph ----
+const GK = {
+  layer: ["Layer", "--muted"], item: ["Item (coloured by urgency)", "--fg"], open: ["Open decision", "--red"],
+  work: ["Worked", "--accent"], check: ["Check", "--amber"], decision: ["Decision made", "--green"], learning: ["Learning", "--grey"],
+  rival: ["Competitor", "--fg"],
+};
+const GRAPH_CHAIN_LIMIT = 40; // newest pieces of work drawn in the graph; the Rows view lists all of them
+let graphDrawn = false;
+function drawGraph() {
+  if (graphDrawn) return; graphDrawn = true;
+  if (typeof d3 === "undefined") { $("gside").textContent = ""; $("gside").append(el("p", "muted", "The graph could not be drawn because its drawing library did not load. The Rows view shows the same information.")); return; }
+  const svgEl = $("dg");
+  svgEl.setAttribute("aria-label", `Dependency graph. The ${ALL.length} items are grouped by layer and coloured by urgency. Lines show which items depend on, feed or block others, which open decisions block an item, and the chain from worked item to check to decision to learning. The Rows view lists the same chains as text.`);
+  const svg = d3.select(svgEl), W = svgEl.clientWidth || 800, H = 660;
+  const layers = S.layers.map(L => L.name);
+  const cols = W < 600 ? 2 : 4, rowsN = Math.max(1, Math.ceil(layers.length / cols));
+  const pos = {}; layers.forEach((L, i) => { pos[L] = { x: (i % cols + 0.5) * (W * 1.5 / cols), y: (Math.floor(i / cols) + 0.5) * (H * 1.5 / rowsN) }; });
+  const at = L => pos[L] || { x: W * 0.75, y: H * 0.75 };
+  const nodes = [], links = [], idx = {};
+  const add = (id, k, s, t, layer, col) => { const n = { id, k, s, t, layer, col }; nodes.push(n); idx[id] = n; return n; };
+  const edge = (source, target, r, soft) => { if (idx[source] && idx[target]) links.push({ source, target, r, soft: !!soft }); };
+  layers.forEach(L => add("L:" + L, "layer", L, L + " layer", L));
+  ALL.forEach(i => {
+    const checks = (i.openChecks || []).map(c => " · " + checkText(c)).join("");
+    add("I:" + i.id, "item", i.name, `${i.name} · ${i.label || LABEL[i.color] || ""} · last worked ${ago(i)}${i.note ? " · " + i.note : ""}${checks}${i.issue != null ? " · #" + i.issue : ""}`, i.layer, i.color);
+    edge("I:" + i.id, "L:" + i.layer, "", true);
+  });
+  S.deps.forEach(d => edge("I:" + d.from, "I:" + d.to, d.rel));
+  S.openDecisions.forEach(o => {
+    const blocks = (o.blocks || []).filter(b => idx["I:" + b]);
+    add("O:" + o.id, "open", short(o.text, 34), o.text + " (waiting on you)", blocks.length ? idx["I:" + blocks[0]].layer : layers[0]);
+    blocks.forEach(b => edge("O:" + o.id, "I:" + b, "BLOCKS"));
+  });
+  // Competitors, linked to the items their ideas feed.
+  S.borrows.forEach(b => {
+    if (!b.from || !b.item || !idx["I:" + b.item]) return;
+    const id = "X:" + b.from;
+    if (!idx[id]) add(id, "rival", b.from, "Competitor: " + b.from + ". Ideas: " + S.borrows.filter(x => x.from === b.from).map(x => x.idea).join("; "), idx["I:" + b.item].layer);
+    if (!links.some(l => l.source === id && l.target === "I:" + b.item)) edge(id, "I:" + b.item, "IDEA_FOR");
+  });
+  const drawn = G.slice(0, GRAPH_CHAIN_LIMIT);
+  if (G.length > drawn.length) { $("gnote").hidden = false; $("gnote").textContent = `The graph shows the ${drawn.length} most recent pieces of work out of ${G.length}. The Rows view lists all of them.`; }
+  drawn.forEach((g, n) => {
+    if (!idx["I:" + g.item]) return;
+    const w = g.work || {};
+    add("W" + n, "work", short(w.summary, 34), `Worked ${fmtDate(w.ts)}: ${w.summary || ""}${w.ref ? " (" + w.ref + ")" : ""}`, g.layer); edge("I:" + g.item, "W" + n, "WORKED");
+    let last = "W" + n;
+    if (g.check) { add("C" + n, "check", "Check by " + fmtDate(g.check.due), `${g.check.what || ""} · by ${fmtDate(g.check.due)} · ${checkPill(g.check)[0]}`, g.layer); edge(last, "C" + n, "CHECK"); last = "C" + n; }
+    if (g.decision) { add("D" + n, "decision", short(g.decision, 34), `${g.outcome ? "Outcome: " + g.outcome + ". " : ""}Decision: ${g.decision}`, g.layer); edge(last, "D" + n, "LED_TO"); last = "D" + n; }
+    if (g.learning) { add("N" + n, "learning", short(g.learning, 34), "Learning: " + g.learning, g.layer); edge(last, "N" + n, "TAUGHT"); }
+  });
+  const R = { layer: 20, item: 11, open: 13, work: 9, check: 8, decision: 9, learning: 8, rival: 12 };
+  const fill = d => d.k === "item" ? `var(--${d.col})` : `var(${GK[d.k][1]})`;
+  svg.append("defs").append("marker").attr("id", "ga").attr("viewBox", "0 0 10 10").attr("refX", 10).attr("refY", 5).attr("markerWidth", 5).attr("markerHeight", 5).attr("orient", "auto")
+    .append("path").attr("d", "M0 0 L10 5 L0 10 z").attr("fill", "var(--muted)");
+  const root = svg.append("g");
+  const zoom = d3.zoom().scaleExtent([0.25, 3]).on("zoom", e => root.attr("transform", e.transform));
+  const k0 = W < 600 ? 0.42 : 0.62; svg.call(zoom).call(zoom.transform, d3.zoomIdentity.translate(W * (1 - 1.5 * k0) / 2, H * (1 - 1.5 * k0) / 2).scale(k0));
+  const link = root.append("g").selectAll("line").data(links).join("line").attr("stroke-width", d => d.soft ? 0.8 : 1.3)
+    .attr("stroke-dasharray", d => d.soft ? "2 4" : d.r === "BLOCKS" ? "5 3" : null).attr("stroke", d => d.r === "BLOCKS" ? "var(--red)" : d.soft ? "var(--line)" : "var(--muted)")
+    .attr("marker-end", d => d.soft ? null : "url(#ga)");
+  const elab = root.append("g").selectAll("text").data(links.filter(l => l.r)).join("text").attr("class", "ge").attr("text-anchor", "middle").text(d => d.r);
+  const node = root.append("g").selectAll("g").data(nodes).join("g").style("cursor", "pointer")
+    .call(d3.drag().on("start", (e, d) => { if (!e.active) sim.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
+      .on("drag", (e, d) => { d.fx = e.x; d.fy = e.y; }).on("end", (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }))
+    .on("click", (e, d) => { e.stopPropagation(); pick(d.id); });
+  node.each(function (d) {
+    const g = d3.select(this);
+    if (d.k === "layer") g.append("circle").attr("r", R.layer).attr("fill", "var(--sunk)").attr("stroke", "var(--muted)").attr("stroke-width", 1.5);
+    else if (d.k === "rival") g.append("path").attr("d", `M0 ${-R.rival} L${R.rival} ${R.rival * 0.85} L${-R.rival} ${R.rival * 0.85} Z`).attr("fill", "var(--panel)").attr("stroke", "var(--fg)").attr("stroke-width", 2);
+    else if (d.k === "open") g.append("rect").attr("x", -R.open).attr("y", -R.open).attr("width", R.open * 2).attr("height", R.open * 2).attr("transform", "rotate(45)").attr("fill", fill(d)).attr("stroke", "var(--panel)").attr("stroke-width", 2);
+    else if (d.k === "item") g.append("circle").attr("r", R.item).attr("fill", fill(d)).attr("stroke", "var(--panel)").attr("stroke-width", 2);
+    else g.append("rect").attr("x", -R[d.k]).attr("y", -R[d.k]).attr("width", R[d.k] * 2).attr("height", R[d.k] * 2).attr("rx", 3).attr("fill", fill(d)).attr("stroke", "var(--panel)").attr("stroke-width", 2);
+    g.append("text").attr("class", d.k === "layer" ? "gh" : "gl").attr("text-anchor", "middle").attr("dy", R[d.k] + 12).text(d.k === "layer" ? d.s.toUpperCase() : d.s);
+    g.append("title").text(d.t);
+  });
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(d => d.id).distance(d => d.soft ? 70 : 62).strength(d => d.soft ? 0.5 : 0.25))
+    .force("charge", d3.forceManyBody().strength(-210)).force("collide", d3.forceCollide().radius(d => R[d.k] + 24))
+    .force("x", d3.forceX(d => at(d.layer).x).strength(0.16)).force("y", d3.forceY(d => at(d.layer).y).strength(0.16))
+    .on("tick", tick);
+  function tick() {
+    link.each(function (d) { const dx = d.target.x - d.source.x, dy = d.target.y - d.source.y, L = Math.hypot(dx, dy) || 1, a = R[d.source.k], b = R[d.target.k] + 3;
+      d3.select(this).attr("x1", d.source.x + dx / L * a).attr("y1", d.source.y + dy / L * a).attr("x2", d.target.x - dx / L * b).attr("y2", d.target.y - dy / L * b); });
+    elab.attr("x", d => (d.source.x + d.target.x) / 2).attr("y", d => (d.source.y + d.target.y) / 2 - 2);
+    node.attr("transform", d => `translate(${d.x},${d.y})`);
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { sim.stop(); sim.tick(300); tick(); }
+  const hide = new Set();
+  function paint(sel) {
+    const near = new Set(); if (sel) { near.add(sel); links.forEach(l => { if (l.soft) return; if (l.source.id === sel) near.add(l.target.id); if (l.target.id === sel) near.add(l.source.id); }); }
+    const vis = n => !hide.has(n.k);
+    node.style("display", d => vis(d) ? null : "none").classed("gdim", d => sel && !near.has(d.id));
+    const lv = l => vis(l.source) && vis(l.target);
+    link.style("display", l => lv(l) ? null : "none").classed("gdim", l => sel && l.source.id !== sel && l.target.id !== sel);
+    elab.style("display", l => lv(l) ? null : "none").classed("gdim", l => sel && l.source.id !== sel && l.target.id !== sel);
+  }
+  function pick(id) {
+    paint(id); const side = $("gside"); side.textContent = "";
+    if (!id) { side.append(el("p", "muted", "Click a node to see what it depends on and what depends on it.")); return; }
+    const n = idx[id]; side.append(el("div", "rel", GK[n.k][0].toUpperCase()), el("b", "", n.s), el("div", "", n.t));
+    const ul = el("ul");
+    links.filter(l => !l.soft && (l.source.id === id || l.target.id === id)).forEach(l => { const out = l.source.id === id, o = out ? l.target : l.source;
+      const li = el("li"); li.append(el("div", "rel", out ? l.r + " →" : "← " + l.r)); const b = el("button", "", o.s); b.type = "button"; b.addEventListener("click", () => pick(o.id)); li.append(b); ul.append(li); });
+    if (ul.children.length) side.append(ul);
+  }
+  svg.on("click", () => pick(null));
+  const lg = $("glegend"); lg.append(el("h3", "", "Show"));
+  Object.entries(GK).forEach(([k, [label, v]]) => { const b = el("button", "chip"); b.type = "button"; b.setAttribute("aria-pressed", "true");
+    const d = el("i", "dot"); d.style.background = `var(${v})`; if (k !== "item" && k !== "layer") d.style.borderRadius = "2px"; b.append(d, document.createTextNode(label));
+    b.addEventListener("click", () => { hide.has(k) ? hide.delete(k) : hide.add(k); b.setAttribute("aria-pressed", String(!hide.has(k))); paint(null); }); lg.append(b); });
+}
+const vG = $("vGraph"), vR = $("vRows");
+function view(g) { vG.setAttribute("aria-pressed", String(g)); vR.setAttribute("aria-pressed", String(!g)); $("gview").hidden = !g; $("lanes").hidden = g; if (g) drawGraph(); }
+vG.addEventListener("click", () => view(true)); vR.addEventListener("click", () => view(false));
+
+// ---- tabs ----
+const tabs = [...document.querySelectorAll(".tab")];
+function open(name) { tabs.forEach(t => { const on = t.dataset.t === name; t.setAttribute("aria-selected", String(on)); $(t.dataset.t).hidden = !on; }); if (name === "graph" && !$("gview").hidden) drawGraph(); }
+tabs.forEach(t => t.addEventListener("click", () => open(t.dataset.t)));
+const h = location.hash.slice(1); if (tabs.some(t => t.dataset.t === h)) open(h);
+</script>

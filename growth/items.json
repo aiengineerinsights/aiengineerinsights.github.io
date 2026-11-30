@@ -1,0 +1,83 @@
+{
+  "layers": [
+    { "name": "Measure", "priority": "High" },
+    { "name": "Conversion", "priority": "Medium" },
+    { "name": "Brand & distribution", "priority": "Critical" },
+    { "name": "Growth loops", "priority": "Medium" },
+    { "name": "Off-site & AI", "priority": "High" },
+    { "name": "Authority", "priority": "High" },
+    { "name": "Content", "priority": "Critical" },
+    { "name": "Technical", "priority": "Medium" }
+  ],
+  "items": [
+    { "id": "gsc-queries", "name": "Search Console queries", "layer": "Measure", "cycle": "weekly", "issue": null, "note": "Daily log running" },
+    { "id": "revenue-per-page", "name": "Revenue per page", "layer": "Measure", "cycle": "monthly", "issue": 30, "note": "Never measured" },
+    { "id": "ai-visibility", "name": "AI visibility", "layer": "Measure", "cycle": "monthly", "issue": 29, "note": "Never measured; 20 prompts drafted" },
+    { "id": "refresh-decay", "name": "Refresh decay", "layer": "Measure", "cycle": "biweekly", "issue": 28, "note": "First decay table computed" },
+    { "id": "competitor-watch", "name": "Competitor watch", "layer": "Measure", "cycle": "monthly", "issue": 42, "note": "Who ranks, what they published, which links they earned" },
+
+    { "id": "email-capture", "name": "Email capture", "layer": "Conversion", "cycle": "quarterly", "issue": 20, "note": "Check due 12 Dec" },
+    { "id": "affiliate-links", "name": "Affiliate links", "layer": "Conversion", "cycle": "one-off", "issue": 26, "note": "Not started" },
+    { "id": "ad-layout", "name": "Ad layout", "layer": "Conversion", "cycle": "quarterly", "issue": null, "note": "Reopen at 50,000 pageviews a month" },
+    { "id": "scroll-depth", "name": "Scroll depth", "layer": "Conversion", "cycle": "monthly", "issue": 20, "note": "Check due 12 Dec" },
+
+    { "id": "newsletter", "name": "Newsletter", "layer": "Brand & distribution", "cycle": "weekly", "issue": 33, "note": "Issue 2 due 3 Dec" },
+    { "id": "google-discover", "name": "Google Discover", "layer": "Brand & distribution", "cycle": "one-off", "issue": 32, "note": "Not started" },
+    { "id": "pinterest", "name": "Pinterest", "layer": "Brand & distribution", "cycle": "one-off", "issue": 40, "note": "One light test planned" },
+    { "id": "communities", "name": "Communities", "layer": "Brand & distribution", "cycle": "weekly", "issue": 31, "note": "Not started" },
+
+    { "id": "calculators", "name": "Calculators", "layer": "Growth loops", "cycle": "quarterly", "issue": 35, "note": "Needs a scope decision" },
+    { "id": "quizzes", "name": "Quizzes", "layer": "Growth loops", "cycle": "one-off", "issue": 34, "note": "Certification quiz planned" },
+    { "id": "printables", "name": "Printables", "layer": "Growth loops", "cycle": "quarterly", "issue": null, "note": "Two new downloads shipped" },
+    { "id": "original-datasets", "name": "Original datasets", "layer": "Growth loops", "cycle": "quarterly", "issue": 35, "note": "Salary study planned" },
+
+    { "id": "youtube", "name": "YouTube", "layer": "Off-site & AI", "cycle": "monthly", "issue": 36, "note": "Not started" },
+    { "id": "reddit", "name": "Reddit", "layer": "Off-site & AI", "cycle": "weekly", "issue": 31, "note": "Not started" },
+    { "id": "ai-answer-citations", "name": "AI answer citations", "layer": "Off-site & AI", "cycle": "monthly", "issue": 29, "note": "Never checked" },
+    { "id": "author-identity", "name": "Author identity", "layer": "Off-site & AI", "cycle": "one-off", "issue": 22, "note": "Needs the name decision" },
+
+    { "id": "digital-pr", "name": "Digital PR", "layer": "Authority", "cycle": "quarterly", "issue": 37, "note": "One pitch planned" },
+    { "id": "original-data", "name": "Original data", "layer": "Authority", "cycle": "quarterly", "issue": 35, "note": "Same study as datasets" },
+    { "id": "expert-quotes", "name": "Expert quotes", "layer": "Authority", "cycle": "weekly", "issue": 37, "note": "Not started" },
+    { "id": "mentions", "name": "Mentions", "layer": "Authority", "cycle": "monthly", "issue": 37, "note": "18 emails sent; replies check 7 Dec" },
+
+    { "id": "topic-hubs", "name": "Topic hubs", "layer": "Content", "cycle": "quarterly", "issue": 24, "note": "Audited; repairs open" },
+    { "id": "first-hand-proof", "name": "First-hand proof", "layer": "Content", "cycle": "monthly", "issue": 25, "note": "Two new posts done; five more queued" },
+    { "id": "interlinking", "name": "Interlinking", "layer": "Content", "cycle": "monthly", "issue": 24, "note": "Audited; repairs open" },
+    { "id": "prune-and-merge", "name": "Prune and merge", "layer": "Content", "cycle": "quarterly", "issue": 27, "note": "Never done" },
+
+    { "id": "web-vitals", "name": "Web vitals", "layer": "Technical", "cycle": "quarterly", "issue": 38, "note": "Field data never measured" },
+    { "id": "ad-bloat", "name": "Ad bloat", "layer": "Technical", "cycle": "quarterly", "issue": null, "note": "No ads on the site" },
+    { "id": "crawl-and-index", "name": "Crawl and index", "layer": "Technical", "cycle": "monthly", "issue": 38, "note": "Audited; fixes open" },
+    { "id": "sitemaps", "name": "Sitemaps", "layer": "Technical", "cycle": "monthly", "issue": 38, "note": "Updated with both new posts" }
+  ],
+  "deps": [
+    { "from": "original-datasets", "rel": "FEEDS", "to": "calculators" },
+    { "from": "original-datasets", "rel": "FEEDS", "to": "original-data" },
+    { "from": "original-data", "rel": "FEEDS", "to": "digital-pr" },
+    { "from": "digital-pr", "rel": "FEEDS", "to": "mentions" },
+    { "from": "expert-quotes", "rel": "FEEDS", "to": "mentions" },
+    { "from": "author-identity", "rel": "FEEDS", "to": "ai-answer-citations" },
+    { "from": "youtube", "rel": "FEEDS", "to": "ai-answer-citations" },
+    { "from": "reddit", "rel": "FEEDS", "to": "ai-answer-citations" },
+    { "from": "communities", "rel": "FEEDS", "to": "reddit" },
+    { "from": "ai-visibility", "rel": "MEASURES", "to": "ai-answer-citations" },
+    { "from": "email-capture", "rel": "FEEDS", "to": "newsletter" },
+    { "from": "printables", "rel": "FEEDS", "to": "email-capture" },
+    { "from": "quizzes", "rel": "FEEDS", "to": "email-capture" },
+    { "from": "printables", "rel": "FEEDS", "to": "pinterest" },
+    { "from": "email-capture", "rel": "NEEDED_BY", "to": "revenue-per-page" },
+    { "from": "affiliate-links", "rel": "NEEDED_BY", "to": "revenue-per-page" },
+    { "from": "scroll-depth", "rel": "INFORMS", "to": "email-capture" },
+    { "from": "refresh-decay", "rel": "DRIVES", "to": "prune-and-merge" },
+    { "from": "gsc-queries", "rel": "NEEDED_BY", "to": "refresh-decay" },
+    { "from": "topic-hubs", "rel": "NEEDS", "to": "interlinking" },
+    { "from": "interlinking", "rel": "HELPS", "to": "crawl-and-index" },
+    { "from": "sitemaps", "rel": "HELPS", "to": "crawl-and-index" },
+    { "from": "first-hand-proof", "rel": "FEEDS", "to": "ai-answer-citations" },
+    { "from": "first-hand-proof", "rel": "FEEDS", "to": "google-discover" },
+    { "from": "ad-layout", "rel": "CAUSES", "to": "ad-bloat" },
+    { "from": "web-vitals", "rel": "AFFECTS", "to": "google-discover" },
+    { "from": "mentions", "rel": "FEEDS", "to": "ai-answer-citations" }
+  ]
+}

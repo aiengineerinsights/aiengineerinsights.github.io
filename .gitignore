@@ -26,3 +26,6 @@ KEYWORD-RESEARCH-*.md
 
 # Build output of the resume template (the zip in public/downloads is the shipped file)
 lead-magnets/ai-engineer-resume-template/out/
+
+# Generated growth control panel (rebuilt from growth/log.jsonl)
+growth/.out/
