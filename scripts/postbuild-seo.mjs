@@ -29,6 +29,24 @@ const AUTHORS = {
 
 const pages = [
   {
+    path: '/blog/why-business-teams-resist-ai',
+    title: "The 100% Illusion: Why Business Teams Resist AI (and How to Build Systems They'll Trust)",
+    seoTitle: "Why Teams Don't Trust AI (and How to Build Systems They Will)",
+    description:
+      "Teams don't distrust AI because it is inaccurate. They distrust errors that are visible and unowned. The research on AI skepticism and five fixes that work.",
+    date: '2026-11-30',
+    author: 'poorna',
+    image: '/og-why-business-teams-resist-ai.png',
+    faqs: [
+      { q: "What is algorithm aversion?", a: "Algorithm aversion is the tendency to lose confidence in an algorithm faster than in a person after seeing both make the same mistake. Dietvorst, Simmons and Massey named it in a 2015 paper, and found it held even when people had watched the algorithm outperform the human." },
+      { q: "Why do business teams resist AI that is more accurate than people?", a: "Because they never judged the old process on accuracy. They trusted it because outcomes were predictable, the cause of a failure was visible, and someone was accountable. A model with 97% average accuracy offers none of those, so its errors feel worse than the uncounted errors of the manual process." },
+      { q: "What is selective automation?", a: "Selective automation means the system acts on its own only for cases where its calibrated confidence is above a threshold, and sends the rest to people. You report it as two numbers, such as 70% of cases auto-processed at 99.5% precision, instead of one average accuracy figure." },
+      { q: "Is human-in-the-loop enough to make an AI system safe?", a: "Not by itself. Studies show reviewers over-rely on AI suggestions, defer to AI mistakes, and also override AI when it is right. A review step is a real control only if you measure how many errors reviewers catch, for example by seeding the queue with known-wrong cases." },
+      { q: "Are LLMs deterministic?", a: "Not in practice. Even at temperature 0, a hosted LLM can return different outputs for the same input. Thinking Machines Lab traced the main cause to batch size changing with server load: in their test, 1,000 temperature-0 completions of one prompt gave 80 different outputs, and all 1,000 matched once the inference kernels were made batch-invariant." },
+      { q: "What is an error budget for an AI system?", a: "An error budget is an agreement, signed before launch, on how many errors per 1,000 automated cases are acceptable and what happens when the rate goes above that: first raise the confidence threshold, then fall back to a mode where people approve every case." },
+    ],
+  },
+  {
     path: '/blog/ai-agent-observability',
     title: 'AI Agent Observability: Tracing, Metrics, and Evals Explained',
     seoTitle: 'AI Agent Observability: Tracing, Metrics, Evals (2026)',

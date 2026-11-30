@@ -76,6 +76,7 @@ const AgentSandboxingPost = lazyWithReload(() => import("./pages/AgentSandboxing
 const ClaudeCodeVsCursorPost = lazyWithReload(() => import("./pages/ClaudeCodeVsCursorPost"));
 const OpenClawAlternativesPost = lazyWithReload(() => import("./pages/OpenClawAlternativesPost"));
 const ConwaysLawAIPost = lazyWithReload(() => import("./pages/ConwaysLawAIPost"));
+const HundredPercentIllusionPost = lazyWithReload(() => import("./pages/HundredPercentIllusionPost"));
 const FallaciesOfLLMSystemsPost = lazyWithReload(() => import("./pages/FallaciesOfLLMSystemsPost"));
 const AIEngineeringBooksPost = lazyWithReload(() => import("./pages/AIEngineeringBooksPost"));
 const ClaudeCodeCheatSheetPost = lazyWithReload(() => import("./pages/ClaudeCodeCheatSheetPost"));
@@ -165,6 +166,7 @@ const AppRoutes = () => (
       <Route path="/blog/claude-code-vs-cursor" element={<ClaudeCodeVsCursorPost />} />
       <Route path="/blog/openclaw-alternatives" element={<OpenClawAlternativesPost />} />
       <Route path="/blog/conways-law-ai" element={<ConwaysLawAIPost />} />
+      <Route path="/blog/why-business-teams-resist-ai" element={<HundredPercentIllusionPost />} />
       <Route path="/blog/fallacies-of-llm-systems" element={<FallaciesOfLLMSystemsPost />} />
       <Route path="/blog/ai-engineering-books" element={<AIEngineeringBooksPost />} />
       <Route path="/blog/claude-code-cheat-sheet" element={<ClaudeCodeCheatSheetPost />} />

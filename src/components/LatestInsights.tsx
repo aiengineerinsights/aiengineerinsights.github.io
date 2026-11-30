@@ -10,6 +10,16 @@ import { Link } from "@/components/SiteLink";
 // first item here updates every surface automatically.
 export const insights = [
     {
+      title: "The 100% Illusion: Why Business Teams Resist AI (and How to Build Systems They'll Trust)",
+      excerpt: "Business teams don't reject AI for being inaccurate. They reject errors that are visible, unfamiliar and unowned. The research on algorithm aversion, why human review is not a free safeguard, and the architecture and rollout plan that earn trust.",
+      readTime: "13 min read",
+      date: "Nov 30, 2026",
+      category: "AI Architecture",
+      icon: ShieldCheck,
+      gradient: "from-indigo-600 to-violet-800",
+      link: "/blog/why-business-teams-resist-ai"
+    },
+    {
       title: "AI Engineer Resume: Template, Examples and Bullet Rewrites (2026)",
       excerpt: "The six sections of an AI engineer resume, how to write bullets with a measured result, the keywords current job postings ask for, and a free Word and PDF template.",
       readTime: "11 min read",

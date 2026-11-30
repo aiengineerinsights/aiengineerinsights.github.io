@@ -23,6 +23,15 @@ export interface ExploreConfig {
 }
 
 export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
+  "/blog/why-business-teams-resist-ai": {
+    topic: "getting business teams to trust AI",
+    questions: [
+      { q: "How do I answer \"which 3 in 100 will be wrong?\" for our pilot", askFor: "what the AI does, the accuracy we measured, and who is asking" },
+      { q: "Design a confidence threshold for our workflow", askFor: "the task, how many labeled cases we have, and the precision the business needs" },
+      { q: "Write an error budget our operations team can sign", askFor: "the process being automated, its current error rate if known, and what a wrong output costs" },
+      { q: "Plan a staged rollout from shadow mode to automation", askFor: "the workflow, the team that reviews outputs today, and our timeline" },
+    ],
+  },
   "/blog/remote-mcp-servers": {
     topic: "remote MCP servers",
     questions: [

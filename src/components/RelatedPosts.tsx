@@ -7,6 +7,11 @@ const SITE = "https://aiengineerinsights.com";
 
 const ALL_POSTS = [
   {
+    slug: "/blog/why-business-teams-resist-ai",
+    title: "The 100% Illusion: Why Business Teams Resist AI (and How to Build Systems They'll Trust)",
+    tag: "AI Architecture",
+  },
+  {
     slug: "/blog/ai-engineer-resume",
     title: "AI Engineer Resume: Template, Examples and Bullet Rewrites (2026)",
     tag: "AI Engineering Careers",
@@ -386,6 +391,7 @@ const CURATED: Record<string, string[]> = {
   "/blog/hermes-agent-vs-openclaw": ["/blog/agent-zero-vs-hermes-agent", "/blog/hermes-agent-alternatives", "/blog/hermes-agent-nous-research-guide"],
   "/blog/claude-code-vs-cursor": ["/blog/what-is-an-agent-harness", "/blog/best-ai-coding-agents", "/blog/claude-code-skills"],
   "/blog/openclaw-alternatives": ["/blog/hermes-agent-vs-openclaw", "/blog/hermes-agent-alternatives", "/blog/agent-zero-vs-hermes-agent"],
+  "/blog/why-business-teams-resist-ai": ["/blog/fallacies-of-llm-systems", "/blog/conways-law-ai", "/blog/ai-guardrails"],
   "/blog/conways-law-ai": ["/blog/ai-agent-observability", "/blog/llm-routing", "/blog/ai-guardrails"],
   "/blog/fallacies-of-llm-systems": ["/blog/llm-deployment-challenges", "/blog/ai-guardrails", "/blog/rag-evaluation-metrics"],
   "/blog/ai-engineering-books": ["/blog/conways-law-ai", "/blog/fallacies-of-llm-systems", "/blog/ai-agent-observability"],
