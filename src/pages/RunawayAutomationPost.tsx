@@ -93,7 +93,6 @@ const RunawayAutomationPost = () => {
 
   const incidents = [
     ["Knight Capital, Aug 2012", "A trading router sent more than 4 million orders in the first 45 minutes of trading while trying to fill 212 customer orders", "About $440M pre-tax by Knight's count; over $460M by the SEC's", "No procedure to halt the router; 97 automated warning emails before the open went unread"],
-    ["Lambda + S3 loop, 2019", "A function wrote its output to the same bucket and prefix that triggered it, and re-invoked itself for about 40 hours", "About $40,000 (the engineer's own account)", "No cost alarm, no concurrency limit"],
     ["Railway production volume, Apr 2026", "A coding agent working on a staging task found an account-wide API token and deleted a production database volume", "Production data gone until restored from offsite backups", "A token with far more reach than the task; an API delete with no undo window"],
     ["Our document pipeline", "About 10,000 duplicates were processed because they landed in the watched folder", "About $10,000", "No dedupe, no budget, no volume check"],
   ];
@@ -291,19 +290,14 @@ const RunawayAutomationPost = () => {
                   the seven correct servers, which made things worse. Knight agreed to merge with Getco that December.
                 </P>
 
-                <H3 id="lambda-loop">The Lambda loop: a platform that now protects you, partly</H3>
+                <H3 id="lambda-loop">The cloud loop: a platform that now protects you, partly</H3>
                 <P>
-                  In{" "}
-                  <A href="https://levelup.gitconnected.com/how-we-accidentally-burned-40-000-by-calling-recursive-patterns-571fe5ede90">one engineer's account of a 2019 incident</A>,
-                  a temporary AWS Lambda function converted files and wrote the result to the same S3 location that
-                  triggered it. Each write started the function again. It ran for about 40 hours and cost about
-                  $40,000. The requested cost alarms had never been set up.
-                </P>
-                <P>
-                  That loop was common enough that AWS built{" "}
+                  The same shape exists in plain cloud plumbing. A function that writes its output to the same place
+                  that triggers it will start itself again on every write, and keep going until someone notices the
+                  bill. AWS built{" "}
                   <A href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html">recursive loop detection</A>{" "}
-                  into Lambda, on by default: it stops a chain after about 16 invocations.{" "}
-                  <A href="https://aws.amazon.com/about-aws/whats-new/2024/10/aws-lambda-detects-stops-recursive-loops-lambda-s3">S3 loops were added in October 2024</A>.
+                  into Lambda for exactly this, on by default: it stops a chain after about 16 invocations.{" "}
+                  <A href="https://aws.amazon.com/about-aws/whats-new/2024/10/aws-lambda-detects-stops-recursive-loops-lambda-s3">Loops through S3 were added in October 2024</A>.
                   But the same page says that when a service such as DynamoDB is part of the loop, Lambda cannot
                   currently detect it. Platform guardrails help. They do not replace your own.
                 </P>
@@ -543,7 +537,6 @@ const RunawayAutomationPost = () => {
                   <li>• <A href="https://www.sec.gov/newsroom/press-releases/2013-222">SEC — press release on Knight Capital (Oct 16, 2013)</A> · <A href="https://www.sec.gov/litigation/admin/2013/34-70694.pdf">administrative order, Release No. 34-70694</A></li>
                   <li>• <A href="https://www.sec.gov/Archives/edgar/data/0001060749/000119312512332176/d391111dex991.htm">Knight Capital Group — press release on the loss (Aug 2, 2012)</A></li>
                   <li>• <A href="https://www.law.cornell.edu/cfr/text/17/240.15c3-5">17 CFR 240.15c3-5 — risk management controls for brokers with market access</A></li>
-                  <li>• <A href="https://levelup.gitconnected.com/how-we-accidentally-burned-40-000-by-calling-recursive-patterns-571fe5ede90">Dheeraj Inampudi — How we accidentally burned $40,000 by calling recursive patterns (2022)</A></li>
                   <li>• <A href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html">AWS Lambda — recursive loop detection</A> · <A href="https://aws.amazon.com/about-aws/whats-new/2024/10/aws-lambda-detects-stops-recursive-loops-lambda-s3">S3 support (Oct 2024)</A> · <A href="https://aws.amazon.com/about-aws/whats-new/2026/08/lambda-recursion-regions">all commercial regions (Aug 2026)</A></li>
                   <li>• <A href="https://blog.railway.com/p/your-ai-wants-to-nuke-your-database">Railway — Your AI wants to nuke your database (Apr 2026)</A> · <A href="https://railway.com/changelog/2026-05-01-undoable-deletes">undoable deletes changelog</A></li>
                   <li>• <A href="https://www.theregister.com/2025/07/22/replit_saastr_response/">The Register — Replit's response to the SaaStr database deletion (Jul 2025)</A></li>
@@ -557,8 +550,8 @@ const RunawayAutomationPost = () => {
                   <li>• <A href="https://artificialintelligenceact.eu/article/14/">EU AI Act — Article 14, human oversight</A> · <A href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/">NIST AI RMF core</A></li>
                 </ul>
                 <p className="text-muted-foreground leading-relaxed mt-4 text-xs sm:text-sm italic">
-                  The document pipeline incident is our own. The Lambda story is one engineer's first-person account,
-                  and the Replit case is from press reports; neither has a published post-mortem from the vendor. The
+                  The document pipeline incident is our own. The Replit case is from press reports, with no published
+                  post-mortem from the vendor. The
                   $10 million a minute figure is our arithmetic from the reported loss. Provider limits change often,
                   so check the linked pages before relying on them. Sources checked November 30, 2026.
                 </p>

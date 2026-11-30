@@ -42,7 +42,7 @@ In safety engineering this is James Reason's Swiss cheese model: every layer had
 
 Two details in the SEC's order matter more than the deployment mistake. The system sent 97 automated emails naming the problem before the market opened, and nobody read them. And Knight had no procedure for halting the router when it misbehaved.
 
-**A Lambda loop, 2019.** In one engineer's account, a temporary AWS Lambda function wrote its output to the same S3 location that triggered it. It re-invoked itself for about 40 hours and cost about $40,000. AWS has since added loop detection to Lambda, on by default, but its own documentation says it cannot detect loops that pass through services such as DynamoDB.
+**The cloud loop.** A function that writes its output to the same place that triggers it will start itself again on every write. AWS added loop detection to Lambda for exactly this, on by default, but its own documentation says it cannot detect loops that pass through services such as DynamoDB. Platform guardrails help. They do not replace your own.
 
 **A coding agent, April 2026.** Railway described an agent that was working on a staging task, found an API token with account-wide reach, and deleted a production database volume. The data came back from offsite backups, and Railway added a 48-hour undo window to API deletes.
 
