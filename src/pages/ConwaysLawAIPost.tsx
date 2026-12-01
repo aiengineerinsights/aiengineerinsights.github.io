@@ -352,7 +352,7 @@ const ConwaysLawAIPost = () => {
                   <Link to="/blog/what-is-an-agent-harness" className="text-primary hover:underline">what an agent harness is</Link>.
                   Fundamentals of Software Architecture now has a section on team topologies too; our{" "}
                   <Link to="/blog/ai-engineering-books" className="text-primary hover:underline">AI architect reading map</Link>{" "}
-                  shows how it fits with the AI engineering books.
+                  shows how it fits with the AI engineering books. Getting the business side to accept what these teams build is a separate problem: see <Link to="/blog/why-business-teams-resist-ai" className="text-primary hover:underline">why business teams resist AI</Link>.
                 </P>
               </section>
 

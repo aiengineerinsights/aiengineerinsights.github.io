@@ -143,7 +143,7 @@ const EmbeddingModelForRagPost = () => {
                   every document chunk is embedded once at ingest time and stored in a{" "}
                   <Link to="/blog/vector-database-for-rag" className="text-primary hover:underline">vector database</Link>;
                   every user query is embedded with the same model at query time, and nearest-neighbour search
-                  returns the chunks whose vectors are closest to the query's vector.
+                  returns the chunks whose vectors are closest to the query's vector. The <Link to="/blog/retrieval-augmented-generation-guide" className="text-primary hover:underline">complete RAG guide</Link> shows where this step sits in the whole pipeline.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   Most RAG retrieval is <strong>asymmetric</strong>: a short question needs to retrieve a longer

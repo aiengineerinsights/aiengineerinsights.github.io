@@ -221,7 +221,7 @@ const MCPvsAPIPost = () => {
                   Each server offers three standard primitives: <strong>Tools</strong> (actions the model can call, like
                   "create a GitHub issue"), <strong>Resources</strong> (data/context the app can read, like a file or
                   record), and <strong>Prompts</strong> (reusable templates a user can invoke). Servers run over{" "}
-                  <strong>stdio</strong> for local processes or <strong>streamable HTTP</strong> for remote ones. Because
+                  <strong>stdio</strong> for local processes or <strong>streamable HTTP</strong> for remote ones (see <Link to="/blog/remote-mcp-servers" className="text-primary hover:underline">remote MCP servers explained</Link>). Because
                   the primitives are standard and self-describing, the host can list a server's tools at runtime — no
                   hard-coding.
                 </p>

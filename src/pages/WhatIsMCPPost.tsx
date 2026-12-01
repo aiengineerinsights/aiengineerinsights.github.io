@@ -283,7 +283,7 @@ const WhatIsMCPPost = () => {
                   creating one MCP client per server. Each client maintains a dedicated connection to its server.
                   Local servers using stdio typically serve a single client; remote servers using Streamable HTTP
                   typically serve many (
-                  <RefLink href="https://modelcontextprotocol.io/docs/learn/architecture">MCP docs — Architecture</RefLink>).
+                  <RefLink href="https://modelcontextprotocol.io/docs/learn/architecture">MCP docs — Architecture</RefLink>). For the remote case, see <Link to="/blog/remote-mcp-servers" className="text-primary hover:underline">remote MCP servers explained</Link>.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   The protocol is organized in two layers (
@@ -406,7 +406,7 @@ const WhatIsMCPPost = () => {
                   One habit worth forming early: treat MCP servers like any other dependency you grant access to.
                   A server that exposes tools is a server that can act on your behalf, so read what a server does
                   and scope its permissions (which directories, which repos, which credentials) before wiring it
-                  into an agent that runs unattended.
+                  into an agent that runs unattended. Our guide to <Link to="/blog/mcp-server-trust-permissions" className="text-primary hover:underline">MCP server trust and permissions</Link> goes through this in detail.
                 </p>
               </section>
 

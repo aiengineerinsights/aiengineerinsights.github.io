@@ -166,7 +166,7 @@ const VectorDatabaseForRagPost = () => {
                   <Link to="/blog/rag-vs-fine-tuning" className="text-primary hover:underline">retrieval-augmented generation pipeline</Link>,
                   the vector database is the store that sits between your{" "}
                   <Link to="/blog/rag-chunking-strategies" className="text-primary hover:underline">chunking step</Link>{" "}
-                  and the language model. It does two jobs. At <strong>ingest time</strong>, each chunk is run
+                  and the language model (the whole flow is in our <Link to="/blog/retrieval-augmented-generation-guide" className="text-primary hover:underline">complete RAG guide</Link>). It does two jobs. At <strong>ingest time</strong>, each chunk is run
                   through an embedding model to produce a vector, and that vector is written to the database
                   together with an id, the original text, and whatever metadata you attach (source file, section,
                   tenant, date). At <strong>query time</strong>, the user's question is embedded with the same

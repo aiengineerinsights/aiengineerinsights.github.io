@@ -158,7 +158,7 @@ const RagVsFineTuningPost = () => {
                   chunks, and those chunks are injected into the prompt before the model answers — the technique{" "}
                   <RefLink href="https://ibm.com/think/topics/rag-vs-fine-tuning">was introduced by Meta AI in a 2020 paper</RefLink>{" "}
                   and has since become the default way to ground LLM answers in an organization's own documents. The
-                  model's weights never change.
+                  model's weights never change. The full pipeline is covered in our <Link to="/blog/retrieval-augmented-generation-guide" className="text-primary hover:underline">guide to retrieval-augmented generation</Link>.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   <strong>Fine-tuning</strong> takes a pretrained model and continues training it on a focused,

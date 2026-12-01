@@ -185,7 +185,7 @@ const ClaudeCodeVsCursorPost = () => {
                   <strong>subagents</strong> with their own context, enforce rules with <strong>hooks</strong> (for example
                   running the formatter after every edit), and load reusable <strong>skills</strong> for your team's
                   workflows. It also runs where an editor can't: over SSH, in GitHub Actions, or headless with{" "}
-                  <code>claude -p</code> in a script.
+                  <code>claude -p</code> in a script. Our <Link to="/blog/claude-code-best-practices" className="text-primary hover:underline">Claude Code best practices</Link> guide covers that setup.
                 </P>
                 <H3 id="workflow-cursor">Where Cursor is stronger</H3>
                 <P>

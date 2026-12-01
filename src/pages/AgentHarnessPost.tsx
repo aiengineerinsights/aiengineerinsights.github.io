@@ -258,6 +258,7 @@ const AgentHarnessPost = () => {
                   <Link to="/blog/agent-runtimes-explained" className="text-primary hover:underline">agent runtime</Link>{" "}
                   determines whether it keeps working in production: it persists state so a crash doesn't lose an
                   hour of work, sandboxes tools, retries failures, traces every step, and pauses for human approval.
+                  A worked example of those limits is in <Link to="/blog/autonomous-ai-agent-guardrails" className="text-primary hover:underline">guardrails for autonomous AI systems</Link>, and <Link to="/blog/how-meta-muse-works" className="text-primary hover:underline">how Meta Muse works</Link> shows one shipped design.
                   A clever harness on no runtime is a demo; a solid runtime with a weak harness is a reliable way to do
                   the wrong thing. Frameworks such as LangGraph, CrewAI, or the Claude Agent SDK sit between the two:
                   they are what you use to build your own harness, compared in our{" "}

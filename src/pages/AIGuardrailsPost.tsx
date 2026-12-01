@@ -433,7 +433,7 @@ const AIGuardrailsPost = () => {
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   <strong>Policy engines and human approval</strong> are the layer that does not involve judging anything:
                   the agent's credential is scoped so the action is impossible, a spend cap is enforced by the gateway, a
-                  sandbox contains the shell, and irreversible actions wait for a human. LangChain ships this as{" "}
+                  sandbox contains the shell, and irreversible actions wait for a human. We lay out this layer for an unattended pipeline in <Link to="/blog/autonomous-ai-agent-guardrails" className="text-primary hover:underline">guardrails for autonomous AI systems</Link>. LangChain ships this as{" "}
                   <code>HumanInTheLoopMiddleware</code> for "financial transactions and transfers, deleting or modifying
                   production data, sending communications to external parties." It is slow when it fires, which is why it
                   pairs with a model-based gate that decides <em>when</em> it should fire.

@@ -197,7 +197,7 @@ const AICodingAgentsPost = () => {
                   opposite philosophies. <strong>Cursor puts you in the driver's seat</strong> — it's a full IDE where AI
                   autocompletes, edits, and answers inline while you steer every change. <strong>Claude Code hands you the
                   passenger seat by choice</strong> — you describe an outcome in the terminal and it plans, edits across files,
-                  and runs commands autonomously, then you review the result.
+                  and runs commands autonomously, then you review the result. If you pick it, our <Link to="/blog/claude-code-best-practices" className="text-primary hover:underline">Claude Code best practices</Link> guide covers the setup.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   So the split is <strong>control vs. delegation</strong>. Cursor shines for daily, keystroke-level work where

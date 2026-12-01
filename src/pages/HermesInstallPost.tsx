@@ -128,7 +128,7 @@ const HermesInstallPost = () => {
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   Two options. For a GUI, download the <strong>Hermes Desktop</strong> installer from{" "}
                   <a href="https://hermes-agent.nousresearch.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">hermes-agent.nousresearch.com</a>{" "}
-                  and run it. For the terminal (CLI + desktop share one core and memory):
+                  and run it (our <Link to="/blog/hermes-agent-desktop-web-ui" className="text-primary hover:underline">Hermes desktop app and web UI guide</Link> covers it). For the terminal (CLI + desktop share one core and memory):
                 </p>
                 <div className="bg-muted/50 p-4 sm:p-5 rounded-lg mb-4 font-mono text-xs sm:text-sm overflow-x-auto">
                   <div>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</div>

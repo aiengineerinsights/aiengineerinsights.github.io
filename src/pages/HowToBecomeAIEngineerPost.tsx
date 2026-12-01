@@ -243,7 +243,7 @@ const HowToBecomeAIEngineerPost = () => {
                   Target the right role. "AI engineer," "ML engineer," "GenAI engineer," and the fast-growing{" "}
                   <Link to="/blog/forward-deployed-ai-engineer" className="text-primary hover:underline">forward-deployed AI engineer</Link>{" "}
                   all value shipped LLM work — but weight skills differently, so read the posting, not just the title. Build your
-                  resume around <em>outcomes</em> ("built a RAG system that cut support resolution time 30%"), not tools.
+                  resume around <em>outcomes</em> ("built a RAG system that cut support resolution time 30%"), not tools. Our <Link to="/blog/ai-engineer-resume" className="text-primary hover:underline">AI engineer resume guide</Link> has a template and bullet rewrites.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   Know the market you're entering: pay ranges widely by level, company, and city — we break the real numbers

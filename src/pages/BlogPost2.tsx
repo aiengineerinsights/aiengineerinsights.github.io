@@ -222,7 +222,7 @@ const BlogPost2 = () => {
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   These are grouped into three buckets — <strong>Cost &amp; Performance</strong>,{" "}
                   <strong>Quality &amp; Correctness</strong>, and <strong>Reliability &amp; Safety</strong> — and ordered
-                  roughly by how often they bite real deployments. Each challenge says <em>what</em> it is,{" "}
+                  roughly by how often they bite real deployments. (Getting the business side to accept the result is a separate problem, covered in <Link to="/blog/why-business-teams-resist-ai" className="text-primary hover:underline">why business teams resist AI</Link>.) Each challenge says <em>what</em> it is,{" "}
                   <em>when</em> it hits hardest, <em>how to handle</em> it, and gives a concrete <em>example</em>. If you're
                   standing up your first LLM feature, the first three (cost, latency, output quality) are where most teams
                   get surprised. For the assumptions that cause most of these problems in the first place, see{" "}

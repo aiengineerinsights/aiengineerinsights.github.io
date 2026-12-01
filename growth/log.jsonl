@@ -56,3 +56,8 @@
 {"ts":"2026-11-30T20:27:12+05:30","type":"borrow","by":"user","id":"b5","from":"morphllm.com","idea":"One how-to page per Claude Code feature: hooks, settings, usage limits","item":"topic-hubs"}
 {"ts":"2026-11-30T20:27:12+05:30","type":"borrow","by":"user","id":"b6","from":"morphllm.com","idea":"Codex vs Claude Code comparison page","item":"topic-hubs"}
 {"ts":"2026-11-30T20:30:30+05:30","type":"work","by":"user","item":"mentions","summary":"First outreach reply (1 of 18): a site asked for the salary guide's source list and method; sent it","ref":"#37"}
+{"ts":"2026-12-01T19:34:17+05:30","type":"work","by":"user","item":"interlinking","summary":"Added 27 in-article links across 19 posts, including inbound links for the two newest posts","ref":"#24"}
+{"ts":"2026-12-01T19:34:17+05:30","type":"work","by":"user","item":"topic-hubs","summary":"Hub repairs: MCP, RAG, agents and Claude Code pages now link to and from their sub-pages","ref":"#24"}
+{"ts":"2026-12-01T19:34:17+05:30","type":"work","by":"user","item":"sitemaps","summary":"Added last-modified dates to the seven sitemap entries that had none","ref":"#38"}
+{"ts":"2026-12-01T19:34:17+05:30","type":"work","by":"user","item":"crawl-and-index","summary":"Added an RSS feed at /rss.xml and /feed.xml, linked from every page","ref":"#23"}
+{"ts":"2026-12-01T19:34:17+05:30","type":"work","by":"user","item":"newsletter","summary":"Drafted issue 2 for 2 Dec","ref":"newsletter/issues/2026-12-02.md"}

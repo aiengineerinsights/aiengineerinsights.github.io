@@ -398,6 +398,8 @@ const HermesAgentPost = () => {
                   <li>• <Link to="/blog/hermes-agent-security" className="text-primary hover:underline">Is Hermes Agent safe?</Link> — the sandboxing model and how to run untrusted tasks</li>
                   <li>• <Link to="/blog/hermes-agent-alternatives" className="text-primary hover:underline">Hermes Agent alternatives</Link> — OpenClaw, LangGraph, CrewAI, AutoGen, and more, compared</li>
                   <li>• <Link to="/blog/hermes-agent-vs-openclaw" className="text-primary hover:underline">Hermes Agent vs OpenClaw</Link> — a head-to-head for picking between the two</li>
+                  <li>• <Link to="/blog/agent-zero-vs-hermes-agent" className="text-primary hover:underline">Agent Zero vs Hermes Agent</Link> — a three-way comparison that includes OpenClaw</li>
+                  <li>• <Link to="/blog/hermes-claude-code-orchestration" className="text-primary hover:underline">Hermes with Claude Code</Link> — using Hermes as an orchestrator for coding</li>
                   <li>• <Link to="/blog/hermes-agent-troubleshooting" className="text-primary hover:underline">Troubleshooting common errors</Link> — starting with <code>hermes doctor</code></li>
                 </ul>
               </section>

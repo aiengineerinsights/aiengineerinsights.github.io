@@ -1502,6 +1502,40 @@ try {
   const llmsFull = `# ${SITE_NAME} — Full Content\n\n> Complete text of all articles on ${SITE} for LLM ingestion. Index: ${SITE}/llms.txt\n\n${fullTexts.join('\n\n---\n\n')}\n`
   writeFileSync(join(dist, 'llms-full.txt'), llmsFull)
   console.log(`SEO: wrote dist/llms-full.txt (${Math.round(llmsFull.length / 1024)} KB)`)
+
+  // RSS feed of every dated post, newest first, for feed readers and platforms
+  // that import from a feed. Served at /rss.xml and /feed.xml.
+  const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  const rfc822 = (d) => new Date(`${d}T00:00:00Z`).toUTCString()
+  const feedItems = [...pages, ...posts]
+    .filter((r) => r.date && !r.noindex)
+    .sort((a, b) => (b.date < a.date ? -1 : b.date > a.date ? 1 : 0))
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${xml(SITE_NAME)}</title>
+    <link>${SITE}/</link>
+    <description>Practical guides for AI engineers: careers, agents, RAG and LLM systems.</description>
+    <language>en</language>
+    <lastBuildDate>${feedItems.length ? rfc822(feedItems[0].dateModified || feedItems[0].date) : new Date().toUTCString()}</lastBuildDate>
+    <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
+${feedItems
+  .map(
+    (r) => `    <item>
+      <title>${xml(r.title)}</title>
+      <link>${SITE}${r.path}/</link>
+      <guid isPermaLink="true">${SITE}${r.path}/</guid>
+      <pubDate>${rfc822(r.date)}</pubDate>
+      <description>${xml(r.description)}</description>
+    </item>`
+  )
+  .join('\n')}
+  </channel>
+</rss>
+`
+  writeFileSync(join(dist, 'rss.xml'), rss)
+  writeFileSync(join(dist, 'feed.xml'), rss)
+  console.log(`SEO: wrote dist/rss.xml and dist/feed.xml (${feedItems.length} posts)`)
   console.log(`SEO: ${pages.length + posts.length} routes fully prerendered`)
 } finally {
   await vite.close()

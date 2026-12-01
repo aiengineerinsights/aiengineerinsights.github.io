@@ -316,7 +316,7 @@ const AIAgentsExplainedPost = () => {
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   When multiple agents coordinate — one planning, others executing — you get a multi-agent system. Google's{" "}
                   <Link to="/blog/google-a2a" className="text-primary hover:underline">A2A protocol</Link> is one attempt
-                  at a standard for how those peer agents talk to each other.
+                  at a standard for how those peer agents talk to each other. The common ways to arrange them are in <Link to="/blog/multi-agent-orchestration-patterns" className="text-primary hover:underline">multi-agent orchestration patterns</Link>.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   For a measured look at how close models are to doing real professional work, see our breakdown of <Link to="/blog/openai-gdpval" className="text-primary hover:underline">OpenAI's GDPval benchmark</Link>.
@@ -342,21 +342,21 @@ const AIAgentsExplainedPost = () => {
                 <h2 id="build" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">How to build an AI agent</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   You don't need a framework to start — the minimum viable agent is an LLM, a few tools, and a loop — but
-                  frameworks handle the plumbing once you go past a prototype. The practical path:
+                  frameworks handle the plumbing once you go past a prototype, and an <Link to="/blog/agent-runtimes-explained" className="text-primary hover:underline">agent runtime</Link> with <Link to="/blog/ai-agent-sandboxing" className="text-primary hover:underline">sandboxed tools</Link> keeps it running safely in production. The practical path:
                 </p>
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ol className="space-y-2 text-sm sm:text-base list-decimal list-inside">
                     <li><strong>Pick a capable model.</strong> Agent reliability lives and dies on the reasoning core; use a strong frontier model while you're getting it working.</li>
                     <li><strong>Define one clear goal and a small tool set.</strong> Two or three good tools beat ten flaky ones. Narrow scope first.</li>
-                    <li><strong>Wrap it in a loop.</strong> Let the model plan, call a tool, read the result, and decide again — with a hard stop on steps or cost.</li>
+                    <li><strong>Wrap it in a loop.</strong> Let the model plan, call a tool, read the result, and decide again — with a hard stop on steps or cost. The code around the model that does this is called an <Link to="/blog/what-is-an-agent-harness" className="text-primary hover:underline">agent harness</Link>.</li>
                     <li><strong>Add memory and guardrails.</strong> Persist what matters — see our guide to <Link to="/blog/ai-agent-memory" className="text-primary hover:underline">AI agent memory</Link> for short-term vs long-term approaches — validate tool inputs/outputs, and keep a human in the loop for risky actions.</li>
-                    <li><strong>Evaluate relentlessly.</strong> Agents fail in long, compounding ways — build evals before you scale, not after.</li>
+                    <li><strong>Evaluate relentlessly.</strong> Agents fail in long, compounding ways — build evals before you scale, not after. <Link to="/blog/ai-agent-observability" className="text-primary hover:underline">Agent observability</Link> covers the tracing you need for that.</li>
                   </ol>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   Common frameworks in 2026: <strong>LangGraph</strong> (graph-based control), <strong>CrewAI</strong>{" "}
                   (multi-agent roles), the <strong>Claude Agent SDK</strong>, and the <strong>OpenAI Agents SDK</strong> —
-                  most now speak <RefLink href="https://modelcontextprotocol.io/">MCP</RefLink> for tools. If agent
+                  most now speak <RefLink href="https://modelcontextprotocol.io/">MCP</RefLink> for tools; our <Link to="/blog/open-source-ai-agent-frameworks" className="text-primary hover:underline">open-source agent frameworks guide</Link> compares them. If agent
                   engineering is a skill you're building toward, our{" "}
                   <Link to="/ai-engineering-roadmap" className="text-primary hover:underline">AI engineering roadmap</Link>{" "}
                   and <Link to="/blog/ai-engineer-skills" className="text-primary hover:underline">AI engineer skills checklist</Link>{" "}

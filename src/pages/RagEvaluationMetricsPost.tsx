@@ -142,6 +142,7 @@ const RagEvaluationMetricsPost = () => {
                 <h2 id="what-is" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">What are RAG evaluation metrics?</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   A <Link to="/blog/rag-vs-fine-tuning" className="text-primary hover:underline">RAG pipeline</Link>{" "}
+                  (the whole flow is in our <Link to="/blog/retrieval-augmented-generation-guide" className="text-primary hover:underline">complete RAG guide</Link>){" "}
                   has two places it can fail: the <strong>retriever</strong> can pull back the wrong chunks (or miss
                   the right ones), and the <strong>generator</strong> can drift off-topic or invent facts that sound
                   plausible but aren't in the context it was given. RAG evaluation metrics exist to measure each edge

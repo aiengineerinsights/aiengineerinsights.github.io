@@ -271,7 +271,7 @@ forbidden_modules = ["app.legacy"]
                 <P>
                   Set these up in order, top to bottom, and stop when the problems stop. A solo developer on a small
                   repo may never need more than the first five rows. New to the commands themselves? Keep the{" "}
-                  <In to="/blog/claude-code-cheat-sheet">Claude Code cheat sheet</In> open alongside this guide.
+                  <In to="/blog/claude-code-cheat-sheet">Claude Code cheat sheet</In> open alongside this guide. Still choosing a tool? See <In to="/blog/claude-code-vs-cursor">Claude Code vs Cursor</In> and <In to="/blog/best-ai-coding-agents">the best AI coding agents compared</In>.
                 </P>
               </section>
 
@@ -540,7 +540,7 @@ paths:
                   <C>/loop</C> is different: it repeats a prompt on a time interval, which suits polling ("every 15
                   minutes, check CI"). A Stop hook is the deterministic version of a goal, because your script decides.
                   The full comparison, with the Ralph loop plugin, is in{" "}
-                  <In to="/blog/claude-code-goal-loop">/goal vs /loop vs Ralph loop</In>.
+                  <In to="/blog/claude-code-goal-loop">/goal vs /loop vs Ralph loop</In>. For running Claude Code under another agent, see <In to="/blog/hermes-claude-code-orchestration">Hermes as an orchestrator for Claude Code</In>.
                 </P>
 
                 <H3 id="scripts">Scripts and CI</H3>
