@@ -83,7 +83,7 @@ slotted under a pillar and cross-linked on publish.
 
 ## 5. Entity / E-E-A-T (make the authority machine-readable)
 
-- **One consistent author identity** everywhere: "Gurram Poorna Prudhvi — Lead AI
+- **One consistent author identity** everywhere: "Poorna Prudhvi Gurram — Lead AI
   Engineer." Never vary it.
 - **`Person` schema with `sameAs`** pointing to the author's X, LinkedIn, and GitHub
   (once those exist — see distribution playbook). This links the site's expertise to

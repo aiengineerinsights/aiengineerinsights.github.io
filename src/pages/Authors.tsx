@@ -39,7 +39,7 @@ const Authors = () => {
     },
     {
       id: "gurram-poorna-prudhvi",
-      name: "Gurram Poorna Prudhvi",
+      name: "Poorna Prudhvi Gurram",
       role: "AI Engineering Lead",
       avatar: prudhviprofilePic, // No profile picture provided
       bio: "Prudhvi is an AI Engineering Lead with a decade in applied AI and ML. He builds NLP, LLM and agent systems that are judged by revenue impact and business value, and takes them end to end, from data pipelines and model training to LLM applications and agentic workflows. He approaches problems through a systems lens, caring as much about reliability, cost, and evaluation as about model quality, and writes here to share practical lessons from building AI in production.",

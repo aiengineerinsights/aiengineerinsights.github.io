@@ -13,7 +13,7 @@ const PostByline = ({ date, readTime }: PostBylineProps) => (
     <span>
       By{" "}
       <Link to="/authors" className="font-medium text-foreground hover:text-primary hover:underline">
-        Gurram Poorna Prudhvi
+        Poorna Prudhvi Gurram
       </Link>
       , AI Engineering Lead
     </span>

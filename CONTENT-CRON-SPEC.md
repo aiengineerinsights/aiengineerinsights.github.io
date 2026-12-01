@@ -86,7 +86,7 @@ from Search Console + FAQ). See `docs/adr/0001-explore-with-ai-cta.md`.
 - FAQ section in the page **and** matching `faqs` in `postbuild-seo.mjs`
   (emits FAQPage schema — a rich-result and CTR lever).
 - Cite sources inline with the `RefLink` component.
-- Byline: Gurram Poorna Prudhvi. This is a real person's name, so **every claim
+- Byline: Poorna Prudhvi Gurram. This is a real person's name, so **every claim
   needs 2+ independent sources or it gets cut.** Never invent a statistic,
   benchmark, quote, price, or date.
 - Internal links to related posts in the cluster.

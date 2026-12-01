@@ -50,7 +50,7 @@ Answer the job so explicitly and machine-scannably the engine can extract it.
 4. **Cite sources + use statistics + short quotations.** Back claims with named,
    linked sources and concrete numbers. Keep quotes 1–2 sentences, attributed.
    (These are the highest-lift GEO methods in the literature — see §6 caveat.)
-5. **E-E-A-T signals.** Real byline (Gurram Poorna Prudhvi / the author), date,
+5. **E-E-A-T signals.** Real byline (Poorna Prudhvi Gurram / the author), date,
    and where relevant the author's experience. Matters most for trust/YMYL topics.
 6. **A concrete example per point.** Show the situation where the advice bites —
    it's more citable and more useful than an abstract claim.

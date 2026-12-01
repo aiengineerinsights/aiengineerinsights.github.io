@@ -114,7 +114,7 @@ const OpenClawAlternativesPost = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <Link to="/authors" className="hover:text-primary transition-colors">
-                      <div className="font-semibold text-base sm:text-lg hover:underline">Gurram Poorna Prudhvi</div>
+                      <div className="font-semibold text-base sm:text-lg hover:underline">Poorna Prudhvi Gurram</div>
                     </Link>
                     <p className="text-muted-foreground text-sm sm:text-base">AI Engineering Lead</p>
                   </div>
@@ -197,7 +197,8 @@ const OpenClawAlternativesPost = () => {
                   <Link to="/blog/hermes-agent-vs-openclaw" className="text-primary hover:underline">Hermes Agent vs OpenClaw comparison</Link>{" "}
                   goes deeper, and the{" "}
                   <Link to="/blog/how-to-install-hermes-agent" className="text-primary hover:underline">install guide</Link>{" "}
-                  gets you running.
+                  gets you running. For everything else, start at the{" "}
+                  <Link to="/blog/hermes-agent-nous-research-guide" className="text-primary hover:underline">Hermes Agent guide</Link>.
                 </P>
 
                 <H3 id="nanoclaw">2. NanoClaw: every agent in its own container</H3>

@@ -145,7 +145,7 @@ const ClaudeCodeSkillsPost = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <Link to="/authors" className="hover:text-primary transition-colors">
-                      <div className="font-semibold text-base sm:text-lg hover:underline">Gurram Poorna Prudhvi</div>
+                      <div className="font-semibold text-base sm:text-lg hover:underline">Poorna Prudhvi Gurram</div>
                     </Link>
                     <p className="text-muted-foreground text-sm sm:text-base">AI Engineering Lead</p>
                   </div>

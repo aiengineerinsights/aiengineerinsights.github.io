@@ -18,8 +18,7 @@ const AUTHORS = {
     '@type': 'Person',
     '@id': `${SITE}/authors/#gurram-poorna-prudhvi`,
     name: 'Poorna Prudhvi Gurram',
-    // The name is written two ways on the site and on profiles; both are
-    // listed so the markup matches the visible byline (issue #22).
+    // Older forms of the name, still used on some profiles and in the PDF.
     alternateName: ['Gurram Poorna Prudhvi', 'Poorna Prudhvi'],
     jobTitle: 'AI Engineering Lead',
     url: `${SITE}/authors/#gurram-poorna-prudhvi`,

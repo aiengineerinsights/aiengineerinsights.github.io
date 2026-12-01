@@ -73,7 +73,7 @@ const HermesAgentPost = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <Link to="/authors" className="hover:text-primary transition-colors">
-                      <div className="font-semibold text-base sm:text-lg hover:underline">Gurram Poorna Prudhvi</div>
+                      <div className="font-semibold text-base sm:text-lg hover:underline">Poorna Prudhvi Gurram</div>
                     </Link>
                     <p className="text-muted-foreground text-sm sm:text-base">AI Engineering Lead</p>
                   </div>
@@ -399,6 +399,8 @@ const HermesAgentPost = () => {
                   <li>• <Link to="/blog/hermes-agent-alternatives" className="text-primary hover:underline">Hermes Agent alternatives</Link> — OpenClaw, LangGraph, CrewAI, AutoGen, and more, compared</li>
                   <li>• <Link to="/blog/hermes-agent-vs-openclaw" className="text-primary hover:underline">Hermes Agent vs OpenClaw</Link> — a head-to-head for picking between the two</li>
                   <li>• <Link to="/blog/agent-zero-vs-hermes-agent" className="text-primary hover:underline">Agent Zero vs Hermes Agent</Link> — a three-way comparison that includes OpenClaw</li>
+                  <li>• <Link to="/blog/meta-muse-vs-openclaw-vs-hermes-agent" className="text-primary hover:underline">Meta Muse vs OpenClaw vs Hermes Agent</Link> — renting a hosted agent versus running your own</li>
+                  <li>• <Link to="/blog/openclaw-alternatives" className="text-primary hover:underline">OpenClaw alternatives</Link> — the other self-hosted assistants, if you are still choosing</li>
                   <li>• <Link to="/blog/hermes-claude-code-orchestration" className="text-primary hover:underline">Hermes with Claude Code</Link> — using Hermes as an orchestrator for coding</li>
                   <li>• <Link to="/blog/hermes-agent-troubleshooting" className="text-primary hover:underline">Troubleshooting common errors</Link> — starting with <code>hermes doctor</code></li>
                 </ul>

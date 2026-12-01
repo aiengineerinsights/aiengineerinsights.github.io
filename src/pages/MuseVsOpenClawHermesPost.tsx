@@ -156,7 +156,7 @@ const MuseVsOpenClawHermesPost = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <Link to="/authors" className="hover:text-primary transition-colors">
-                      <div className="font-semibold text-base sm:text-lg hover:underline">Gurram Poorna Prudhvi</div>
+                      <div className="font-semibold text-base sm:text-lg hover:underline">Poorna Prudhvi Gurram</div>
                     </Link>
                     <p className="text-muted-foreground text-sm sm:text-base">AI Engineering Lead</p>
                   </div>
@@ -335,7 +335,8 @@ const MuseVsOpenClawHermesPost = () => {
                   <A href={SRC.hermesRelease}>Version 0.23.3</A> added a one-question first-run setup. Its{" "}
                   <A href={SRC.hermesMessaging}>messaging gateway</A> covers Telegram, Discord, Slack, WhatsApp,
                   Signal, Email and more. Our <In to="/blog/how-to-install-hermes-agent">Hermes install guide</In>{" "}
-                  walks through it.
+                  walks through it. The <In to="/blog/hermes-agent-nous-research-guide">Hermes Agent guide</In>{" "}
+                  covers the rest.
                 </P>
                 <P>
                   With either self-hosted agent you also need a model key and a machine that stays on. That is the

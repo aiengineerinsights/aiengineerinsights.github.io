@@ -28,7 +28,7 @@ Read `docs/POST-STRUCTURE.md` (what goes where on the page) and `CONTENT-CRON-SP
 - **An incident needs two independent sources**, or it is described without the specific figures. One person's account is not enough to carry it.
 - Figures repeated across vendor blogs often have no study behind them. Trace to the study or leave it out, and say so in the post.
 - Another product's brand name brings impressions without clicks. Prefer "versus", "alternatives" and "how to" angles.
-- Site byline: "Gurram Poorna Prudhvi". Newsletter and outreach sign-off: "Poorna Prudhvi". Which single form to use everywhere is an open decision (issue #22); do not change names until it is made.
+- Author name everywhere on the site (byline, author markup, authors page): "Poorna Prudhvi Gurram", decided 1 Dec 2026 (issue #22). The newsletter and outreach sign-off stays "Poorna Prudhvi" unless the owner says otherwise.
 - A new post is registered in seven places plus the question list: `src/routes.tsx`, `scripts/postbuild-seo.mjs`, `public/sitemap.xml`, `public/llms.txt`, `src/components/RelatedPosts.tsx`, `src/pages/BlogsPage.tsx`, `src/components/LatestInsights.tsx`, and `src/config/exploreWithAI.ts`. It also needs a hero diagram and `public/og-<slug>.png` (1200×630).
 - FAQ text on the page must match the `faqs` entry in `scripts/postbuild-seo.mjs` exactly.
 
