@@ -72,3 +72,8 @@
 {"ts":"2026-12-01T23:43:40+05:30","type":"work","by":"user","item":"topic-hubs","summary":"Hermes guide links to its last two missing sub-pages and both link back","ref":"0dbac9b #24"}
 {"ts":"2026-12-01T23:43:40+05:30","type":"decision","by":"user","item":"author-identity","text":"Author name on the site is Poorna Prudhvi Gurram","id":"d5"}
 {"ts":"2026-12-01T23:43:40+05:30","type":"decision","by":"user","item":"prune-and-merge","text":"Keep the Hugging Face incident post as its own page; do not merge it","id":"d6"}
+{"ts":"2026-12-01T23:47:01+05:30","type":"borrow","by":"user","from":"promptquorum.com","idea":"A calculator readers return to, like their VRAM calculator; ours could be a model cost or context-size calculator","item":"calculators","id":"b7"}
+{"ts":"2026-12-01T23:47:01+05:30","type":"borrow","by":"user","from":"promptquorum.com","idea":"A dated quarterly report page built from our own collected data, like their State of Local AI","item":"original-datasets","id":"b8"}
+{"ts":"2026-12-01T23:47:01+05:30","type":"borrow","by":"user","from":"promptquorum.com","idea":"Hands-on test pages for agent tools we already cover, with our own run and screenshots","item":"first-hand-proof","id":"b9"}
+{"ts":"2026-12-01T23:47:01+05:30","type":"borrow","by":"user","from":"promptquorum.com","idea":"A browsable directory page that links every tool review and guide in one cluster","item":"topic-hubs","id":"b10"}
+{"ts":"2026-12-01T23:47:01+05:30","type":"work","by":"user","item":"competitor-watch","summary":"Wrote the competitor list in four tiers from 30 target keywords; added promptquorum.com","ref":"growth/competitors.md #42"}
