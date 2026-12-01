@@ -13,7 +13,6 @@ const A2ABlogPost = lazyWithReload(() => import("./pages/A2ABlogPost"));
 const AgenticLLMPost = lazyWithReload(() => import("./pages/AgenticLLMPost"));
 const GDPvalBlogPost = lazyWithReload(() => import("./pages/GDPvalBlogPost"));
 const BlogPost2 = lazyWithReload(() => import("./pages/BlogPost2"));
-const BlogPost3 = lazyWithReload(() => import("./pages/BlogPost3"));
 const OllamaBlogPost = lazyWithReload(() => import("./pages/OllamaBlogPost"));
 const HermesAgentPost = lazyWithReload(() => import("./pages/HermesAgentPost"));
 const RagPillarPost = lazyWithReload(() => import("./pages/RagPillarPost"));
@@ -155,7 +154,7 @@ const AppRoutes = () => (
       <Route path="/blog/openai-gdpval" element={<GDPvalBlogPost />} />
       <Route path="/blog/mlops-best-practices" element={<BlogPost1 />} />
       <Route path="/blog/llm-deployment-challenges" element={<BlogPost2 />} />
-      <Route path="/blog/building-robust-ai-data-pipelines" element={<BlogPost3 />} />
+      <Route path="/blog/building-robust-ai-data-pipelines" element={<Navigate to="/blog/mlops-best-practices#data-pipelines" replace />} />
       <Route path="/blog/rag-chunking-strategies" element={<RagChunkingStrategiesPost />} />
       <Route path="/blog/vector-database-for-rag" element={<VectorDatabaseForRagPost />} />
       <Route path="/blog/open-source-ai-agent-frameworks" element={<AgentFrameworksComparedPost />} />

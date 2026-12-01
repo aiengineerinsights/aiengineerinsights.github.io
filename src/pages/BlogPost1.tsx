@@ -157,6 +157,60 @@ const faqs = [
   },
 ];
 
+// Merged in from the former data pipelines post (Dec 2026): the pipeline
+// practices that the MLOps list above does not already cover.
+const dataPractices = [
+  {
+    id: "data-idempotency",
+    title: "Make every step idempotent and re-runnable",
+    what: "Re-running a pipeline (or a single task) on the same input must produce the same output — no duplicates, no drift. Use deterministic transforms, upserts/merge instead of blind inserts, and partition overwrites.",
+    when: "Essential the first time a job fails halfway and you have to re-run it — which is always. Non-idempotent pipelines create silent duplicates that corrupt aggregates and features.",
+    example: "A nightly job dies after loading half a partition. Because writes are idempotent merges keyed by id, the retry safely completes the partition with zero duplicates — no manual cleanup.",
+  },
+  {
+    id: "data-schema",
+    title: "Treat schema as a contract, and version it",
+    what: "Define explicit schemas and data contracts between producers and consumers, and manage evolution deliberately (add columns backward-compatibly; never silently change types). Tools: schema registries, dbt contracts, Avro/Protobuf.",
+    when: "Critical when different teams own the producer and the consumer — the classic 'they changed the column and broke our model' failure.",
+    example: "A producer renames a field. A contract test in CI fails the change before it ships, forcing a coordinated migration instead of a 3am pipeline break.",
+  },
+  {
+    id: "data-layers",
+    title: "Separate raw, cleaned, and modeled layers (medallion)",
+    what: "Land source data immutably (bronze), produce a validated/cleaned layer (silver), and build modeled features/aggregates (gold). Each layer is reproducible from the one before it.",
+    when: "Pays off the moment you need to reprocess history with new logic — you rebuild from immutable raw instead of having destroyed the original.",
+    example: "A bug in feature logic shipped last month. Because raw data was preserved, you fix the transform and backfill correct features for the whole period — impossible if you'd overwritten the source.",
+  },
+  {
+    id: "data-orchestration",
+    title: "Orchestrate with real dependencies, retries, and backfills",
+    what: "Model the pipeline as a DAG with explicit dependencies, automatic retries with backoff, and first-class backfill support — not a chain of cron jobs that assume the previous one finished. Tools: Airflow, Dagster, Prefect.",
+    when: "Necessary as soon as tasks depend on each other or you need to reprocess a date range. Cron chains fail silently and can't backfill.",
+    example: "A source is late by two hours. The orchestrator waits on the dependency and retries rather than running the downstream job on missing data and producing a wrong daily report.",
+  },
+  {
+    id: "data-late-data",
+    title: "Handle late and out-of-order data explicitly",
+    what: "In streaming or event data, records arrive late or out of order. Use event-time processing, watermarks, and windowing so results are correct rather than whatever happened to arrive first.",
+    when: "Critical for real-time and event-driven pipelines (clickstreams, IoT, logs) where processing-time logic silently drops or misassigns late events.",
+    example: "Mobile events arrive hours late from offline devices. Event-time windowing attributes them to the correct day, instead of dropping them and undercounting.",
+  },
+  {
+    id: "data-cost-performance",
+    title: "Design for cost and performance (formats, partitioning, small files)",
+    what: "Use columnar formats (Parquet), partition by query patterns, compact small files, and prune/cluster to scan less. Storage and scan cost dominate data-pipeline bills.",
+    when: "Matters most at scale and on pay-per-scan warehouses (BigQuery, Snowflake, Athena), where a naive layout can 10x cost and runtime for the same result.",
+    example: "A table stored as thousands of tiny JSON files is slow and expensive to query. Converting to partitioned Parquet cuts query time and cost dramatically for identical results.",
+  },
+  {
+    id: "data-testing",
+    title: "Test pipelines like software (CI on data logic)",
+    what: "Unit-test transformations, run data tests in CI, and validate on sample data before merging. Pipelines are code and deserve the same discipline as any service.",
+    when: "Prevents the 'it ran fine locally' class of breakage, especially as the number of models and transformations grows.",
+    example: "A refactor of a join subtly changes row counts. A CI data test catches the regression on sample data before it reaches production and silently skews a model's training set.",
+  },
+];
+
 const BlogPost1 = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -251,11 +305,36 @@ const BlogPost1 = () => {
                       <span className="text-muted-foreground">{p.example}</span>
                     </p>
                   </div>
-                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
-                  Before any of this, the data has to arrive clean: see <Link to="/blog/building-robust-ai-data-pipelines" className="text-primary hover:underline">building robust AI data pipelines</Link>. Once models are live, the problems shift to <Link to="/blog/llm-deployment-challenges" className="text-primary hover:underline">LLM deployment challenges</Link> and <Link to="/blog/rag-evaluation-metrics" className="text-primary hover:underline">measuring retrieval quality</Link>.
-                </p>
               </section>
               ))}
+
+              <section className="mb-6 sm:mb-8">
+                <h2 id="data-pipelines" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Data pipeline practices MLOps depends on</h2>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  Every practice above assumes the data arrives clean, once, and on time. Validation, feature
+                  consistency, lineage, cost and governance are covered in the list already. These are the pipeline
+                  practices it does not cover.
+                </p>
+                {dataPractices.map((p) => (
+                  <div key={p.id} className="mb-5">
+                    <h3 id={p.id} className="text-lg sm:text-xl font-semibold mb-2">{p.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed mb-3 text-sm sm:text-base">{p.what}</p>
+                    <div className="bg-muted/50 p-4 sm:p-5 rounded-lg">
+                      <p className="text-sm sm:text-base mb-2">
+                        <strong className="text-foreground">When it matters most:</strong>{" "}
+                        <span className="text-muted-foreground">{p.when}</span>
+                      </p>
+                      <p className="text-sm sm:text-base">
+                        <strong className="text-foreground">Example:</strong>{" "}
+                        <span className="text-muted-foreground">{p.example}</span>
+                      </p>
+                    </div>
+                  </div>
+                ))}
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  Once models are live, the problems shift to <Link to="/blog/llm-deployment-challenges" className="text-primary hover:underline">LLM deployment challenges</Link> and <Link to="/blog/rag-evaluation-metrics" className="text-primary hover:underline">measuring retrieval quality</Link>.
+                </p>
+              </section>
 
               <section className="mb-6 sm:mb-8">
                 <h2 id="mlops-vs-llmops" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Is MLOps the same as LLMOps?</h2>

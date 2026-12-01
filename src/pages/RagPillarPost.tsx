@@ -286,7 +286,50 @@ const RagPillarPost = () => {
               </section>
 
               <section className="mb-6 sm:mb-8">
-                <h2 id="explore-the-cluster" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">6. The Full RAG Guide: Every Spoke in One Place</h2>
+                <h2 id="debugging-rag" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">6. Debugging RAG: Match the Symptom to the Layer</h2>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  When a RAG system gives a bad answer, the first job is to find which layer failed. Look at the
+                  retrieved chunks before you touch the prompt: if the right passage is not there, no prompt will fix it.
+                </p>
+                <ul className="space-y-3 text-muted-foreground text-sm sm:text-base mb-4">
+                  <li>
+                    <strong className="text-foreground">The right passage was never retrieved.</strong> This is a
+                    retrieval problem, and context recall is the number that shows it. Check how the documents were
+                    split (<Link to="/blog/rag-chunking-strategies" className="text-primary hover:underline">chunking strategies</Link>),
+                    whether the embedding model suits your domain and language
+                    (<Link to="/blog/embedding-model-for-rag" className="text-primary hover:underline">choosing an embedding model</Link>),
+                    and whether exact terms such as product codes need keyword matching alongside vectors.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">The right passage was retrieved, buried under irrelevant ones.</strong>{" "}
+                    Context precision is low. Retrieve fewer chunks, add a reranker, or filter on metadata before the
+                    vector search (<Link to="/blog/vector-database-for-rag" className="text-primary hover:underline">vector database choices</Link>).
+                  </li>
+                  <li>
+                    <strong className="text-foreground">The passage was there and the answer still contradicts it.</strong>{" "}
+                    This is a generation problem, measured as faithfulness. Tighten the instruction to answer only
+                    from the context, ask for citations, and test with a stronger model before changing retrieval.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">The answer is correct for last month.</strong> The index is
+                    stale. This is an ingestion problem: check when each source was last re-indexed and whether
+                    deleted documents are removed from the store.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">You changed something and cannot tell if it helped.</strong>{" "}
+                    You need a fixed test set before more tuning. Start with a few dozen real questions and the
+                    passages that answer them (<Link to="/blog/rag-evaluation-metrics" className="text-primary hover:underline">RAG evaluation metrics</Link>).
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Retrieval is fine and the tone or format is wrong.</strong>{" "}
+                    Retrieval cannot fix behavior. That is the case for prompt changes or fine-tuning
+                    (<Link to="/blog/rag-vs-fine-tuning" className="text-primary hover:underline">RAG vs. fine-tuning</Link>).
+                  </li>
+                </ul>
+              </section>
+
+              <section className="mb-6 sm:mb-8">
+                <h2 id="explore-the-cluster" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">7. The Full RAG Guide: Every Spoke in One Place</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   This page is the hub. Each guide below goes deep on one decision in building a RAG system:
                 </p>
@@ -310,7 +353,7 @@ const RagPillarPost = () => {
               <ExploreWithAI path="/blog/retrieval-augmented-generation-guide" variant="questions" />
 
               <section className="mb-6 sm:mb-8">
-                <h2 id="faq" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">7. Frequently Asked Questions</h2>
+                <h2 id="faq" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">8. Frequently Asked Questions</h2>
 
                 {faqs.map((item, i) => (
                   <div key={i}>
@@ -321,7 +364,7 @@ const RagPillarPost = () => {
               </section>
 
               <section className="mb-6 sm:mb-8">
-                <h2 id="resources" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">8. Resources</h2>
+                <h2 id="resources" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">9. Resources</h2>
                 <ul className="space-y-2 text-sm sm:text-base text-muted-foreground">
                   <li>• <RefLink href="https://csrc.nist.gov/glossary/term/retrieval_augmented_generation">NIST AI glossary — Retrieval-Augmented Generation</RefLink></li>
                   <li>• <RefLink href="https://www.ibm.com/think/topics/retrieval-augmented-generation">IBM — What is RAG?</RefLink></li>

@@ -232,7 +232,8 @@ const ClaudeCodeVsCursorPost = () => {
                 <P>
                   Project instructions can be shared too: Claude Code reads <code>CLAUDE.md</code> and also{" "}
                   <code>AGENTS.md</code>, and Cursor accepts <code>AGENTS.md</code> as an alternative to{" "}
-                  <code>.cursor/rules</code>. One <code>AGENTS.md</code> file can brief both.
+                  <code>.cursor/rules</code>. One <code>AGENTS.md</code> file can brief both. For what to put in the file, see the{" "}
+                  <Link to="/blog/claude-md-template" className="text-primary hover:underline">CLAUDE.md template</Link>.
                 </P>
               </section>
 

@@ -16,13 +16,33 @@ const OG_IMAGE = `${SITE}/og-image.png`
 const AUTHORS = {
   poorna: {
     '@type': 'Person',
+    '@id': `${SITE}/authors/#gurram-poorna-prudhvi`,
     name: 'Poorna Prudhvi Gurram',
-    url: `${SITE}/authors`,
+    // The name is written two ways on the site and on profiles; both are
+    // listed so the markup matches the visible byline (issue #22).
+    alternateName: ['Gurram Poorna Prudhvi', 'Poorna Prudhvi'],
+    jobTitle: 'AI Engineering Lead',
+    url: `${SITE}/authors/#gurram-poorna-prudhvi`,
+    knowsAbout: ['AI engineering', 'Large language models', 'AI agents', 'Retrieval-augmented generation', 'MLOps'],
+    sameAs: [
+      'https://www.linkedin.com/in/poornagurram',
+      'https://github.com/poornagurram',
+      'https://medium.com/@poornaprudhvi',
+      'https://dev.to/poornagurram',
+      'https://aiengineerinsights.hashnode.dev',
+      'https://topmate.io/poorna_prudhvi_gurram',
+    ],
   },
   vishnu: {
     '@type': 'Person',
+    '@id': `${SITE}/authors/#vishnu-vardhan-lanka`,
     name: 'Vishnu Vardhan Sai Lanka',
-    url: `${SITE}/authors`,
+    jobTitle: 'AI Engineer',
+    url: `${SITE}/authors/#vishnu-vardhan-lanka`,
+    sameAs: [
+      'https://github.com/VishnuVardhanSaiLanka',
+      'https://www.linkedin.com/in/vishnu-vardhan-sai-lanka-26316016b/',
+    ],
   },
   team: { '@type': 'Organization', name: SITE_NAME, url: SITE },
 }
@@ -115,7 +135,7 @@ const pages = [
   },
   {
     path: '/ai-engineering-roadmap',
-    dateModified: '2026-10-10',
+    dateModified: '2026-12-01',
     title: 'AI Engineering Roadmap 2026: How to Become an AI Engineer (Free PDF)',
     seoTitle: 'AI Engineer Roadmap 2026: AI Engineering Roadmap + PDF',
     description:
@@ -720,7 +740,7 @@ const posts = [
     description:
       'RAG pairs an LLM with a retrieval system so it answers from your documents, not just memory. How it works, Naive vs Advanced vs Modular RAG, the full stack, and when to use it over fine-tuning.',
     date: '2026-10-28',
-    dateModified: '2026-10-28',
+    dateModified: '2026-12-01',
     author: 'poorna',
     image: '/og-retrieval-augmented-generation-guide.png',
     faqs: [
@@ -1253,10 +1273,12 @@ const posts = [
   },
   {
     path: '/blog/google-a2a',
-    title: 'Architectural Insights: A2A as a Protocol for Peer AI Agents',
+    title: 'What Is the A2A Protocol? Agent2Agent for Peer AI Agents, Explained',
+    seoTitle: 'What Is the A2A Protocol? Agent2Agent Explained',
     description:
-      'An open standard from Google for inter-agent communication, enabling AI agents to collaborate as peers without exposing their internal workings.',
+      'What the A2A (Agent2Agent) protocol is: an open standard from Google for agent-to-agent communication, so AI agents collaborate as peers without exposing internals.',
     date: '2025-07-30',
+    dateModified: '2026-12-01',
     author: 'vishnu',
   },
   {
@@ -1292,7 +1314,7 @@ const posts = [
     description:
       'An impact-ordered guide to 14 MLOps best practices, plus how LLMOps differs — each with when it matters and an example.',
     date: '2026-07-25',
-    dateModified: '2026-11-13',
+    dateModified: '2026-12-01',
     author: 'poorna',
     image: '/og-mlops-best-practices.png',
     faqs: [
@@ -1321,16 +1343,6 @@ const posts = [
       { q: 'How do I stop an LLM from hallucinating?', a: 'You can\'t eliminate it, but you can contain it: ground answers with retrieval over trusted sources, tell the model to answer only from provided context, cite sources, evaluate against a test set, and add human review for high-stakes outputs.' },
       { q: 'Is self-hosting an LLM actually cheaper than an API?', a: 'Usually not, unless utilization is high. Cost analyses from OpenRouter and Nodus Compute both find self-hosting only beats a competitive per-token API once a GPU is busy a large share of the hours you\'re paying for — often 70%+ for frontier-class models, or hundreds of millions of tokens/day to beat the cheapest API serving the same open model. Bursty or office-hours-only traffic almost never clears that bar.' },
     ],
-  },
-  {
-    path: '/blog/building-robust-ai-data-pipelines',
-    title: 'Building Robust AI Data Pipelines: 12 Practices, Ordered by Impact',
-    seoTitle: 'Building Robust AI Data Pipelines: 12 Practices (2026)',
-    description:
-      'The 12 practices that make AI data pipelines robust — validation gates, idempotency, schema contracts, medallion layers, observability — with examples.',
-    date: '2026-07-26',
-    author: 'poorna',
-    image: '/og-building-robust-ai-data-pipelines.png',
   },
 ]
 
@@ -1413,7 +1425,23 @@ function writeRoute({ path, title, seoTitle, description, date, dateModified, au
     html = html.replace(/(<meta name="robots" content=")[^"]*(")/, '$1noindex, follow$2')
   }
 
+  // The authors page carries the full Person nodes; posts refer to the same ids.
+  if (path === '/authors') {
+    const profileLd = {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      url,
+      name: title,
+      hasPart: [AUTHORS.poorna, AUTHORS.vishnu],
+    }
+    html = html.replace(
+      '</head>',
+      `    <script type="application/ld+json">${JSON.stringify(profileLd)}</script>\n  </head>`
+    )
+  }
+
   if (date) {
+    put(/(<meta name="author" content=")[^"]*(")/, esc((AUTHORS[author] || AUTHORS.team).name))
     html = html.replace(/(<meta property="og:type" content=")website(")/, (_m, p1, p2) => p1 + 'article' + p2)
     const jsonLd = {
       '@context': 'https://schema.org',

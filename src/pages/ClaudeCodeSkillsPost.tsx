@@ -179,7 +179,9 @@ const ClaudeCodeSkillsPost = () => {
                 others from plugin marketplaces with <code>/plugin install</code>, and only install skills you trust,
                 because they can run code. For the built-in commands and shortcuts, see the{" "}
                 <Link to="/blog/claude-code-cheat-sheet" className="text-primary hover:underline">Claude Code cheat sheet</Link>; for where skills fit beside CLAUDE.md and hooks, see{" "}
-                <Link to="/blog/claude-code-best-practices" className="text-primary hover:underline">Claude Code best practices</Link>.
+                <Link to="/blog/claude-code-best-practices" className="text-primary hover:underline">Claude Code best practices</Link>. Two related guides: a{" "}
+                <Link to="/blog/claude-md-template" className="text-primary hover:underline">CLAUDE.md template</Link> and how the{" "}
+                <Link to="/blog/claude-code-goal-loop" className="text-primary hover:underline">/goal loop</Link> keeps a session working until a condition holds.
               </p>
             </div>
 

@@ -353,7 +353,7 @@ const ALL_POSTS = [
   },
   {
     slug: "/blog/google-a2a",
-    title: "Architectural Insights: A2A as a Protocol for Peer AI Agents",
+    title: "What Is the A2A Protocol? Agent2Agent for Peer AI Agents, Explained",
     tag: "AI Agents",
   },
   {
@@ -375,11 +375,6 @@ const ALL_POSTS = [
     slug: "/blog/llm-deployment-challenges",
     title: "12 LLM Deployment Challenges — And How to Handle Each",
     tag: "LLM Deployment",
-  },
-  {
-    slug: "/blog/building-robust-ai-data-pipelines",
-    title: "Building Robust AI Data Pipelines: 12 Practices",
-    tag: "Data Engineering",
   },
 ];
 

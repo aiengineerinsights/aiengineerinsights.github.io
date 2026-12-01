@@ -700,7 +700,7 @@ export const insights = [
       link: "/blog/ollama-mac-local-ai-2025"
     },
     {
-      title: "Architectural Insights: A2A as a Protocol for Peer AI Agents",
+      title: "What Is the A2A Protocol? Agent2Agent for Peer AI Agents, Explained",
       excerpt: "A deep dive into Google's open Agent2Agent (A2A) standard—why its seemingly simple choices matter and what they mean for real‑world multi‑agent systems.",
       readTime: "15 min read",
       date: "Aug 5, 2025",

@@ -17,6 +17,8 @@ const phases = [
     phase: "Phase 1 · Foundation",
     duration: "2–4 months",
     title: "Programming & Math Fundamentals",
+    project: "A command-line tool or small API in Python with tests, kept in Git, that loads a dataset and reports summary statistics.",
+    ready: "You can write and test a few hundred lines of Python without a tutorial open, and explain what a matrix multiplication and a derivative are doing in plain words.",
     icon: Code,
     summary:
       "Every AI engineer stands on solid software and math foundations. Get fluent in Python and comfortable with the math that makes models tick before touching a neural network.",
@@ -37,6 +39,8 @@ const phases = [
     phase: "Phase 2 · Core AI",
     duration: "3–6 months",
     title: "Machine Learning & Deep Learning",
+    project: "Train a classical model and a small neural network on the same public dataset, compare them on a held-out test set, and write up why one won.",
+    ready: "You can pick an evaluation metric for a problem and defend it, and you can tell overfitting from underfitting by reading a training curve.",
     icon: Brain,
     summary:
       "Learn how models actually learn. Work through classical ML first, then deep learning, always pairing theory with hands-on training so the intuition sticks.",
@@ -57,6 +61,8 @@ const phases = [
     phase: "Phase 3 · Engineering",
     duration: "3–5 months",
     title: "MLOps & Production Systems",
+    project: "Take the Phase 2 model and serve it: an API in a container, deployed to a cloud service, with request logging and one automated test that runs on every commit.",
+    ready: "Someone else can call your model over the network, and you would know within an hour if its inputs or its quality changed.",
     icon: Settings,
     summary:
       "The gap between a notebook and a product is engineering. This is where most aspiring AI engineers stall — and where the real jobs are. Learn to ship, monitor, and maintain models in production.",
@@ -76,6 +82,8 @@ const phases = [
     phase: "Phase 4 · Data",
     duration: "2–4 months",
     title: "Data Engineering & Infrastructure",
+    project: "A scheduled pipeline that pulls from a real source, validates the data, and writes a clean table your Phase 3 service reads from.",
+    ready: "You can re-run yesterday's pipeline without creating duplicates, and a bad upstream file gets rejected instead of reaching the model.",
     icon: Database,
     summary:
       "Models are only as good as their data. Learn to build reliable pipelines and feature stores so your systems are fed clean, well-governed data at scale.",
@@ -95,6 +103,8 @@ const phases = [
     phase: "Phase 5 · Specialization",
     duration: "Ongoing",
     title: "Choose Your Focus Area",
+    project: "For the LLM track: a retrieval-augmented question-answering app over your own documents, with a small evaluation set and a written note on where it fails.",
+    ready: "You have one project in your focus area that a stranger can run from the README, with measured results instead of screenshots.",
     icon: Target,
     summary:
       "Generalists get hired; specialists get promoted. Pick a lane — LLMs and agents are the hottest right now — and go deep enough to build non-trivial systems in it.",
@@ -114,6 +124,8 @@ const phases = [
     phase: "Phase 6 · Leadership",
     duration: "Ongoing",
     title: "Team & Communication Skills",
+    project: "A one-page design document for one of your projects: the problem, the options you rejected, the risks, and how you would know it is working.",
+    ready: "You can explain a trade-off you made to a non-engineer in two minutes, and review someone else's pull request usefully.",
     icon: Users,
     summary:
       "Senior AI engineering is as much about judgment and communication as code. Learn to align stakeholders, mentor others, and build AI responsibly.",
@@ -192,7 +204,7 @@ const RoadmapPage = () => {
               AI Engineer Roadmap 2026: The Complete AI Engineering Roadmap, Step by Step (Free PDF)
             </h1>
             <p className="text-sm text-muted-foreground mb-4">
-              Updated <time dateTime="2026-10-10">Oct 10, 2026</time>
+              Updated <time dateTime="2026-12-01">Dec 1, 2026</time>
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
               This AI engineer roadmap (also called the AI engineering roadmap) takes you from Python and math fundamentals through
@@ -255,6 +267,69 @@ const RoadmapPage = () => {
             </p>
           </section>
 
+          <section className="mb-10">
+            <h2 id="at-a-glance" className="text-2xl font-bold mb-3">The AI engineer roadmap at a glance</h2>
+            <div className="overflow-x-auto rounded-lg border border-border">
+              <table className="w-full text-sm text-left">
+                <thead className="bg-muted/50">
+                  <tr>
+                    <th className="p-3 font-semibold">Phase</th>
+                    <th className="p-3 font-semibold">What you learn</th>
+                    <th className="p-3 font-semibold">Time</th>
+                    <th className="p-3 font-semibold">Proof you finished</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {phases.map((p) => (
+                    <tr key={p.phase} className="border-t border-border align-top">
+                      <td className="p-3 whitespace-nowrap">{p.phase.split(" · ")[0]}</td>
+                      <td className="p-3">{p.title}</td>
+                      <td className="p-3 whitespace-nowrap">{p.duration}</td>
+                      <td className="p-3 text-muted-foreground">{p.project}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-muted-foreground mt-3">
+              The time ranges are planning estimates, not measurements. Your starting point changes them more than
+              anything else.
+            </p>
+          </section>
+
+          <section className="mb-10">
+            <h2 id="where-to-start" className="text-2xl font-bold mb-3">Where to start, by background</h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Few people need all six phases from the top. Start where your gap is.
+            </p>
+            <ul className="space-y-3 text-muted-foreground">
+              <li>
+                <strong className="text-foreground">Software engineer.</strong> Skim Phase 1 for the math only. Spend
+                your time on Phase 2, then go straight to Phase 5: your production habits already cover much of
+                Phase 3, and LLM application work rewards them. See{" "}
+                <Link to="/blog/how-to-become-an-ai-engineer" className="text-primary hover:underline">how to become an AI engineer</Link>{" "}
+                for the transition in detail.
+              </li>
+              <li>
+                <strong className="text-foreground">Data scientist or analyst.</strong> You have Phase 2. Your gap is
+                Phases 3 and 4: serving a model, testing it, and feeding it data on a schedule. Do the Phase 3
+                milestone project before anything else.
+              </li>
+              <li>
+                <strong className="text-foreground">Student or career changer.</strong> Do the phases in order and do
+                not skip the milestone projects. They become the portfolio that an{" "}
+                <Link to="/blog/ai-engineer-resume" className="text-primary hover:underline">AI engineer resume</Link>{" "}
+                is built from.
+              </li>
+              <li>
+                <strong className="text-foreground">Already shipping LLM features.</strong> Use Phases 3 to 5 as a
+                checklist of gaps: evaluation, monitoring and data quality are the usual ones. The{" "}
+                <Link to="/blog/ai-engineer-skills" className="text-primary hover:underline">AI engineer skills</Link>{" "}
+                guide lists what employers ask for.
+              </li>
+            </ul>
+          </section>
+
           <div className="space-y-6">
             {phases.map((p) => {
               const Icon = p.icon;
@@ -276,6 +351,16 @@ const RoadmapPage = () => {
                           <li key={it}>{it}</li>
                         ))}
                       </ul>
+                      <div className="bg-muted/50 rounded-lg p-4 mb-3 space-y-2 text-sm">
+                        <p>
+                          <strong className="text-foreground">Milestone project:</strong>{" "}
+                          <span className="text-muted-foreground">{p.project}</span>
+                        </p>
+                        <p>
+                          <strong className="text-foreground">Move on when:</strong>{" "}
+                          <span className="text-muted-foreground">{p.ready}</span>
+                        </p>
+                      </div>
                       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                         {p.resources.map((r) => {
                           const { href, sponsored } = affiliateUrl(r.url);

@@ -25,6 +25,10 @@ const Authors = () => {
       github: "https://github.com/VishnuVardhanSaiLanka",
       linkedin: "https://www.linkedin.com/in/vishnu-vardhan-sai-lanka-26316016b/",
       website: "https://vishnuvardhansailanka.github.io",
+      medium: undefined as string | undefined,
+      devto: undefined as string | undefined,
+      hashnode: undefined as string | undefined,
+      topmate: undefined as string | undefined,
       achievements: [
         "Published 50+ technical articles on AI engineering",
         "Contributor to multiple open-source ML projects",
@@ -46,6 +50,9 @@ const Authors = () => {
       github: "https://github.com/poornagurram",
       linkedin: "https://linkedin.com/in/poornagurram",
       website: "https://aiengineerinsights.com",
+      medium: "https://medium.com/@poornaprudhvi",
+      devto: "https://dev.to/poornagurram",
+      hashnode: "https://aiengineerinsights.hashnode.dev",
       topmate: topmateUrl("authors-page"),
       achievements: [
         "A decade building applied AI and ML systems with revenue impact",
@@ -73,7 +80,7 @@ const Authors = () => {
 
             <div className="max-w-4xl mx-auto">
               {authors.map((author) => (
-                <Card key={author.id} className="mb-8 overflow-hidden bg-gradient-card border-border">
+                <Card key={author.id} id={author.id} className="scroll-mt-24 mb-8 overflow-hidden bg-gradient-card border-border">
                   <div className="p-8">
                     {/* Header */}
                     <div className="flex flex-col md:flex-row items-center md:items-start gap-6 mb-6">
@@ -117,46 +124,35 @@ const Authors = () => {
                         )}
 
                         <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-                          <Button 
-                            variant="outline" 
-                            size="sm"
-                            onClick={() => window.open(`mailto:${author.email}`, '_blank')}
-                          >
-                            <Mail className="h-4 w-4 mr-2" />
-                            Email
+                          <Button variant="outline" size="sm" asChild>
+                            <a href={`mailto:${author.email}`}>
+                              <Mail className="h-4 w-4 mr-2" />
+                              Email
+                            </a>
                           </Button>
-                          <Button 
-                            variant="outline" 
-                            size="sm"
-                            onClick={() => window.open(author.github, '_blank')}
-                          >
-                            <Github className="h-4 w-4 mr-2" />
-                            GitHub
-                          </Button>
-                          <Button 
-                            variant="outline" 
-                            size="sm"
-                            onClick={() => window.open(author.linkedin, '_blank')}
-                          >
-                            <Linkedin className="h-4 w-4 mr-2" />
-                            LinkedIn
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => window.open(author.website, '_blank')}
-                          >
-                            <ExternalLink className="h-4 w-4 mr-2" />
-                            Website
-                          </Button>
+                          {[
+                            { href: author.github, label: "GitHub", icon: <Github className="h-4 w-4 mr-2" /> },
+                            { href: author.linkedin, label: "LinkedIn", icon: <Linkedin className="h-4 w-4 mr-2" /> },
+                            { href: author.medium, label: "Medium", icon: <ExternalLink className="h-4 w-4 mr-2" /> },
+                            { href: author.devto, label: "dev.to", icon: <ExternalLink className="h-4 w-4 mr-2" /> },
+                            { href: author.hashnode, label: "Hashnode", icon: <ExternalLink className="h-4 w-4 mr-2" /> },
+                            { href: author.website, label: "Website", icon: <ExternalLink className="h-4 w-4 mr-2" /> },
+                          ]
+                            .filter((link) => link.href)
+                            .map((link) => (
+                              <Button key={link.label} variant="outline" size="sm" asChild>
+                                <a href={link.href} target="_blank" rel="me noopener noreferrer">
+                                  {link.icon}
+                                  {link.label}
+                                </a>
+                              </Button>
+                            ))}
                           {author.topmate && (
-                            <Button
-                              size="sm"
-                              className="bg-amber-600 text-white hover:bg-amber-700"
-                              onClick={() => window.open(author.topmate, '_blank')}
-                            >
-                              <Video className="h-4 w-4 mr-2" />
-                              Book a 1:1
+                            <Button size="sm" className="bg-amber-600 text-white hover:bg-amber-700" asChild>
+                              <a href={author.topmate} target="_blank" rel="me noopener noreferrer">
+                                <Video className="h-4 w-4 mr-2" />
+                                Book a 1:1
+                              </a>
                             </Button>
                           )}
                         </div>

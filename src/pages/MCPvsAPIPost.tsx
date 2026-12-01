@@ -371,7 +371,7 @@ const MCPvsAPIPost = () => {
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ul className="space-y-2 text-sm sm:text-base">
                     <li>• <strong>MCP</strong> — agent ↔ <em>tools and data</em>. What this article is about.</li>
-                    <li>• <strong>A2A (Agent2Agent)</strong> — agent ↔ <em>agent</em>. Google's protocol for letting independent agents discover and delegate to each other, later donated to the Linux Foundation. MCP gives an agent its tools; A2A lets agents talk to one another. See our <Link to="/blog/google-a2a" className="text-primary hover:underline">deep dive on A2A</Link>.</li>
+                    <li>• <strong><Link to="/blog/google-a2a" className="text-primary hover:underline">A2A (Agent2Agent)</Link></strong> — agent ↔ <em>agent</em>. Google's protocol for letting independent agents discover and delegate to each other, later donated to the Linux Foundation. MCP gives an agent its tools; A2A lets agents talk to one another. See our <Link to="/blog/google-a2a" className="text-primary hover:underline">deep dive on A2A</Link>.</li>
                     <li>• <strong>ADK (Agent Development Kit)</strong> — not a protocol but Google's open-source <em>framework</em> for building agents; it speaks both MCP (for tools) and A2A (for agent-to-agent), which is a clean picture of how the layers stack.</li>
                     <li>• <strong>ACP and others</strong> — additional agent-communication efforts exist (e.g. IBM/BeeAI's ACP), but momentum in 2026 has consolidated around <strong>MCP for tools and A2A for agent-to-agent</strong>.</li>
                   </ul>

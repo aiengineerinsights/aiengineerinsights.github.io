@@ -57,7 +57,7 @@ class FileContent(BaseModel):
               </div>
               
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 lg:mb-6 leading-tight">
-                Architectural Insights: A2A as a Protocol for Peer AI Agents
+                What Is the A2A Protocol? Agent2Agent for Peer AI Agents, Explained
               </h1>
               
               <p className="text-lg lg:text-xl text-muted-foreground mb-6 lg:mb-8 leading-relaxed">
