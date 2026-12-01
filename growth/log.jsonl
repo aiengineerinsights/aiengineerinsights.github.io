@@ -68,3 +68,7 @@
 {"ts":"2026-12-01T23:33:21+05:30","type":"work","by":"user","item":"interlinking","summary":"Claude Code posts link to the CLAUDE.md template and goal loop; MCP vs API links to the A2A post","ref":"c3b37d2 #24"}
 {"ts":"2026-12-01T23:33:21+05:30","type":"work","by":"user","item":"prune-and-merge","summary":"Merged the data pipelines post into MLOps best practices with a redirect; retitled the A2A post to match search queries","ref":"c3b37d2 #27"}
 {"ts":"2026-12-01T23:33:26+05:30","type":"check_set","by":"user","item":"prune-and-merge","what":"Search position of the retitled A2A post, the expanded roadmap page and the RAG hub against their 31 Oct to 28 Nov figures","due":"2026-12-29","id":"c9"}
+{"ts":"2026-12-01T23:43:40+05:30","type":"work","by":"user","item":"author-identity","summary":"Site byline, authors page and instruction files now use one name form, matching the author markup","ref":"0dbac9b #22"}
+{"ts":"2026-12-01T23:43:40+05:30","type":"work","by":"user","item":"topic-hubs","summary":"Hermes guide links to its last two missing sub-pages and both link back","ref":"0dbac9b #24"}
+{"ts":"2026-12-01T23:43:40+05:30","type":"decision","by":"user","item":"author-identity","text":"Author name on the site is Poorna Prudhvi Gurram","id":"d5"}
+{"ts":"2026-12-01T23:43:40+05:30","type":"decision","by":"user","item":"prune-and-merge","text":"Keep the Hugging Face incident post as its own page; do not merge it","id":"d6"}
