@@ -62,3 +62,9 @@
 {"ts":"2026-12-01T19:34:17+05:30","type":"work","by":"user","item":"crawl-and-index","summary":"Added an RSS feed at /rss.xml and /feed.xml, linked from every page","ref":"#23"}
 {"ts":"2026-12-01T19:34:17+05:30","type":"work","by":"user","item":"newsletter","summary":"Drafted issue 2 for 2 Dec","ref":"newsletter/issues/2026-12-02.md"}
 {"ts":"2026-12-01T19:34:33+05:30","type":"check_result","by":"user","id":"c4","outcome":"Issue 2 drafted on 1 Dec, two days before the due date","on":"2026-12-01"}
+{"ts":"2026-12-01T23:33:21+05:30","type":"work","by":"user","item":"author-identity","summary":"Author markup with profile links on every post; authors page buttons are real links. Name form still to be decided","ref":"c3b37d2 #22"}
+{"ts":"2026-12-01T23:33:21+05:30","type":"work","by":"user","item":"printables","summary":"Roadmap PDF: tracking tags on the booking and site links. Roadmap page: overview table, milestone projects, where to start by background","ref":"c3b37d2 #21"}
+{"ts":"2026-12-01T23:33:21+05:30","type":"work","by":"user","item":"topic-hubs","summary":"RAG hub: new section matching symptoms to the layer that failed, linking all five sub-pages","ref":"c3b37d2 #24"}
+{"ts":"2026-12-01T23:33:21+05:30","type":"work","by":"user","item":"interlinking","summary":"Claude Code posts link to the CLAUDE.md template and goal loop; MCP vs API links to the A2A post","ref":"c3b37d2 #24"}
+{"ts":"2026-12-01T23:33:21+05:30","type":"work","by":"user","item":"prune-and-merge","summary":"Merged the data pipelines post into MLOps best practices with a redirect; retitled the A2A post to match search queries","ref":"c3b37d2 #27"}
+{"ts":"2026-12-01T23:33:26+05:30","type":"check_set","by":"user","item":"prune-and-merge","what":"Search position of the retitled A2A post, the expanded roadmap page and the RAG hub against their 31 Oct to 28 Nov figures","due":"2026-12-29","id":"c9"}
