@@ -77,3 +77,5 @@
 {"ts":"2026-12-01T23:47:01+05:30","type":"borrow","by":"user","from":"promptquorum.com","idea":"Hands-on test pages for agent tools we already cover, with our own run and screenshots","item":"first-hand-proof","id":"b9"}
 {"ts":"2026-12-01T23:47:01+05:30","type":"borrow","by":"user","from":"promptquorum.com","idea":"A browsable directory page that links every tool review and guide in one cluster","item":"topic-hubs","id":"b10"}
 {"ts":"2026-12-01T23:47:01+05:30","type":"work","by":"user","item":"competitor-watch","summary":"Wrote the competitor list in four tiers from 30 target keywords; added promptquorum.com","ref":"growth/competitors.md #42"}
+{"ts":"2026-12-01T23:53:09+05:30","type":"work","by":"user","item":"author-identity","summary":"Same author name now on Medium, dev.to and Hashnode profiles and in the roadmap PDF","ref":"44e15f1 #22"}
+{"ts":"2026-12-02T15:00:33+05:30","type":"work","by":"user","item":"refresh-decay","summary":"Refreshed the MCP server trust post: six sources re-checked, one outdated passage rewritten","ref":"1a845ad #27"}
