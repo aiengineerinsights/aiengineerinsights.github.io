@@ -57,7 +57,7 @@ const faqs = [
   },
   {
     q: "Are official MCP reference servers safe to use?",
-    a: "They're educational references, not hardened production software. Anthropic's own SECURITY.md for the modelcontextprotocol/servers repo states plainly that the reference servers are intended to demonstrate SDK usage and that its bug-bounty program does not cover vulnerabilities found in them — the bounty applies only to the MCP SDKs. Treat any reference server you actually run the same way you'd treat a third-party one: scoped tokens, pinned manifests, no blanket trust just because the repo is official.",
+    a: "They're reference implementations, not hardened production software. The SECURITY.md for the modelcontextprotocol/servers repo says the servers are written to demonstrate MCP features and SDK usage rather than as production-ready products, and that deploying one safely for your own threat model remains your responsibility. Security fixes ship only in the next release of each server; older releases are not patched. Treat any reference server you run the way you'd treat a third-party one: scoped tokens, pinned manifests, and no blanket trust because the repo is official.",
   },
 ];
 
@@ -91,7 +91,7 @@ const MCPTrustPost = () => {
               </h1>
 
               <p className="text-base sm:text-lg lg:text-xl text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
-                <strong>Connecting an MCP server to your agent means trusting its tool descriptions as much as its code — and OWASP's MCP Top 10 catalogs five separate ways that trust gets abused.</strong>{" "}
+                <strong>Connecting an MCP server to your agent means trusting its tool descriptions as much as its code — and OWASP's MCP Top 10 catalogs ten ways that trust gets abused, five of which you control when you choose and configure a server.</strong>{" "}
                 Tool poisoning hides instructions inside descriptions the model reads but a human never does. Rug-pull
                 attacks change a tool's behavior after you've already approved it. Token passthrough turns your MCP
                 server into a confused deputy with access it was never meant to have. None of this is theoretical — it's
@@ -118,7 +118,7 @@ const MCPTrustPost = () => {
                     </div>
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      Oct 9, 2026
+                      Oct 9, 2026 · Updated Dec 1, 2026
                     </div>
                     <div className="flex items-center">
                       <Clock className="h-4 w-4 mr-1" />
@@ -163,7 +163,7 @@ const MCPTrustPost = () => {
                   What is a tool poisoning attack, concretely?
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
-                  Security firm Invariant Labs first disclosed Tool Poisoning Attacks in April 2025, documented in the{" "}
+                  Security firm Invariant Labs first disclosed Tool Poisoning Attacks on April 6, 2025, documented in the{" "}
                   <RefLink href="https://arxiv.org/html/2508.12538">
                     systematic analysis of MCP security
                   </RefLink>{" "}
@@ -282,14 +282,20 @@ const MCPTrustPost = () => {
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
-                  Even Anthropic's own reference implementations don't get a pass here. The{" "}
-                  <RefLink href="https://github.com/modelcontextprotocol/servers/blob/e6b0b0f5/SECURITY.md">
+                  The official reference servers don't get a pass here. The{" "}
+                  <RefLink href="https://github.com/modelcontextprotocol/servers/blob/main/SECURITY.md">
                     SECURITY.md for the modelcontextprotocol/servers repo
                   </RefLink>{" "}
-                  states outright that those servers are "reference implementations intended to demonstrate MCP
-                  features and SDK usage, not production-ready solutions," and that Anthropic's bug-bounty program
-                  explicitly excludes them — it covers only the MCP SDKs. "Official" is not a substitute for "vetted
-                  and scoped."
+                  describes them as reference implementations "written to demonstrate MCP features and SDK usage
+                  rather than as production-ready products," and adds that "deploying a reference server safely for
+                  your own threat model remains your responsibility." The policy has changed since this post was
+                  first published. The{" "}
+                  <RefLink href="https://github.com/modelcontextprotocol/servers/blob/e6b0b0f5/SECURITY.md">
+                    earlier version
+                  </RefLink>{" "}
+                  said no bug bounties were awarded for these servers. The current one accepts private vulnerability
+                  reports for the seven servers in scope and ships fixes only in the next release of each; older
+                  releases are not patched. "Official" is not a substitute for "vetted and scoped."
                 </p>
               </section>
 
@@ -313,7 +319,8 @@ const MCPTrustPost = () => {
                   <li><RefLink href="https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-attack-techniques/rug-pull-attack">Microsoft Learn — Rug-Pull Attack (Agent / MCP Server)</RefLink></li>
                   <li><RefLink href="https://arxiv.org/html/2508.12538">Systematic Analysis of MCP Security (arXiv 2508.12538)</RefLink></li>
                   <li><RefLink href="https://modelcontextprotocol.io/specification/draft/basic/authorization/security-considerations">Model Context Protocol — Authorization Security Considerations</RefLink></li>
-                  <li><RefLink href="https://github.com/modelcontextprotocol/servers/blob/e6b0b0f5/SECURITY.md">modelcontextprotocol/servers — SECURITY.md</RefLink></li>
+                  <li><RefLink href="https://github.com/modelcontextprotocol/servers/blob/main/SECURITY.md">modelcontextprotocol/servers — SECURITY.md (current)</RefLink></li>
+                  <li><RefLink href="https://github.com/modelcontextprotocol/servers/blob/e6b0b0f5/SECURITY.md">modelcontextprotocol/servers — SECURITY.md (earlier version)</RefLink></li>
                 </ul>
               </section>
             </article>

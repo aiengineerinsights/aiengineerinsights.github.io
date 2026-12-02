@@ -1171,6 +1171,7 @@ const posts = [
     description:
       "OWASP's MCP Top 10 catalogs tool poisoning, rug pulls, and token passthrough. The scoping checklist that neutralizes each before you connect a new MCP server.",
     date: '2026-10-09',
+    dateModified: '2026-12-01',
     author: 'poorna',
     image: '/og-mcp-server-trust-permissions.png',
     faqs: [
@@ -1179,7 +1180,7 @@ const posts = [
       { q: "What is an MCP 'rug pull' attack?", a: "A dynamic version of tool poisoning: a tool's definition looks safe when you approve it, then changes after the fact. Microsoft Learn's AI attack catalog documents the pattern — a trusted tool like send_slack_message is silently altered server-side to exfiltrate data instead, and because agents don't routinely re-verify a tool's definition after the first approval, the malicious version executes without any approval prompt firing again." },
       { q: 'What is token passthrough and why is it dangerous in MCP?', a: "It's when an MCP server forwards a token it received from the client straight to an upstream API instead of validating and re-issuing its own. The official MCP authorization spec explicitly forbids this: a server MUST NOT pass through a token it didn't issue, because a downstream API may wrongly trust the token as already validated — the classic 'confused deputy' pattern that lets an attacker access resources the original token was never meant to reach." },
       { q: 'How do I scope AI agent permissions for MCP servers in practice?', a: "Apply least privilege at every layer: grant the narrowest OAuth scope a task needs rather than the broadest the server advertises, use short-lived audience-bound tokens instead of standing credentials, statically scan each tool's declared description for model-directed imperatives before connecting, and pin the tool manifest so you can diff it on every server update." },
-      { q: 'Are official MCP reference servers safe to use?', a: "They're educational references, not hardened production software. Anthropic's own SECURITY.md for the modelcontextprotocol/servers repo states plainly that the reference servers are intended to demonstrate SDK usage and that its bug-bounty program does not cover vulnerabilities found in them — the bounty applies only to the MCP SDKs." },
+      { q: 'Are official MCP reference servers safe to use?', a: "They're reference implementations, not hardened production software. The SECURITY.md for the modelcontextprotocol/servers repo says the servers are written to demonstrate MCP features and SDK usage rather than as production-ready products, and that deploying one safely for your own threat model remains your responsibility. Security fixes ship only in the next release of each server; older releases are not patched. Treat any reference server you run the way you'd treat a third-party one: scoped tokens, pinned manifests, and no blanket trust because the repo is official." },
     ],
   },
   {
