@@ -11,6 +11,9 @@ import TableOfContents from "@/components/TableOfContents";
 import HermesAlternativesHeroDiagram from "@/components/HermesAlternativesHeroDiagram";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { HERMES_CHEAT_SHEET } from "@/config/newsletterBonuses";
+import AffiliateLink from "@/components/AffiliateLink";
+import AffiliateDisclosure from "@/components/AffiliateDisclosure";
+import { affiliateUrl, anyAffiliateActive } from "@/config/affiliates";
 
 const HermesAlternativesPost = () => {
   const shortlistData = [
@@ -21,6 +24,11 @@ const HermesAlternativesPost = () => {
     { tool: "Open Interpreter", href: "https://github.com/OpenInterpreter/open-interpreter", type: "Local agent (single)", best: "Running code locally from natural language — a coding/automation agent" },
     { tool: "Agent Zero", href: "https://github.com/frdel/agent-zero", type: "Framework (build-your-own)", best: "A flexible, general-purpose agentic framework to shape yourself" },
   ];
+
+  const frameworksCourse = affiliateUrl(
+    "https://www.coursera.org/learn/agentic-ai-with-langgraph-crewai-autogen-and-beeai"
+  );
+  const showDisclosure = anyAffiliateActive("hostinger", "digitalocean", "coursera");
 
   return (
     <div className="min-h-screen bg-background">
@@ -85,7 +93,7 @@ const HermesAlternativesPost = () => {
                     </div>
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      <span>Updated <time dateTime="2026-11-25">Nov 25, 2026</time></span>
+                      <span>Updated <time dateTime="2026-12-02">Dec 2, 2026</time></span>
                     </div>
                     <div className="flex items-center">
                       <Clock className="h-4 w-4 mr-1" />
@@ -216,6 +224,20 @@ const HermesAlternativesPost = () => {
                   <Link to="/blog/what-makes-llms-agentic" className="text-primary hover:underline">what actually makes an LLM agentic</Link>{" "}
                   before you pick a framework — all three implement those properties, just with different ergonomics.
                 </p>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  To learn the three side by side, there is a Coursera course,{" "}
+                  <a
+                    href={frameworksCourse.href}
+                    target="_blank"
+                    rel={frameworksCourse.sponsored ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
+                    className="text-primary hover:underline"
+                  >
+                    Agentic AI with LangGraph, CrewAI, AutoGen and BeeAI
+                  </a>
+                  : three modules at intermediate level, covering LangGraph workflow patterns, CrewAI agents and tasks,
+                  and AG2 (the project formerly called AutoGen). We have not taken it; the outline is from the course page
+                  on December 2, 2026.
+                </p>
               </section>
 
               <section className="mb-6 sm:mb-8">
@@ -303,6 +325,33 @@ const HermesAlternativesPost = () => {
                   covers macOS, Windows, Linux, pip, and Docker — the fastest way to feel the "turnkey" difference before you
                   commit to a heavier framework.
                 </p>
+
+                <h3 id="where-to-run" className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Where to Run a Self-Hosted Agent</h3>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  Hermes Agent, OpenClaw and Agent Zero all run on your own computer, so a server is optional. It becomes
+                  useful when the agent has to stay reachable from your messaging apps while your laptop is closed. Two
+                  hosts publish a ready-made image (checked on December 2, 2026):
+                </p>
+                <ul className="space-y-2 text-sm sm:text-base text-muted-foreground mb-4">
+                  <li>
+                    • <strong><AffiliateLink program="hostinger" fallback="https://www.hostinger.com/applications/hermes-agent">Hostinger</AffiliateLink>.</strong>{" "}
+                    One-click VPS templates for both Hermes Agent and OpenClaw. The smallest plan it lists for them has
+                    1 vCPU and 4 GB of RAM.
+                  </li>
+                  <li>
+                    • <strong><AffiliateLink program="digitalocean" fallback="https://marketplace.digitalocean.com/apps/openclaw">DigitalOcean</AffiliateLink>.</strong>{" "}
+                    An OpenClaw 1-Click App in its Marketplace, built on Ubuntu 24.04. DigitalOcean's own example
+                    creates it on a 2 vCPU, 4 GB Droplet.
+                  </li>
+                </ul>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  We have not run these agents on either host, so read this as a list of where a ready-made image
+                  exists, not as a ranking. Any Linux server that can run Docker is another route. Whichever you pick, an
+                  agent on a public server needs the steps in our{" "}
+                  <Link to="/blog/hermes-agent-security" className="text-primary hover:underline">Hermes Agent security guide</Link>{" "}
+                  before you connect it to anything that matters.
+                </p>
+                {showDisclosure && <AffiliateDisclosure />}
               </section>
 
               <ExploreWithAI path="/blog/hermes-agent-alternatives" variant="questions" />
@@ -370,6 +419,9 @@ const HermesAlternativesPost = () => {
                   <li>• <a href="https://github.com/crewAIInc/crewAI" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">CrewAI — GitHub</a></li>
                   <li>• <a href="https://github.com/microsoft/autogen" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Microsoft AutoGen — GitHub</a></li>
                   <li>• <a href="https://github.com/OpenInterpreter/open-interpreter" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Open Interpreter — GitHub</a></li>
+                  <li>• <a href="https://www.hostinger.com/applications/hermes-agent" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Hermes Agent VPS template — Hostinger</a></li>
+                  <li>• <a href="https://www.hostinger.com/vps/docker/openclaw" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">OpenClaw VPS template — Hostinger</a></li>
+                  <li>• <a href="https://marketplace.digitalocean.com/apps/openclaw" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">OpenClaw 1-Click App — DigitalOcean Marketplace</a></li>
                   <li>• <a href="https://github.com/frdel/agent-zero" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Agent Zero — GitHub</a></li>
                 </ul>
                 <p className="text-muted-foreground leading-relaxed mt-4 text-xs sm:text-sm italic">

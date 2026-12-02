@@ -32,7 +32,19 @@ export const affiliates: Record<string, AffiliateProgram> = {
   pinecone: { enabled: false, url: "" },
   exponent: { enabled: false, url: "" },
   digitalocean: { enabled: false, url: "" },
+  hostinger: { enabled: false, url: "" },
 };
+
+/**
+ * True when at least one of the named programs is switched on. Pages use it to
+ * show the affiliate disclosure only when a link on them is really tracked.
+ */
+export function anyAffiliateActive(...keys: string[]): boolean {
+  return keys.some((key) => {
+    const prog = affiliates[key];
+    return Boolean(prog?.enabled && (prog.url || prog.wrap));
+  });
+}
 
 // Course-domain programs, checked in order against an outbound URL.
 const DOMAIN_PROGRAMS: [string, string][] = [

@@ -1069,7 +1069,7 @@ const posts = [
   },
   {
     path: '/blog/hermes-agent-alternatives',
-    dateModified: '2026-11-25',
+    dateModified: '2026-12-02',
     title: 'The Best Hermes Agent Alternatives in 2026 (Open-Source AI Agents Compared)',
     seoTitle: '6 Hermes Agent Alternatives (2026): OpenClaw, Agent Zero & More',
     description:
