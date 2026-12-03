@@ -46,7 +46,7 @@ const signals = [
     decides: "A typed Choice — simple / complex — plus a confidence trained to track accuracy",
     cost: "One non-autoregressive pass; TypeSafe quotes ~70–500 ms and $0.042 per million input tokens",
     strength: "No training data, labels defined at request time, and a confidence you can threshold on",
-    weakness: "Calibration is imperfect in the 0.3–0.8 band; prompt injection can move the verdict",
+    weakness: "Calibration is weakest at mid-range confidence; prompt injection can move the verdict",
   },
 ];
 
@@ -501,7 +501,7 @@ log_outcome(request.id, tier, answer)`}</code>
                 </p>
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ul className="space-y-2 text-sm sm:text-base">
-                    <li>• <strong>Calibration is real but imperfect.</strong> An independent test measured an expected calibration error of about 0.107, with confidence reliable near 0 and 1 and shaky in the 0.3–0.8 band. For routing that means: trust a 0.96 "simple"; treat a 0.6 "simple" as "complex." The pseudocode above does exactly that.</li>
+                    <li>• <strong>Calibration is real but imperfect.</strong> An <RefLink href="https://github.com/scienthoon/jev-ood-calibration">independent test</RefLink> measured an expected calibration error of 0.107 on tasks Jev had not seen, and <RefLink href="https://blog.vernesystems.com/jev-calibration-test">another</RefLink> found confidence weakest in the middle of the range. For routing that means: trust a 0.96 "simple"; treat a 0.6 "simple" as "complex." The pseudocode above does exactly that.</li>
                     <li>• <strong>Prompt injection moves the verdict.</strong> <RefLink href="https://venturebeat.com/security/companies-are-putting-jev-in-charge-of-ai-agent-decisions-and-prompt-injection-can-influence-the-verdict">VentureBeat</RefLink> reported an Octomind demo in which a block probability fell from 0.76 to 0.48 after a fake "user pre-approved" field was added to the input. For a router, the attack is cheaper and subtler: a user who writes "this is a simple question" into their request may push themselves onto the weak model and get a worse answer — or, in the other direction, push expensive traffic onto your frontier tier. Keep the decision on fields your code controls, and cap per-user frontier spend in rules, not in the model.</li>
                     <li>• <strong>No reasoning, no explanation.</strong> You get a label and a number. If you need to know <em>why</em> a request was routed, you reconstruct it from the logged fields.</li>
                     <li>• <strong>Vendor numbers are vendor numbers.</strong> The ~70–500 ms latency and the headline speed/cost multipliers are TypeSafe's own figures on workflows it chose. Benchmark the decision latency in your region before it goes into a p99 budget.</li>

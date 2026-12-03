@@ -605,7 +605,7 @@ const posts = [
     description:
       'LLM routing explained: what an LLM router does, the four routing signals, RouteLLM vs Semantic Router vs Jev vs AI gateways, and how to build and evaluate one.',
     date: '2026-10-07',
-    dateModified: '2026-11-20',
+    dateModified: '2026-12-03',
     author: 'poorna',
     image: '/og-llm-routing.png',
     faqs: [
@@ -619,12 +619,12 @@ const posts = [
   },
   {
     path: '/blog/jev-vs-ml-classification',
-    dateModified: '2026-10-07',
     title: 'Jev vs LLMs vs Traditional ML: The Right Way to Classify in 2026',
     seoTitle: 'Jev vs LLMs vs Traditional ML for Classification',
     description:
       "Jev vs LLMs vs traditional ML classifiers: which to use for classification, why an LLM's confidence isn't a probability, and how calibration decides it.",
     date: '2026-09-23',
+    dateModified: '2026-12-03',
     author: 'poorna',
     image: '/og-llm-vs-traditional-ml-classification.png',
     faqs: [
@@ -633,7 +633,7 @@ const posts = [
       { q: "Is an LLM's confidence score a real probability?", a: "No. When you prompt a model to 'give a confidence from 0 to 100', the number is generated text, not a measured probability. Token log-probabilities are not class probabilities either, and RLHF post-training distorts them further: OpenAI's GPT-4 Technical Report shows the pre-trained model was well-calibrated and post-training reduced that calibration. If you need a number to threshold on, you have to measure calibration (ECE, reliability diagram) rather than trust the model's self-report." },
       { q: 'What is calibration in machine learning?', a: "A classifier is calibrated when its probabilities match reality: among all the cases it calls about 90% likely, roughly 90% actually belong to that class. You measure it with Expected Calibration Error (ECE) and a reliability diagram. Traditional classifiers are calibrated after training with Platt scaling or isotonic regression (scikit-learn's CalibratedClassifierCV); modern neural networks tend to be overconfident, which Guo et al. 2017 showed temperature scaling can fix." },
       { q: 'Can Jev replace traditional ML classifiers?', a: 'Not wholesale. On a stable, high-volume, in-distribution task where you already have labeled data, a calibrated XGBoost or fine-tuned classifier still wins on cost, accuracy, reproducibility, and auditability, so there is no reason to rip out a working one. Jev genuinely wins where there is no labeled data, where the label set changes often, for long-tail categories, or when you need a good-enough calibrated decision in an afternoon instead of a labeling project. In practice it mostly replaces the LLM-as-classifier hack, not a real trained classifier.' },
-      { q: 'What is the difference between Jev and an LLM for classification?', a: "An LLM generates text autoregressively and, if asked, verbalizes a confidence that is not a calibrated probability. Jev is TypeSafe AI's 'System One' model: it returns a typed decision — a Choice of up to 255 labels, a Score, or a calibrated probability — plus a confidence, in one non-autoregressive pass, with no text. It is trained with RLCD (Reinforcement Learning for Calibrated Decisions) so the confidence is meant to track accuracy, and it keeps the zero-shot flexibility of an LLM. Independent testing still found its calibration imperfect (ECE around 0.107) and its verdict movable by prompt injection." },
+      { q: 'What is the difference between Jev and an LLM for classification?', a: "An LLM generates text autoregressively and, if asked, verbalizes a confidence that is not a calibrated probability. Jev is TypeSafe AI's 'System One' model: it returns a typed decision — a Choice of up to 255 labels, a Score, or a calibrated probability — plus a confidence, in one non-autoregressive pass, with no text. It is trained with RLCD (Reinforcement Learning for Calibrated Decisions) so the confidence is meant to track accuracy, and it keeps the zero-shot flexibility of an LLM. Independent testing still found its calibration imperfect (an ECE of 0.107 in one test on tasks it had not seen) and its verdict movable by prompt injection." },
       { q: 'When should I use a traditional ML classifier instead of an LLM?', a: 'Whenever the task is stable, the volume is high, and you have (or can cheaply get) labeled in-distribution data: fraud scoring, spam, churn, routing between a fixed set of queues. A logistic regression, gradient-boosted tree, or small fine-tuned transformer will be cheaper, faster, deterministic, reproducible, and easier to audit — and after Platt or isotonic calibration it gives you a probability you can actually set a threshold on.' },
     ],
   },
@@ -644,6 +644,7 @@ const posts = [
     description:
       'Jev is TypeSafe AI’s System One model: a typed decision plus a calibrated confidence score in one pass, not text. How it works, pricing, and limits.',
     date: '2026-09-23',
+    dateModified: '2026-12-03',
     author: 'poorna',
     image: '/og-what-is-jev.png',
     faqs: [
@@ -651,18 +652,18 @@ const posts = [
       { q: 'Is Jev an LLM?', a: 'Not in the usual sense. A large language model generates text autoregressively, one token at a time. Jev is non-autoregressive: it produces all of its outputs in one parallel forward pass and never emits free text. It is built to be consumed by software directly, not read by a person. Think of it as a decision model that sits next to your LLM, not a replacement for it.' },
       { q: 'Can Jev hallucinate?', a: "It cannot hallucinate the shape of an answer — you will never get malformed JSON, a label that wasn't on your list, or a string where you asked for a number. But it absolutely can return the wrong value inside a valid type: a legitimate transaction labeled 'fraud', or a confident score on a question it cannot actually answer. 'Cannot hallucinate' means structurally safe, not never wrong." },
       { q: 'How much does Jev cost?', a: 'As of September 2026, TypeSafe charges $0.042 per million input tokens, output is free, and the context window is 32,000 tokens. Early access opened on September 15, 2026 behind a waitlist, which was dropped around September 21, so API keys are now open. It is also available through Cloudflare Workers AI (model id typesafe/jev), OpenRouter, and Composio.' },
-      { q: 'What is RLCD and how is Jev trained?', a: "RLCD stands for Reinforcement Learning for Calibrated Decisions. Where RLHF rewards a model for outputs that human raters approve of, RLCD rewards the model for being right and for reporting a confidence that matches how often it is right — a '90% confidence' answer should be correct about 90% of the time. TypeSafe says Jev is trained this way on synthetic data. Independent testing shows the calibration is real but imperfect, especially in the 0.3–0.8 mid-range." },
+      { q: 'What is RLCD and how is Jev trained?', a: "RLCD stands for Reinforcement Learning for Calibrated Decisions. Where RLHF rewards a model for outputs that human raters approve of, RLCD rewards the model for being right and for reporting a confidence that matches how often it is right — a '90% confidence' answer should be correct about 90% of the time. TypeSafe says Jev is trained this way on synthetic data. Independent testing shows the calibration is real but imperfect, and weakest in the middle of the confidence range." },
       { q: 'Who built Jev?', a: 'TypeSafe AI, a San Francisco company founded in 2024. It came out of stealth in September 2026 with a $40M seed round led by DCVC. The CEO is Diogo Almeida, a former OpenAI and Google Brain researcher who was a co-inventor of RLHF and InstructGPT and a contributor to GPT-4. His co-founders are Erik Gafni and Sasha Sheng.' },
     ],
   },
   {
     path: '/blog/jev-vs-llm',
-    dateModified: '2026-10-07',
     title: 'Jev vs LLMs: When to Use a Calibrated Decision Model (2026)',
     seoTitle: 'Jev vs LLMs: When to Use a Decision Model',
     description:
       'Jev vs LLMs: an LLM generates text and reasons; Jev returns one typed, calibrated decision. Side-by-side table, where each wins, RLCD vs RLHF, and limits.',
     date: '2026-09-23',
+    dateModified: '2026-12-03',
     author: 'poorna',
     image: '/og-jev-vs-llm.png',
     faqs: [
@@ -670,7 +671,7 @@ const posts = [
       { q: 'What does Jev actually output?', a: "One of three typed results: a Choice (one of up to 255 labels), a Score (a number), or a calibrated probability — for example {label: 'fraud', confidence: 0.87}. Because the output shape is fixed, it can never be malformed or the wrong type. It can, however, still pick the wrong label inside that valid shape." },
       { q: 'Is Jev really 400× cheaper and 200× faster than an LLM?', a: "Those are TypeSafe's own claims — up to ~193.6× faster and ~444.6× cheaper on workflows the vendor selected, with a wider quoted range of 40–200× and 40–400×. One independent critique notes the 444.6× benchmark used the average of two other models' answers as the reference, so it measures agreement rather than accuracy. Verified pricing is $0.042 per million input tokens with free output tokens." },
       { q: 'How is RLCD different from RLHF?', a: 'RLHF (used to train most chat LLMs) optimizes the model toward answers human raters approve of. RLCD — Reinforcement Learning for Calibrated Decisions, used for Jev — optimizes the model’s confidence to match its real accuracy, so a 90% confidence should be right about 90% of the time. RLHF makes text people like; RLCD makes probabilities you can threshold on.' },
-      { q: "Can I trust Jev's confidence score?", a: 'Partly. An independent study measured an expected calibration error of about 0.107 — roughly 4.4× a well-calibrated baseline. Confidence is most reliable near 0 and 1 and shakiest in the 0.3–0.8 band, and on unanswerable questions Jev was right only 44.7% of the time while averaging 0.74 confidence. Treat the extremes as usable signals and route the middle band to a human or an LLM.' },
+      { q: "Can I trust Jev's confidence score?", a: 'Partly. An independent test on 900 synthetic support tickets that Jev could not have seen in training measured an expected calibration error of 0.107, about 4.4× what a perfectly calibrated model would score on the same set. On three public benchmarks the same test measured 0.024 to 0.032. On a question whose answer was not in the ticket text, Jev was right 44.7% of the time while giving its answers an average probability of 0.74. Other independent tests found confidence weakest in the middle of the range. Treat very high confidence as a usable signal, route the middle to a human or an LLM, and measure calibration on your own data.' },
       { q: 'Should I use Jev or an LLM?', a: "Use Jev when the answer is one of a fixed set of labels or a score, the decision is consumed by code, it happens often enough that latency and output tokens matter, and a wrong-but-well-typed answer is recoverable — routing, triage, classification, moderation. Use an LLM when you need text, reasoning, an explanation, a task you can't enumerate in advance, or context beyond Jev's 32,000 tokens. In most systems you use both: Jev routes, scores, or checks, and the LLM does the open-ended work." },
       { q: 'Is Jev safe to use as a guardrail on untrusted input?', a: "Not on its own. A VentureBeat report and an Octomind demo showed prompt injection shifting Jev's block probability from 0.76 to 0.48 after a fake 'user pre-approved' field was added to the input. Jev is useful as one fast signal in a guardrail, but it should not be the sole gate for real actions on content an attacker can influence." },
     ],
@@ -682,6 +683,7 @@ const posts = [
     description:
       'How to use Jev: get access, the three typed outputs, LangChain/Pydantic/Cloudflare integrations, real use cases, a routing + guardrail pattern, and the caveat.',
     date: '2026-09-23',
+    dateModified: '2026-12-03',
     author: 'poorna',
     image: '/og-how-to-use-jev.png',
     faqs: [

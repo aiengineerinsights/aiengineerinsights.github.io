@@ -23,7 +23,7 @@ const useCases = [
     useCase: "Agent routing",
     decides: "Is this query simple or complex? (a Choice) — so a small model handles the easy ones and the big model gets the rest",
     fits: "The decision is cheap, fast (TypeSafe claims ~70–500 ms), and typed, so the router is a one-line branch instead of a prompt-and-parse step",
-    watch: "Mid-range confidence (roughly 0.3–0.8) is where calibration is weakest; route those to the safer, bigger path by default",
+    watch: "Mid-range confidence is where independent tests found calibration weakest; route those to the safer, bigger path by default",
   },
   {
     useCase: "Tool-call guardrail",
@@ -193,9 +193,12 @@ const HowToUseJevPost = () => {
                   <code>{"{label: \"fraud\", confidence: 0.87}"}</code>. Two things to internalise before you build
                   on it. First, <strong>"cannot hallucinate" means the shape, not the value.</strong> You will
                   always get a valid label from your list; the label can still be the wrong one. Second, the
-                  calibration is <strong>imperfect</strong>: an independent measurement put the expected calibration
-                  error at roughly 0.107, and confidence is shakiest in the 0.3–0.8 mid-range. In practice that
-                  means confidences near 0 or 1 are worth acting on; confidences in the middle are a signal to fall
+                  calibration is <strong>imperfect</strong>: an{" "}
+                  <RefLink href="https://github.com/scienthoon/jev-ood-calibration">independent test</RefLink>{" "}
+                  put the expected calibration error at 0.107 on tasks Jev had not seen, and{" "}
+                  <RefLink href="https://blog.vernesystems.com/jev-calibration-test">another</RefLink>{" "}
+                  found confidence weakest in the middle of the range. In practice that
+                  means very high confidences are worth acting on; confidences in the middle are a signal to fall
                   back to a rule, a bigger model, or a human.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
@@ -301,7 +304,7 @@ const HowToUseJevPost = () => {
                     <li><strong>Let the planning model plan.</strong> The LLM proposes a tool call as usual — a shell command, a database write, an API call with side effects.</li>
                     <li><strong>Gate before execution.</strong> Before your executor runs the call, ask Jev a calibrated-probability question: should this be blocked? Pass it the <em>structured</em> call — tool name, arguments, the task context your own code assembled — not raw user text.</li>
                     <li><strong>Apply hard rules on top.</strong> Some actions are never allowed regardless of what any model says (deleting the repo, sending money, touching production). Those are plain <code>if</code> statements in code, checked <em>before</em> and <em>independently of</em> Jev.</li>
-                    <li><strong>Escalate the middle.</strong> If the block probability lands in the mushy 0.3–0.8 band on a high-impact action, don't decide — hand it to a human, or refuse and let the agent re-plan.</li>
+                    <li><strong>Escalate the middle.</strong> If the block probability lands in the mushy middle of the range (say 0.3 to 0.8) on a high-impact action, don't decide — hand it to a human, or refuse and let the agent re-plan.</li>
                     <li><strong>Log the decision and the confidence.</strong> You will want this to measure Jev's accuracy on your traffic, and to spot when the confidence distribution shifts.</li>
                   </ol>
                 </div>
@@ -376,7 +379,7 @@ else:
                     <li>• <strong>When you need an explanation.</strong> Jev gives you a label and a number. If a user, an auditor, or a downstream agent needs to know <em>why</em>, you need an LLM (or you need to log enough context to reconstruct the why yourself).</li>
                     <li>• <strong>When the decision is arithmetic.</strong> Counting, date comparison, "is this over budget" — Jev can't do these reliably. Compute the answer in code and, if anything, hand Jev the result as a feature.</li>
                     <li>• <strong>When the input is adversarial by design and the action is irreversible.</strong> A public-facing bot deciding whether to run a shell command on untrusted text is exactly the scenario from the section above. Use a hard allowlist, not a probability.</li>
-                    <li>• <strong>When you haven't measured it on your data.</strong> The 444.6× figure measures agreement with other models, not accuracy. Until you've run Jev against a labelled sample of your own traffic, you don't know its error rate — and its confidence won't reliably tell you, especially in the 0.3–0.8 band.</li>
+                    <li>• <strong>When you haven't measured it on your data.</strong> The 444.6× figure measures agreement with other models, not accuracy. Until you've run Jev against a labelled sample of your own traffic, you don't know its error rate — and its confidence won't reliably tell you, especially in the middle of the range.</li>
                     <li>• <strong>When a plain rule already works.</strong> If a regex or a lookup table decides it correctly, that is faster, cheaper, and has no calibration error at all.</li>
                   </ul>
                 </div>

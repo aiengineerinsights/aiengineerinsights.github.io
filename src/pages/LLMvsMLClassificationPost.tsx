@@ -42,7 +42,7 @@ const threeWay = [
   },
   {
     approach: "Jev (decision model)",
-    calibrated: "Trained for it (RLCD); an independent test still measured ECE ≈ 0.107, weakest in the 0.3–0.8 range",
+    calibrated: "Trained for it (RLCD); an independent test still measured ECE ≈ 0.107 on unseen tasks; weakest at mid-range confidence",
     data: "No — labels are defined at runtime",
     cost: "Low — one non-autoregressive pass; $0.042 per million input tokens, output free (TypeSafe's figures)",
     accuracy: "Below a trained in-distribution classifier",
@@ -76,7 +76,7 @@ const faqs = [
   },
   {
     q: "What is the difference between Jev and an LLM for classification?",
-    a: "An LLM generates text autoregressively and, if asked, verbalizes a confidence that is not a calibrated probability. Jev is TypeSafe AI's 'System One' model: it returns a typed decision — a Choice of up to 255 labels, a Score, or a calibrated probability — plus a confidence, in one non-autoregressive pass, with no text. It is trained with RLCD (Reinforcement Learning for Calibrated Decisions) so the confidence is meant to track accuracy, and it keeps the zero-shot flexibility of an LLM. Independent testing still found its calibration imperfect (ECE around 0.107) and its verdict movable by prompt injection.",
+    a: "An LLM generates text autoregressively and, if asked, verbalizes a confidence that is not a calibrated probability. Jev is TypeSafe AI's 'System One' model: it returns a typed decision — a Choice of up to 255 labels, a Score, or a calibrated probability — plus a confidence, in one non-autoregressive pass, with no text. It is trained with RLCD (Reinforcement Learning for Calibrated Decisions) so the confidence is meant to track accuracy, and it keeps the zero-shot flexibility of an LLM. Independent testing still found its calibration imperfect (an ECE of 0.107 in one test on tasks it had not seen) and its verdict movable by prompt injection.",
   },
   {
     q: "When should I use a traditional ML classifier instead of an LLM?",
@@ -145,7 +145,7 @@ const LLMvsMLClassificationPost = () => {
                     </div>
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      <span>Updated <time dateTime="2026-10-07">Oct 7, 2026</time></span>
+                      <span>Updated <time dateTime="2026-12-03">Dec 3, 2026</time></span>
                     </div>
                     <div className="flex items-center">
                       <Clock className="h-4 w-4 mr-1" />
@@ -332,7 +332,7 @@ const LLMvsMLClassificationPost = () => {
                 <p className="text-muted-foreground leading-relaxed mb-2 text-sm sm:text-base"><strong>The honest limits</strong>, from independent testing rather than the launch post:</p>
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ul className="space-y-2 text-sm sm:text-base">
-                    <li>• <strong>It is calibrated, not perfectly calibrated.</strong> An independent study measured an ECE of roughly 0.107 — about 4.4× a well-calibrated baseline — with confidence noticeably shakier in the 0.3–0.8 mid-range, which is exactly the range where your "send to a human" band usually lives.</li>
+                    <li>• <strong>It is calibrated, not perfectly calibrated.</strong> An <RefLink href="https://github.com/scienthoon/jev-ood-calibration">independent calibration test</RefLink> (September 19, 2026) ran Jev on 900 synthetic support tickets it could not have seen in training and measured an expected calibration error (ECE) of 0.107, about 4.4× the 0.024 a perfectly calibrated model would score on the same set. On three public benchmarks the same test measured 0.024 to 0.032. A <RefLink href="https://blog.vernesystems.com/jev-calibration-test">separate test on 1,232 banking messages</RefLink> found answers stated at exactly 1.0 were right 97.5% of the time, while between 0.5 and 0.9 the stated confidence ran 8 to 21 points ahead of accuracy. The middle is exactly where your "send to a human" band usually lives.</li>
                     <li>• <strong>Trained in-distribution classifiers still beat it on raw accuracy.</strong> Zero-shot has a ceiling; a model that has seen ten thousand of your labeled examples knows things about your data that no runtime label description can convey.</li>
                     <li>• <strong>Prompt injection can move the verdict.</strong>{" "}
                       <RefLink href="https://venturebeat.com/security/companies-are-putting-jev-in-charge-of-ai-agent-decisions-and-prompt-injection-can-influence-the-verdict">VentureBeat</RefLink>{" "}

@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "Can I trust Jev's confidence score?",
-    a: "Partly. An independent study measured an expected calibration error of about 0.107 — roughly 4.4× a well-calibrated baseline. Confidence is most reliable near 0 and 1 and shakiest in the 0.3–0.8 band, and on unanswerable questions Jev was right only 44.7% of the time while averaging 0.74 confidence. Treat the extremes as usable signals and route the middle band to a human or an LLM.",
+    a: "Partly. An independent test on 900 synthetic support tickets that Jev could not have seen in training measured an expected calibration error of 0.107, about 4.4× what a perfectly calibrated model would score on the same set. On three public benchmarks the same test measured 0.024 to 0.032. On a question whose answer was not in the ticket text, Jev was right 44.7% of the time while giving its answers an average probability of 0.74. Other independent tests found confidence weakest in the middle of the range. Treat very high confidence as a usable signal, route the middle to a human or an LLM, and measure calibration on your own data.",
   },
   {
     q: "Should I use Jev or an LLM?",
@@ -123,7 +123,7 @@ const JevVsLLMPost = () => {
                     </div>
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      <span>Updated <time dateTime="2026-10-07">Oct 7, 2026</time></span>
+                      <span>Updated <time dateTime="2026-12-03">Dec 3, 2026</time></span>
                     </div>
                     <div className="flex items-center">
                       <Clock className="h-4 w-4 mr-1" />
@@ -144,8 +144,8 @@ const JevVsLLMPost = () => {
                 Choice of up to 255 labels, a Score, or a probability — with a calibrated confidence in a single
                 non-autoregressive pass. Use Jev for narrow, high-frequency decisions consumed by code (routing,
                 classification, moderation); use an LLM for generation, reasoning, explanations, open-ended tasks, or
-                inputs beyond Jev's 32k-token context. Jev's calibration is imperfect (an independent study measured ECE ≈
-                0.107) and prompt injection can shift its verdict, so it should not be the sole gate on untrusted input —
+                inputs beyond Jev's 32k-token context. Jev's calibration is imperfect (one independent test measured ECE ≈
+                0.107 on tasks it had not seen) and prompt injection can shift its verdict, so it should not be the sole gate on untrusted input —
                 most production systems use both.
               </p>
             </div>
@@ -336,7 +336,7 @@ const JevVsLLMPost = () => {
                 </p>
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ul className="space-y-2 text-sm sm:text-base">
-                    <li>• <strong>Calibration is imperfect.</strong> An independent study measured an expected calibration error (ECE) of about 0.107 — roughly 4.4× a well-calibrated baseline. Confidence is reliable near the extremes (close to 0 or 1) and shaky in the 0.3–0.8 band. On unanswerable questions, Jev was right 44.7% of the time while averaging 0.74 confidence: it does not reliably know what it doesn't know.</li>
+                    <li>• <strong>Calibration is imperfect.</strong> An <RefLink href="https://github.com/scienthoon/jev-ood-calibration">independent calibration test</RefLink> (September 19, 2026) ran Jev on 900 synthetic support tickets it could not have seen in training and measured an expected calibration error (ECE) of 0.107, about 4.4× the 0.024 a perfectly calibrated model would score on the same set. On three public benchmarks the same test measured 0.024 to 0.032. On a priority question whose rule was not in the ticket text, Jev was right 44.7% of the time (chance is 25%) while giving its answers an average probability of 0.74: it does not reliably know what it doesn't know. A <RefLink href="https://blog.vernesystems.com/jev-calibration-test">separate test on 1,232 banking messages</RefLink> found answers stated at exactly 1.0 were right 97.5% of the time, while between 0.5 and 0.9 the stated confidence ran 8 to 21 points ahead of accuracy. Each is a single test on one task, so measure on your own data.</li>
                     <li>• <strong>No reasoning, no explanation.</strong> You cannot ask why. It also can't reliably count or compare dates, because those need intermediate steps a single forward pass doesn't have.</li>
                     <li>• <strong>Prompt injection works.</strong> A{" "}
                       <RefLink href="https://venturebeat.com/security/companies-are-putting-jev-in-charge-of-ai-agent-decisions-and-prompt-injection-can-influence-the-verdict">VentureBeat report</RefLink>{" "}
