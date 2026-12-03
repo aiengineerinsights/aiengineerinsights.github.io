@@ -52,6 +52,10 @@ const faqs = [
     a: "Because real agent tasks can run for minutes to days, call flaky external APIs, and need a human to approve a step hours later. A plain in-process loop dies with the process — restart the server and you lose all progress. Durable execution frameworks (Temporal, Restate, LangGraph's checkpointer) persist the agent's state after every step, so a crash, deploy, or long pause just means resuming from the last checkpoint instead of starting over.",
   },
   {
+    q: "What runtime controls does an AI agent need in production?",
+    a: "Six, at minimum. Sandboxed tool execution, so model-generated code never runs on a host with real credentials. Durable state, checkpointed after every step, so a crash resumes instead of restarting. An idempotency key on every tool call, so a retry does not charge a card or send an email twice. A trace span with token and cost data for every model call and tool call. An approval gate the runtime can pause on before payments, production deploys or external emails. And per-tenant isolation of memory, credentials and sandboxes. Put a regression eval suite in CI on top of those, so a prompt or tool change does not quietly degrade behavior.",
+  },
+  {
     q: "How do you sandbox tool execution for an agent?",
     a: "Never run model-generated code or shell commands directly on a host that has real credentials or data. Use an isolated execution environment — a microVM (E2B), a container with strict resource/network limits (Modal, Docker), or a managed code-interpreter tool (OpenAI, Bedrock, Vertex) — so a bad or adversarial tool call can't escape its sandbox, exhaust the host, or exfiltrate secrets.",
   },
@@ -129,7 +133,7 @@ const AgentRuntimesPost = () => {
                     </div>
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      Updated Nov 30, 2026
+                      Updated Dec 3, 2026
                     </div>
                     <div className="flex items-center">
                       <Clock className="h-4 w-4 mr-1" />

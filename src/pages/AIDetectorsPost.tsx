@@ -85,7 +85,7 @@ const AIDetectorsPost = () => {
                     </div>
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      Aug 14, 2026
+                      Updated Dec 3, 2026
                     </div>
                     <div className="flex items-center">
                       <Clock className="h-4 w-4 mr-1" />
@@ -319,6 +319,11 @@ const AIDetectorsPost = () => {
                   removers" only strip file metadata, not the statistical text mark; and some "pay-to-humanize" sites fabricate AI
                   scores to sell a fix. Academic paraphrasing does defeat watermarks — but it's free research, not a product worth
                   paying for.
+                </p>
+
+                <h3 id="faq-same-company" className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Should I trust an AI detector made by the same company that sells a humanizer?</h3>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  Treat its score with extra caution. A company that sells the fix has a reason to find a problem, and an AFP-style investigation found pay-to-humanize services fabricating AI scores, flagging a 1916 literary classic and pure gibberish as &quot;88% AI&quot;. Check the same text in an independent or open-source detector such as Binoculars before paying for anything, and remember that no detector score is proof either way.
                 </p>
 
                 <h3 id="faq-legal" className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Is removing an AI watermark illegal?</h3>

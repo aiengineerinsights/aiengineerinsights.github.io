@@ -96,12 +96,20 @@ const faqs = [
     a: "LLM routing is a cheap decision made before an expensive model call: for each incoming request, a router picks which model (or model tier) should answer it, based on difficulty, intent, cost, latency, or policy. The goal is to send the easy majority of traffic to a small, cheap model and reserve the frontier model for the hard minority, so you cut cost and latency without a visible drop in quality.",
   },
   {
+    q: "What is an LLM router?",
+    a: "An LLM router is the component that chooses which model answers each request at runtime. It sits between your application and your model providers, inspects the incoming request, and dispatches it to a model tier: a small, fast model for the easy cases and a frontier model for the hard ones. Routers differ in the signal they use to decide: hand-written rules, embedding similarity, a learned router trained on preference data, or a calibrated decision model.",
+  },
+  {
     q: "What is the difference between an LLM router and an AI gateway?",
     a: "An AI gateway (LiteLLM, Portkey, OpenRouter's core proxy) sits in front of many providers and handles keys, rate limits, retries, fallbacks, and load balancing across deployments of a model — it decides which copy of a model serves a request. An LLM router decides which model should answer at all, based on the content of the request. Many products do both; the routing signal (rules, embeddings, a learned router, or a calibrated decision model) is the part that determines quality and cost.",
   },
   {
     q: "How much does LLM routing actually save?",
     a: "Published results, on the authors' own benchmarks: RouteLLM (Ong et al., 2024) reports cost reductions of over 2× in certain cases without compromising response quality; Hybrid LLM (Ding et al., 2024) reports up to 40% fewer calls to the large model with no drop in response quality; FrugalGPT (Chen, Zaharia, Zou, 2023) reports matching the best individual LLM with up to 98% cost reduction using cascades and related tricks. Your number depends on how much of your traffic is genuinely easy, so measure it on your own logs before putting it in a budget.",
+  },
+  {
+    q: "What is the best LLM router for engineering teams?",
+    a: "There is no single best one; pick by the signal you need. RouteLLM is an open-source learned router for choosing between a strong and a weak model by predicted difficulty. Semantic Router is an open-source embedding router that matches a query to example utterances per route, which suits intent routing. OpenRouter's Auto Router is a hosted option that classifies the task type and picks from models other users spend on for that task, with no build work. LiteLLM's Router is a gateway: it balances deployments of the same model with fallbacks and retries, and does not judge query difficulty. Jev routes on a Choice you define at request time, with a confidence you can threshold. Many teams run a gateway for reliability and a router on top for cost, then evaluate the pair on their own traffic.",
   },
   {
     q: "What is RouteLLM?",

@@ -54,6 +54,10 @@ const faqs = [
     a: "Partly. An independent test on 900 synthetic support tickets that Jev could not have seen in training measured an expected calibration error of 0.107, about 4.4× what a perfectly calibrated model would score on the same set. On three public benchmarks the same test measured 0.024 to 0.032. On a question whose answer was not in the ticket text, Jev was right 44.7% of the time while giving its answers an average probability of 0.74. Other independent tests found confidence weakest in the middle of the range. Treat very high confidence as a usable signal, route the middle to a human or an LLM, and measure calibration on your own data.",
   },
   {
+    q: "Should I use Jev or an LLM for content classification?",
+    a: "Use Jev when the categories are a fixed list (up to 255 labels per call), the result is consumed by code, and volume is high enough that latency and output tokens matter. It returns one label with a confidence in a single pass. Use an LLM when the categories are not known in advance, the decision needs a written explanation, or the content runs past Jev's 32,000-token context. A common split is Jev first, with mid-range-confidence items sent to an LLM or a person. Keep attacker-controlled text out of the fields the decision depends on, because prompt injection has been shown to move Jev's verdicts, and measure accuracy on your own labeled sample before relying on either.",
+  },
+  {
     q: "Should I use Jev or an LLM?",
     a: "Use Jev when the answer is one of a fixed set of labels or a score, the decision is consumed by code, it happens often enough that latency and output tokens matter, and a wrong-but-well-typed answer is recoverable — routing, triage, classification, moderation. Use an LLM when you need text, reasoning, an explanation, a task you can't enumerate in advance, or context beyond Jev's 32,000 tokens. In most systems you use both: Jev routes, scores, or checks, and the LLM does the open-ended work.",
   },

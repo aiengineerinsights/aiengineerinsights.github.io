@@ -85,7 +85,7 @@ const AICodingAgentsPost = () => {
                 delegation, in-editor control, team platform), not competitors on one axis.
               </p>
 
-              <PostByline date="Updated Nov 10, 2026" readTime="15 min read" />
+              <PostByline date="Updated Dec 3, 2026" readTime="15 min read" />
             </header>
 
             <PostQuickPick
@@ -422,6 +422,16 @@ const AICodingAgentsPost = () => {
                   delegation, Cursor for in-editor control, and GitHub Copilot for GitHub-native teams. Anthropic's Claude
                   models currently top the SWE-bench Verified coding benchmark, which is why Claude-powered tools rate highly for
                   raw capability.
+                </p>
+
+                <h3 id="faq-least-supervision" className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Which AI coding agent handles complex tasks with the least supervision?</h3>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  Of the tools compared here, Claude Code is the pick for delegating a whole task from the terminal: it plans, edits across files, runs commands and tests, and hands back a result to review. Cloud agents such as Devin, Amp and Google Jules go further on autonomy, since they run in the background or overnight and open a pull request. OpenAI Codex CLI runs autonomously inside a sandbox. Less supervision does not mean none: keep approval gates on for destructive commands, commit a rules file, and review the diff.
+                </p>
+
+                <h3 id="faq-any-model" className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Which AI coding agents let you use any AI model?</h3>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  The open-source, bring-your-own-key tools: Aider and Cline accept any model you have a key for, and OpenCode and Kilo Code connect to many providers. All of them can also point at a local model. Cursor and GitHub Copilot offer a choice of several providers&apos; models inside a subscription. Claude Code runs Claude models and Codex CLI runs OpenAI models.
                 </p>
 
                 <h3 id="faq-vs" className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Claude Code vs. Cursor — which should I use?</h3>
