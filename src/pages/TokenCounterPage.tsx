@@ -594,11 +594,7 @@ const TokenCounterPage = () => {
             </div>
 
             <p className="m-0 text-xs text-muted-foreground">
-              ✓ Exact = OpenAI's open tokenizer running in your browser. ≈ Estimate = no public tokenizer for that model, see{" "}
-              <a href="#accuracy" className="underline">
-                how accurate the counts are
-              </a>
-              . Per call = input plus output tokens, in US dollars, standard rates. Per month = 30 days. Prices checked {PRICES_CHECKED_LABEL} on the{" "}
+              ✓ Exact = OpenAI's open tokenizer running in your browser. ≈ Estimate = approximate, no public tokenizer for that model. Per call = input plus output tokens, in US dollars, standard rates. Per month = 30 days. Prices checked {PRICES_CHECKED_LABEL} on the{" "}
               <a href={PRICE_SOURCES.Anthropic} target="_blank" rel="noopener noreferrer" className="underline">
                 Anthropic
               </a>
@@ -621,82 +617,6 @@ const TokenCounterPage = () => {
             />
           </section>
 
-          <section id="accuracy" className="grid gap-x-8 gap-y-6 md:grid-cols-2 scroll-mt-20">
-            <div className="space-y-2">
-              <h2 className="m-0 text-lg font-semibold">How accurate is this token counter?</h2>
-              <dl className="m-0 grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-sm text-muted-foreground">
-                <dt className="font-semibold text-foreground">OpenAI tokenizer</dt>
-                <dd className="m-0">
-                  GPT-5.5 and GPT-4o are exact: the page runs OpenAI's open o200k_base tokenizer. The GPT-6 family is counted the same way but marked as an
-                  estimate, because OpenAI's tokenizer library had no entry for it on {PRICES_CHECKED_LABEL}.
-                </dd>
-                <dt className="font-semibold text-foreground">Claude tokenizer</dt>
-                <dd className="m-0">
-                  Not public, so Claude counts are estimates. Anthropic documents about 3.5 English characters per token on Sonnet 4.6 and earlier, and about
-                  30 percent more tokens on Claude 4.7 and later. OpenAI's tokenizer averaged 4.70 on our prose, so we scale the exact OpenAI count by
-                  1.34 and 1.75.
-                </dd>
-                <dt className="font-semibold text-foreground">Gemini tokenizer</dt>
-                <dd className="m-0">
-                  Not public, so Gemini counts are estimates. Google documents about 4 characters per token, so we scale the exact OpenAI count by 1.18.
-                </dd>
-              </dl>
-              <p className="m-0 text-sm text-muted-foreground">
-                Scaling the OpenAI count lets an estimate follow how dense your text is: code and JSON use more tokens per character than prose. The
-                scale itself comes from figures for English prose, so estimates are least reliable for code, JSON and other languages. We have not yet
-                measured their error against the providers' counting APIs; for a billing-grade number, use the provider's own token counting endpoint.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <h2 className="m-0 text-lg font-semibold">Tokens per 1,000 words, measured</h2>
-              <div className="overflow-hidden rounded-lg border border-border bg-card">
-                <table className="w-full border-collapse text-[13px]">
-                  <thead>
-                    <tr className="border-b border-border text-left text-xs text-muted-foreground">
-                      <th scope="col" className="px-3 py-2 font-medium">
-                        Text type
-                      </th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">
-                        Tokens per 1,000 words
-                      </th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">
-                        Characters per token
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="font-mono tabular-nums">
-                    <tr className="border-b border-border/50">
-                      <th scope="row" className="px-3 py-2 text-left font-sans font-normal">
-                        English prose
-                      </th>
-                      <td className="px-3 py-2 text-right">1,300</td>
-                      <td className="px-3 py-2 text-right">4.70</td>
-                    </tr>
-                    <tr className="border-b border-border/50">
-                      <th scope="row" className="px-3 py-2 text-left font-sans font-normal">
-                        Code (TypeScript, React)
-                      </th>
-                      <td className="px-3 py-2 text-right">2,237</td>
-                      <td className="px-3 py-2 text-right">4.36</td>
-                    </tr>
-                    <tr>
-                      <th scope="row" className="px-3 py-2 text-left font-sans font-normal">
-                        JSON, pretty-printed
-                      </th>
-                      <td className="px-3 py-2 text-right">3,292</td>
-                      <td className="px-3 py-2 text-right">2.98</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p className="m-0 text-xs text-muted-foreground">
-                Our own measurement with OpenAI's o200k_base tokenizer (GPT-5.5, GPT-4o) on {PRICES_CHECKED_LABEL}: the text of 74 posts on this site (173,678
-                words), 86 of its TypeScript source files and 11 JSON documents (its config files and growth log records). A word is anything between spaces,
-                so code and JSON count many symbols per word. Minifying the same JSON cut its tokens by 30 percent. Other models and other text will differ.
-              </p>
-            </div>
-          </section>
-
           <section aria-labelledby="faq">
             <h2 id="faq" className="mb-2 mt-0 text-lg font-semibold">
               Token counter FAQ
@@ -710,6 +630,10 @@ const TokenCounterPage = () => {
               ))}
             </div>
           </section>
+
+          <p className="m-0 text-sm text-muted-foreground">
+            Counts marked ≈ are approximate. For a billing-grade number, use the provider's own token counting endpoint.
+          </p>
 
           <p className="m-0 text-[15px]">
             <span className="text-muted-foreground">Next: </span>
