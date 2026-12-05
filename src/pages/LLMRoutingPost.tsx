@@ -264,7 +264,8 @@ const LLMRoutingPost = () => {
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   The spread — 2× to 98% — is not the papers disagreeing. It is the savings being a function of
                   three things you control: how much of your traffic is genuinely easy, how much cheaper your small
-                  tier is than your big one, and how accurately your router can tell the two apart. A router with
+                  tier is than your big one, and how accurately your router can tell the two apart. To see the price
+                  gap between tiers on one of your own prompts, paste it into the <Link to="/tools/token-counter" className="text-primary hover:underline">token counter</Link>. A router with
                   perfect accuracy on traffic that is 90% easy saves close to 90% of frontier spend. The same router
                   on agent-planning traffic that is 90% hard saves almost nothing and adds a hop. The routing research
                   keeps pushing the accuracy term — a 2026 NVIDIA paper,{" "}

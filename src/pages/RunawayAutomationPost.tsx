@@ -397,7 +397,8 @@ const RunawayAutomationPost = () => {
                 <H3 id="estimate">Layer 5: Estimate cost before you execute</H3>
                 <P>
                   Before a batch starts, compute its projected cost and log it. A dry run or preview step makes the
-                  blast radius visible before money moves.
+                  blast radius visible before money moves. For a pipeline that calls a model, the{" "}
+                  <Link to="/tools/token-counter" className="text-primary hover:underline">token counter</Link> gives the cost per call and per month from one sample input.
                 </P>
 
                 <H3 id="kill-switch">Layer 6: Build a real kill switch</H3>

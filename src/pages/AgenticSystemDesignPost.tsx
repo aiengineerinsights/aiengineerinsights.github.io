@@ -243,7 +243,7 @@ const AgenticSystemDesignPost = () => {
                   <li>• <strong>Latency:</strong> a first reply within a few seconds; a decision within a minute.</li>
                   <li>• <strong>Success:</strong> the decision matches what a trained support person would decide in at least 95% of sampled cases.</li>
                   <li>• <strong>Safety:</strong> zero refunds above the order total, zero refunds to a different account.</li>
-                  <li>• <strong>Cost:</strong> a token budget per case. If a typical case is six model calls at about 5,000 input tokens each, that is roughly 30,000 input tokens. Multiply by your model's price, then cap a single case at a few times that.</li>
+                  <li>• <strong>Cost:</strong> a token budget per case. If a typical case is six model calls at about 5,000 input tokens each, that is roughly 30,000 input tokens. Multiply by your model's price (the <Link to="/tools/token-counter" className="text-primary hover:underline">token counter</Link> does the sum for 14 models), then cap a single case at a few times that.</li>
                 </UL>
 
                 <H3 id="ex-pattern">Step 3: pick the control pattern</H3>

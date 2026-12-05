@@ -403,7 +403,8 @@ const FallaciesOfLLMSystemsPost = () => {
                 </P>
                 <P>
                   What's true: the spread is huge. Output tokens usually cost several times more than input tokens, and
-                  reasoning models bill their hidden reasoning as output. Agents call the model in a loop until they
+                  reasoning models bill their hidden reasoning as output. The{" "}
+                  <Link to="/tools/token-counter" className="text-primary hover:underline">token counter</Link> shows the cost of one prompt on 14 models side by side. Agents call the model in a loop until they
                   decide they're done. In Anthropic's account of{" "}
                   <A href="https://www.anthropic.com/research/multi-agent-research-system">building its multi-agent research system</A>,
                   agents used about 4 times more tokens than chat, and multi-agent systems about 15 times more. Retries

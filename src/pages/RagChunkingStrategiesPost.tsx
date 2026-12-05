@@ -212,6 +212,7 @@ const RagChunkingStrategiesPost = () => {
                   for general prose, with roughly <strong>10–20% overlap</strong> between adjacent chunks (
                   <RefLink href="https://medium.com/@adityaa9971/chunking-strategies-for-rag-why-how-you-split-your-documents-changes-everything-487a0d842769">Chunking Strategies for RAG</RefLink>
                   ; <RefLink href="https://developer.ibm.com/articles/awb-enhancing-rag-performance-chunking-strategies">IBM Developer — chunking guidelines</RefLink>).
+                  To check how many tokens one of your chunks really is, paste it into the <Link to="/tools/token-counter" className="text-primary hover:underline">token counter</Link>.
                 </p>
                 <div className="overflow-x-auto mb-4 sm:mb-6 -mx-4 sm:mx-0">
                   <div className="min-w-full inline-block align-middle">
