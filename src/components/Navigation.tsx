@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Menu, X, Brain, Code, BookOpen, Lightbulb, Users, Mail, Video } from "lucide-react";
+import { Menu, X, Brain, Code, BookOpen, Lightbulb, Users, Mail, Video, Calculator } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/SiteLink";
 import { topmateUrl } from "@/config/topmate";
@@ -13,6 +13,7 @@ const Navigation = () => {
     { name: "Roadmap", href: "/ai-engineering-roadmap", icon: Code },
     { name: "Blogs", href: "/blogs", icon: BookOpen },
     { name: "Newsletter", href: "/newsletter", icon: Mail },
+    { name: "Tools", href: "/tools/token-counter", icon: Calculator },
     { name: "Projects", href: "/projects", icon: Lightbulb },
     { name: "Resources", href: "/resources", icon: Users },
   ];

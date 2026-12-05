@@ -127,6 +127,29 @@ const pages = [
       'Real-world AI engineering projects and walkthroughs — from LLM apps and agents to MLOps pipelines — with the tools and patterns behind each build.',
   },
   {
+    path: '/tools/token-counter',
+    dateModified: '2026-12-05',
+    title: 'Token Counter and Calculator for Claude, GPT and Gemini',
+    seoTitle: 'Token Counter & Calculator: Claude, GPT, Gemini',
+    description:
+      'Free token counter and cost calculator. Paste text to count tokens and API cost for 14 Claude, GPT and Gemini models. Runs in your browser.',
+    app: {
+      name: 'Token Counter and Calculator for Claude, GPT and Gemini',
+      category: 'DeveloperApplication',
+    },
+    image: '/og-token-counter.png',
+    faqs: [
+      { q: "What is a token in AI?", a: "A token is the unit of text a language model reads and bills by. A token can be a whole word, part of a word, a punctuation mark or a single character. Each model family splits text in its own way, so the same text has a different token count on Claude, GPT and Gemini." },
+      { q: "How many tokens is 1,000 words?", a: "It depends on the model and the text. With OpenAI's o200k_base tokenizer, used by GPT-5.5 and GPT-4o, we measured 1,300 tokens per 1,000 words across the text of 74 posts on this site on 5 December 2026. Google's documentation says 100 Gemini tokens are about 60 to 80 English words, which works out to about 1,250 to 1,670 tokens per 1,000 words. Anthropic's documentation says Claude 4.7 and later models produce about 30 percent more tokens than earlier Claude models for the same text." },
+      { q: "How many words is 1 million tokens?", a: "About 769,000 words of English prose with OpenAI's o200k_base tokenizer, from our measurement on this site's posts on 5 December 2026. Code and JSON give fewer words per token: the same tokenizer gave about 447,000 words per million tokens on our TypeScript source files." },
+      { q: "How many characters are in a token?", a: "For English prose we measured 4.7 characters per token with OpenAI's o200k_base tokenizer. Google's documentation gives about 4 characters per token for Gemini, and Anthropic's documentation gives about 3.5 English characters per token for Claude Sonnet 4.6 and earlier. Pretty-printed JSON is denser in tokens: we measured about 3 characters per token on our own JSON files." },
+      { q: "Which counts on this page are exact and which are estimates?", a: "GPT-5.5 and GPT-4o counts are exact: they use OpenAI's open o200k_base tokenizer, running in your browser. Claude and Gemini counts are estimates, because Anthropic and Google do not publish a tokenizer for their current models; we scale the exact OpenAI count using the characters-per-token figures in their documentation. GPT-6 family counts use o200k_base and are marked as estimates, because OpenAI's open tokenizer library had no entry for that family when we checked on 5 December 2026. Estimates are least reliable for code, JSON and languages other than English, and their error has not yet been measured against the providers' counting APIs." },
+      { q: "Does TOON or CSV use fewer tokens than JSON?", a: "For a list of records that all have the same fields, usually yes, because the field names are written once instead of on every record. Paste JSON into the box and this page converts it to TOON, CSV, YAML and minified JSON and counts each version, so the saving shown is for your own data. Nested or irregular data may not get smaller. Check that your model still answers correctly with the new format before you switch." },
+      { q: "How is the cost per call calculated?", a: "Input tokens times the model's input price, plus the expected output tokens times its output price, using each provider's published standard price per million tokens. The monthly figure multiplies that by your calls per day and by 30. Prices were read from the Anthropic, OpenAI and Google pricing pages on 5 December 2026." },
+      { q: "Is my text uploaded anywhere?", a: "No. Counting and format conversion run in your browser. Nothing you paste is sent to a server." },
+    ],
+  },
+  {
     path: '/authors',
     title: 'Authors | AI Engineer Insights',
     description:
@@ -1432,7 +1455,7 @@ function withTrailingSlashLinks(appHtml) {
   )
 }
 
-function writeRoute({ path, title, seoTitle, description, date, dateModified, author, image, noindex, faqs }, appHtml) {
+function writeRoute({ path, title, seoTitle, description, date, dateModified, author, image, noindex, faqs, app }, appHtml) {
   // Canonical/og:url use the TRAILING-SLASH form because GitHub Pages serves
   // directory URLs (/blog/x/) with 200 and 301-redirects the no-slash form to
   // it. Pointing canonical at the no-slash URL (a redirect) made Google index
@@ -1519,6 +1542,27 @@ function writeRoute({ path, title, seoTitle, description, date, dateModified, au
     html = html.replace(
       '</head>',
       `    <script type="application/ld+json">${JSON.stringify(faqLd)}</script>\n  </head>`
+    )
+  }
+
+  // Free in-browser tools: describe the page as a web application.
+  if (app) {
+    const appLd = {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: app.name,
+      url,
+      description,
+      applicationCategory: app.category,
+      operatingSystem: 'Any (web browser)',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      ...(dateModified ? { dateModified } : {}),
+      publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE },
+    }
+    html = html.replace(
+      '</head>',
+      `    <script type="application/ld+json">${JSON.stringify(appLd)}</script>\n  </head>`
     )
   }
 

@@ -49,6 +49,7 @@ const AIEngineerInterviewQuestionsPost = lazyWithReload(() => import("./pages/AI
 const WhatIsMCPPost = lazyWithReload(() => import("./pages/WhatIsMCPPost"));
 const Resources = lazyWithReload(() => import("./pages/Resources"));
 const Projects = lazyWithReload(() => import("./pages/Projects"));
+const TokenCounterPage = lazyWithReload(() => import("./pages/TokenCounterPage"));
 const Authors = lazyWithReload(() => import("./pages/Authors"));
 const PrivacyPolicy = lazyWithReload(() => import("./pages/PrivacyPolicy"));
 const RoadmapPage = lazyWithReload(() => import("./pages/RoadmapPage"));
@@ -98,6 +99,7 @@ const AppRoutes = () => (
       <Route path="/blogs" element={<BlogsPage />} />
       <Route path="/resources" element={<Resources />} />
       <Route path="/projects" element={<Projects />} />
+      <Route path="/tools/token-counter" element={<TokenCounterPage />} />
       <Route path="/authors" element={<Authors />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/ai-engineering-roadmap" element={<RoadmapPage />} />

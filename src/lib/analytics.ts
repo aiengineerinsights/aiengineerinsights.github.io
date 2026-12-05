@@ -14,7 +14,8 @@ export type ConversionEvent =
   | "outbound_click"
   | "ai_explore_click"
   | "topmate_click"
-  | "booking_confirmed";
+  | "booking_confirmed"
+  | "tool_action";
 
 export function trackEvent(name: ConversionEvent, params: Record<string, string> = {}) {
   if (typeof window === "undefined") return;
