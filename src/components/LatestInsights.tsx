@@ -10,6 +10,16 @@ import { Link } from "@/components/SiteLink";
 // first item here updates every surface automatically.
 export const insights = [
     {
+      title: "AI System Design: 4 Stages, and the Errors That Tell You to Move",
+      excerpt: "Most AI products should start as one app on one Postgres database. The four stages of an AI backend, the symptom that justifies each step (a 504 on an agent run, a burst of 429s, a vector index that outgrows memory), and a pgvector test that puts a number on it.",
+      readTime: "12 min read",
+      date: "Dec 7, 2026",
+      category: "AI Architecture",
+      icon: Layers,
+      gradient: "from-emerald-600 to-violet-800",
+      link: "/blog/ai-system-design-stages"
+    },
+    {
       title: "The $10,000 Folder: Runaway Automation and the Guardrails Autonomous AI Systems Need",
       excerpt: "A pipeline that worked exactly as designed processed 10,000 duplicate documents and spent $10,000. What runaway automation is, how it cost Knight Capital $440 million, and the seven layers (idempotency, budgets, circuit breakers, quarantine, kill switch) that bound it.",
       readTime: "13 min read",

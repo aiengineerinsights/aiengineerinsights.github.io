@@ -198,6 +198,26 @@ const pages = [
 
 const posts = [
   {
+    path: '/blog/ai-system-design-stages',
+    title: 'AI System Design: 4 Stages, and the Errors That Tell You to Move',
+    seoTitle: 'AI System Design: 4 Stages and When to Move',
+    description:
+      'AI system design in four stages, from one app on Postgres to a distributed platform: the symptom that justifies each step, plus a measured pgvector test.',
+    date: '2026-12-07',
+    author: 'poorna',
+    image: '/og-ai-system-design-stages.png',
+    faqs: [
+      { q: "What is AI system design?", a: "AI system design is deciding how the parts around a language model fit together: where requests enter, where slow work runs, where vectors and state are stored, how rate limits and cost are controlled, and how quality is measured. It differs from ordinary system design because model calls are slow, priced and limited by tokens, and can give a different answer each time." },
+      { q: "What are the stages of an AI system architecture?", a: "Four stages cover most products. Stage 1 is one app with one Postgres database that also holds the vectors. Stage 2 adds a job queue and workers for ingestion and long agent runs. Stage 3 splits out a few services: a dedicated vector store, a model gateway, an agent runtime and an evals pipeline. Stage 4 is a distributed platform with a stack per region and its own inference fleet. Most teams stop at stage 2 or 3." },
+      { q: "When should I move from pgvector to a dedicated vector database?", a: "When the vector index no longer fits in memory beside your other data, or when vector search slows your ordinary queries. In my test on a 4 GB server, 100,000 vectors of 1,536 dimensions took 836 MB of table and 819 MB of index and still answered in about 1 millisecond. By the same ratio, the index alone passes 4 GB at about 490,000 rows. Try half-precision vectors, fewer dimensions or a read replica before you move." },
+      { q: "Why do AI agent requests time out with a 504?", a: "A proxy or load balancer in front of your app closes a connection that has been silent for too long. nginx waits 60 seconds between reads by default, an AWS Application Load Balancer has a 60 second idle timeout by default, and Cloudflare waits 125 seconds by default. A multi-step agent run can easily take longer. Stream output so the connection is never silent, or run the agent as a background job and send progress to the client." },
+      { q: "How do I stop 429 rate limit errors from an LLM API?", a: "Treat the provider limit as one shared budget. Count tokens before sending, keep a single counter that every worker spends from, queue requests that would exceed it, and when a 429 arrives wait for the time in the retry-after header before retrying. Prompt caching also helps on Anthropic's API, because its default input token limit counts only uncached input tokens." },
+      { q: "Do I need an AI gateway?", a: "Not with one team and one provider. A gateway earns its place when several teams or services call models, when you use more than one provider and want fallback, or when you need limits and cost per team or per feature. Before that, a small shared client library gives you most of the benefit with nothing extra to run." },
+      { q: "Do I need microservices for an AI application?", a: "Almost never at the start, and often never. A single app with clear modules, plus a queue and workers, carries most AI products. If you do split, split into a few large services along real boundaries such as retrieval, model access and agent execution. Fine-grained microservices only pay off with many teams and very large scale." },
+      { q: "How do I answer an AI system design interview question?", a: "Start with the simplest design that meets the requirements: one app, one database, a hosted model, streamed replies. Then name the first thing that breaks as load grows, and the smallest change that fixes it. Repeat for two or three steps. Interviewers are looking for the reasons behind each added part, not for the largest diagram." },
+    ],
+  },
+  {
     path: '/blog/agentic-ai-system-design',
     title: "Agentic AI System Design: Architecture, Patterns and a Worked Example (2026)",
     seoTitle: "Agentic AI System Design: Architecture & Worked Example",

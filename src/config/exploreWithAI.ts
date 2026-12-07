@@ -23,6 +23,15 @@ export interface ExploreConfig {
 }
 
 export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
+  "/blog/ai-system-design-stages": {
+    topic: "AI system design",
+    questions: [
+      { q: "Which stage is my AI backend in, and what should I change next?", askFor: "what my system looks like today, which errors or slowdowns I see, and how many documents and requests it handles" },
+      { q: "Should I stay on pgvector or move to a dedicated vector database?", askFor: "my row count, vector dimensions, server memory, and whether search slows my other queries" },
+      { q: "How do I stop my agent runs from timing out?", askFor: "how long a run takes, what proxy or load balancer sits in front, and whether I stream output today" },
+      { q: "How should I walk through an AI system design question in an interview?", askFor: "the role and level I am interviewing for and a sample question I expect" },
+    ],
+  },
   "/blog/rag-hybrid-search-reranking": {
     topic: "hybrid search and reranking for RAG",
     questions: [
