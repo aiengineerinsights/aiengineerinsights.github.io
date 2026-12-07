@@ -400,6 +400,17 @@ const BlogsPage = () => {
       link: "/blog/open-source-ai-agent-frameworks"
     },
     {
+      id: 43,
+      title: "Hybrid Search for RAG: BM25 + Vectors with Reciprocal Rank Fusion (and When to Add a Reranker)",
+      excerpt: "Dense embeddings match meaning but blur exact IDs and codes; BM25 matches those exactly but misses paraphrases. How hybrid search fuses both with Reciprocal Rank Fusion, and when a cross-encoder reranker is worth the added latency.",
+      readTime: "9 min read",
+      date: "Dec 7, 2026",
+      category: "RAG & Retrieval",
+      icon: Search,
+      gradient: "from-violet-600 to-fuchsia-800",
+      link: "/blog/rag-hybrid-search-reranking"
+    },
+    {
       id: 42,
       title: "Vector Databases for RAG: How to Choose One and Wire It In (2026)",
       excerpt: "Does your RAG pipeline even need a dedicated vector database? pgvector vs Chroma vs Qdrant vs Weaviate vs Milvus vs Pinecone — open-source vs managed, a minimal Chroma code example, and how to choose by stage and scale.",

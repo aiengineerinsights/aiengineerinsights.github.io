@@ -1,5 +1,5 @@
 
-import { Clock, ArrowRight, TrendingUp, Zap, Database, Brain, Bot, ShieldAlert, Bug, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText } from "lucide-react";
+import { Clock, ArrowRight, TrendingUp, Zap, Database, Brain, Bot, ShieldAlert, Bug, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
@@ -358,6 +358,16 @@ export const insights = [
       icon: Boxes,
       gradient: "from-sky-600 to-indigo-800",
       link: "/blog/open-source-ai-agent-frameworks"
+    },
+    {
+      title: "Hybrid Search for RAG: BM25 + Vectors with Reciprocal Rank Fusion (and When to Add a Reranker)",
+      excerpt: "Dense embeddings match meaning but blur exact IDs and codes; BM25 matches those exactly but misses paraphrases. How hybrid search fuses both with Reciprocal Rank Fusion, and when a cross-encoder reranker is worth the added latency.",
+      readTime: "9 min read",
+      date: "Dec 7, 2026",
+      category: "RAG & Retrieval",
+      icon: Search,
+      gradient: "from-violet-600 to-fuchsia-800",
+      link: "/blog/rag-hybrid-search-reranking"
     },
     {
       title: "Vector Databases for RAG: How to Choose One and Wire It In (2026)",

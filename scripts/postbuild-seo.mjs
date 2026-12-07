@@ -936,6 +936,24 @@ const posts = [
     ],
   },
   {
+    path: '/blog/rag-hybrid-search-reranking',
+    title: 'Hybrid Search for RAG: BM25 + Vectors with Reciprocal Rank Fusion (and When to Add a Reranker)',
+    seoTitle: 'Hybrid Search for RAG: BM25 + RRF + Reranking',
+    description:
+      'How BM25 lexical search and dense vector search are fused with Reciprocal Rank Fusion (RRF), when a cross-encoder reranker is worth the added latency, and when hybrid search is not worth the complexity.',
+    date: '2026-12-07',
+    author: 'poorna',
+    image: '/og-rag-hybrid-search-reranking.png',
+    faqs: [
+      { q: 'What is hybrid search in RAG?', a: "Hybrid search runs a BM25 lexical search and a dense vector search against the same query in parallel, then merges the two ranked lists into one before passing results to the LLM. It exists because the two methods fail in opposite ways: BM25 matches exact tokens like IDs and error codes but misses paraphrases, while vector search matches meaning but blurs rare identifiers the embedding model never saw clearly during training." },
+      { q: 'What is Reciprocal Rank Fusion (RRF)?', a: 'RRF is the standard way to merge two ranked lists in hybrid search. For each document it sums 1 / (k + rank) across every list the document appears in, using a constant k (commonly 60, from the original 2009 paper), then sorts by that total. It works on rank position instead of raw score, which avoids the problem that BM25 scores are unbounded while cosine similarity is bounded - the two scales cannot be compared directly, but ranks can.' },
+      { q: 'Do I need a reranker if I already have hybrid search?', a: "Not always, but it's the highest-leverage addition once hybrid retrieval is in place. A cross-encoder reranker reads the query and each candidate chunk together, instead of encoding them separately like a bi-encoder does, so it scores relevance more precisely at the cost of extra latency - which is why it's only run on a small shortlist (typically 20-50 candidates) that hybrid search already narrowed down, not the whole corpus." },
+      { q: 'How much does hybrid search actually improve retrieval over vector search alone?', a: 'It depends heavily on the corpus. On financial text-and-table benchmarks, hybrid retrieval plus a cross-encoder reranker reached Recall@5 of 0.816, versus 0.695 for hybrid alone and 0.587 for dense vector search alone - but on clean, uniform prose the gain from adding BM25 can be much smaller. Measure it on your own eval set rather than assuming a fixed lift.' },
+      { q: 'Which vector databases support hybrid search and RRF natively?', a: 'Elasticsearch, OpenSearch, Azure AI Search, MongoDB Atlas, Qdrant, and Weaviate all support RRF as a built-in or default fusion method for combining lexical and vector results. Pinecone supports hybrid search either through a single index storing both dense and sparse vectors (combined with a tuned alpha weight) or by running separate searches and fusing the ranked lists client-side with RRF.' },
+      { q: 'When should I skip hybrid search and just use vector search?', a: 'If your corpus is uniform natural-language prose with few identifiers, codes, or proper nouns, and your queries are full sentences rather than fragments, vector search alone often performs close to hybrid search while being simpler to operate. Add BM25 once you notice retrieval missing queries that contain exact strings - ticket numbers, version numbers, product codes - that an embedding model compresses away.' },
+    ],
+  },
+  {
     path: '/blog/remote-mcp-servers',
     title: 'Remote MCP Servers Explained: OAuth, Hosting, and When to Skip Local stdio (2026)',
     seoTitle: 'Remote MCP Servers: OAuth, Hosting & Local vs Remote',

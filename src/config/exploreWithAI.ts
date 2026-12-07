@@ -23,6 +23,15 @@ export interface ExploreConfig {
 }
 
 export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
+  "/blog/rag-hybrid-search-reranking": {
+    topic: "hybrid search and reranking for RAG",
+    questions: [
+      { q: "Should my RAG pipeline use hybrid search or just vector search?", askFor: "what my corpus looks like — prose, code, tables, or lots of IDs/codes — and whether users type full sentences or fragments" },
+      { q: "How do I implement Reciprocal Rank Fusion for my retriever?", askFor: "which vector database and search stack I'm using, and whether it has RRF built in" },
+      { q: "Is a reranker worth the extra latency for my use case?", askFor: "my latency budget, how important precision is, and roughly how many candidates I retrieve today" },
+      { q: "Which open-source reranker should I self-host vs which API should I use?", askFor: "whether I have GPU infrastructure, my query volume, and my budget per query" },
+    ],
+  },
   "/blog/autonomous-ai-agent-guardrails": {
     topic: "guardrails for autonomous AI systems",
     questions: [

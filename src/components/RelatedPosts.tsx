@@ -207,6 +207,11 @@ const ALL_POSTS = [
     tag: "RAG & Retrieval",
   },
   {
+    slug: "/blog/rag-hybrid-search-reranking",
+    title: "Hybrid Search for RAG: BM25 + Vectors with Reciprocal Rank Fusion (and When to Add a Reranker)",
+    tag: "RAG & Retrieval",
+  },
+  {
     slug: "/blog/embedding-model-for-rag",
     title: "How to Choose an Embedding Model for RAG (2026 Guide)",
     tag: "RAG & Retrieval",
@@ -412,9 +417,10 @@ const CURATED: Record<string, string[]> = {
   "/blog/ai-engineer-salary": ["/blog/ai-engineer-interview-questions", "/blog/how-to-become-an-ai-engineer", "/blog/ai-engineer-skills"],
   "/blog/how-to-become-an-ai-engineer": ["/blog/ai-engineer-interview-questions", "/blog/ai-engineer-skills", "/blog/anthropic-certifications"],
   "/blog/embedding-model-for-rag": ["/blog/rag-chunking-strategies", "/blog/vector-database-for-rag", "/blog/rag-evaluation-metrics"],
-  "/blog/rag-chunking-strategies": ["/blog/embedding-model-for-rag", "/blog/vector-database-for-rag", "/blog/rag-evaluation-metrics"],
-  "/blog/vector-database-for-rag": ["/blog/embedding-model-for-rag", "/blog/rag-chunking-strategies", "/blog/rag-vs-fine-tuning"],
-  "/blog/rag-evaluation-metrics": ["/blog/rag-chunking-strategies", "/blog/embedding-model-for-rag", "/blog/rag-vs-fine-tuning"],
+  "/blog/rag-chunking-strategies": ["/blog/embedding-model-for-rag", "/blog/vector-database-for-rag", "/blog/rag-hybrid-search-reranking"],
+  "/blog/vector-database-for-rag": ["/blog/embedding-model-for-rag", "/blog/rag-hybrid-search-reranking", "/blog/rag-vs-fine-tuning"],
+  "/blog/rag-evaluation-metrics": ["/blog/rag-hybrid-search-reranking", "/blog/embedding-model-for-rag", "/blog/rag-vs-fine-tuning"],
+  "/blog/rag-hybrid-search-reranking": ["/blog/rag-chunking-strategies", "/blog/vector-database-for-rag", "/blog/rag-evaluation-metrics"],
   "/blog/rag-vs-fine-tuning": ["/blog/retrieval-augmented-generation-guide", "/blog/vector-database-for-rag", "/blog/rag-evaluation-metrics"],
   "/blog/retrieval-augmented-generation-guide": ["/blog/rag-vs-fine-tuning", "/blog/embedding-model-for-rag", "/blog/vector-database-for-rag"],
 };
