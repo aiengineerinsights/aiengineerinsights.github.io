@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-07",
+  "postgres": "17.8 (Debian 17.8-1.pgdg12+1)",
+  "pgvector": "0.8.1",
+  "settings": {
+    "shared_buffers": "1GB",
+    "maintenance_work_mem": "1GB",
+    "max_parallel_maintenance_workers": "1",
+    "max_parallel_workers_per_gather": "2"
+  },
+  "dimensions": 1536,
+  "index": "hnsw (embedding vector_cosine_ops), m=16, ef_construction=64, hnsw.ef_search=40",
+  "sizes": [
+    {
+      "rows": 10000,
+      "load_seconds": 0.5,
+      "table_mb": 84,
+      "exact": {
+        "queries": 100,
+        "p50_ms": 12.75,
+        "p95_ms": 14.61
+      },
+      "index_build_seconds": 7.8,
+      "index_build_notices": [],
+      "index_mb": 82,
+      "hnsw": {
+        "queries": 100,
+        "p50_ms": 1.02,
+        "p95_ms": 1.12,
+        "recall_at_10": 0.984
+      }
+    },
+    {
+      "rows": 100000,
+      "load_seconds": 3.1,
+      "table_mb": 836,
+      "exact": {
+        "queries": 100,
+        "p50_ms": 139.45,
+        "p95_ms": 153.33
+      },
+      "index_build_seconds": 72.7,
+      "index_build_notices": [],
+      "index_mb": 819,
+      "hnsw": {
+        "queries": 100,
+        "p50_ms": 0.76,
+        "p95_ms": 0.96,
+        "recall_at_10": 1.0
+      }
+    },
+    {
+      "rows": 300000,
+      "load_seconds": 4.9,
+      "table_mb": 2508,
+      "exact": {
+        "queries": 20,
+        "p50_ms": 861.37,
+        "p95_ms": 1023.84
+      },
+      "index_build_seconds": null,
+      "index_build_failed_after_seconds": 0.4,
+      "index_build_note": "the server process died during the build and Postgres restarted; run stopped",
+      "index_build_notices": [],
+      "recovery_seconds": 9.1
+    }
+  ],
+  "machine": "Docker container on an Apple M5 laptop; Docker limited to 2 CPUs and 4 GB of memory; other containers were using about 1.6 GB of it",
+  "note": "Second run of 7 Dec 2026, server settings unchanged (1 GB build memory, 1 parallel build worker). At 300,000 rows the index build was killed with signal 9 and Postgres restarted; the same happened on an earlier attempt. The cause was not confirmed from the kernel log."
+}

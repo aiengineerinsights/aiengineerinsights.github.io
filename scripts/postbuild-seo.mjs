@@ -216,7 +216,7 @@ const posts = [
     seoTitle: 'AI System Design: 4 Stages and When to Move',
     description:
       'AI system design in four stages, from one app on Postgres to a distributed platform: the symptom that justifies each step, plus a measured pgvector test.',
-    date: '2026-12-07',
+    date: '2026-12-08',
     author: 'poorna',
     image: '/og-ai-system-design-stages.png',
     faqs: [

@@ -77,6 +77,16 @@ const symptoms = [
 const bench = [
   { rows: "10,000", table: "84 MB", index: "82 MB", exact: "13 ms / 18 ms", build: "8.8 s", hnsw: "1.2 ms / 1.6 ms", recall: "0.984" },
   { rows: "100,000", table: "836 MB", index: "819 MB", exact: "141 ms / 188 ms", build: "79.8 s", hnsw: "0.8 ms / 1.0 ms", recall: "1.000" },
+  {
+    rows: "300,000",
+    table: "2,508 MB",
+    index: "2,458 MB",
+    exact: "861 ms / 1,024 ms",
+    build: "Killed at 1 GB build memory. About 24 min at 256 MB",
+    hnsw: "0.7 ms / 1.1 ms",
+    recall: "1.000",
+  },
+  { rows: "1,000,000", table: "8,360 MB", index: "not built", exact: "about 7 s", build: "not run", hnsw: "not measured", recall: "not measured" },
 ];
 
 const notYet = [
@@ -354,7 +364,8 @@ const AISystemDesignStagesPost = () => {
                   2 processors and 4 GB of memory shared with other containers. Postgres had{" "}
                   <code>shared_buffers</code> and <code>maintenance_work_mem</code> at 1 GB each. The vectors were
                   synthetic, 1,536 dimensions. The index was HNSW with pgvector's default settings. Each figure is 100
-                  queries for the 10 nearest rows by cosine distance, timed from the client with a warm cache.
+                  queries for the 10 nearest rows by cosine distance, timed from the client with a warm cache (20 queries
+                  for exact search at 300,000 rows and above).
                 </p>
                 <div className="overflow-x-auto mb-4 sm:mb-6 -mx-4 sm:mx-0">
                   <div className="min-w-full inline-block align-middle">
@@ -389,14 +400,14 @@ const AISystemDesignStagesPost = () => {
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-2 text-sm sm:text-base">
-                  What the two rows say:
+                  What the rows say:
                 </p>
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ul className="space-y-2 text-sm sm:text-base">
                     <li>• <strong>Small collections need no index.</strong> At 10,000 rows an exact search took 13 ms and is correct by definition.</li>
-                    <li>• <strong>Exact search grows with the data.</strong> Ten times the rows took about eleven times as long: 141 ms at 100,000 rows. Fine for one user, not for fifty at once.</li>
-                    <li>• <strong>The index makes search time flat.</strong> About 1 ms at both sizes, and it found all of the true top 10 at 100,000 rows.</li>
-                    <li>• <strong>The price is memory.</strong> The index was about as large as the table: 819 MB for 100,000 rows, or about 8.2 KB a row. By the same ratio, the index alone passes this server's 4 GB at about 490,000 rows, and a million rows needs about 8.2 GB for the index and 8.4 GB for the table. Those two are arithmetic from the measured ratio, not measurements.</li>
+                    <li>• <strong>Exact search grows with the data.</strong> Ten times the rows took about eleven times as long: 141 ms at 100,000 rows, 861 ms at 300,000, and about 7 seconds at a million, where the table no longer fits in memory. Fine for one user at small sizes, not for fifty at once.</li>
+                    <li>• <strong>The index makes search time flat.</strong> About 1 ms at all three sizes I indexed, and it found all of the true top 10 at 100,000 and 300,000 rows.</li>
+                    <li>• <strong>The price is memory.</strong> The index was about as large as the table: 819 MB for 100,000 rows and 2,458 MB for 300,000, or about 8.2 KB a row. By the same ratio, the index alone passes this server's 4 GB at about 490,000 rows, and a million rows needs about 8.2 GB of index on top of the 8.4 GB table I measured. Those two index figures are arithmetic from the measured ratio, not measurements.</li>
                   </ul>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
@@ -410,10 +421,25 @@ const AISystemDesignStagesPost = () => {
                   hundreds of thousands of rows, not the millions.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
-                  Limits of this test: two sizes, one small machine, one query at a time, no filters, and synthetic
-                  vectors, so read the top-10 figures as indicative. I did not measure larger sizes or concurrent load.
+                  <strong>The index build is where it broke.</strong> With 1 GB of build memory, building the index at
+                  300,000 rows got the Postgres process killed by the operating system (signal 9), on both attempts.
+                  Postgres restarted, dropped every open connection and took about 9 seconds to accept new ones. That
+                  is what running out of memory looks like, though I could not read the kernel log to confirm it, and
+                  other containers were using about 1.6 GB of the 4 GB at the time. With build memory cut to 256 MB
+                  and no parallel worker, the same build finished, slowly: pgvector reported that the graph{" "}
+                  <RefLink href="https://github.com/pgvector/pgvector#index-build-time">no longer fit in <code>maintenance_work_mem</code></RefLink>{" "}
+                  after about 39,000 rows, the 100,000-row build took 197 seconds, about two and a half times as long
+                  as before, and the 300,000-row build took about 24 minutes. On a small server that also runs your
+                  product, the choice was a fast build that can take the database down or a safe one that takes many
+                  times longer. That is the stage 3 symptom in miniature.
+                </p>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  Limits of this test: four sizes, one small machine, one query at a time, no filters, and synthetic
+                  vectors, so read the top-10 figures as indicative. The laptop slept briefly during the 24-minute build
+                  and the million-row step, so treat those two timings as approximate. I did not build an index at a
+                  million rows or measure concurrent load.
                   The <RefLink href={`${REPO}/pgvector_scale.py`}>script</RefLink> and the{" "}
-                  <RefLink href={`${REPO}/pgvector-scale-results-2026-12-07.json`}>raw results</RefLink> are in this
+                  <RefLink href={REPO.replace("/blob/", "/tree/")}>raw results of all three runs</RefLink> are in this
                   site's repository; run it on your own hardware with your own row count before you decide anything.
                 </p>
               </section>
