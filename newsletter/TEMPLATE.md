@@ -84,6 +84,8 @@ Rule of thumb: the subject names the cold-open fact or the Rewrite, in plain wor
 | Issue | Send date | Rewrite topic | Read pick | Forward persona |
 |---|---|---|---|---|
 | 1 | 2026-11-25 (Wed) | "all tests pass" /goal condition | Claude Code cheat sheet (removed commands table) | engineers running Claude Code unattended |
+| 2 | 2026-12-02 (Wed) | "95% accurate" becomes selective automation | The $10,000 Folder (provider spend limits) | engineers about to demo an AI pilot to an operations team |
+| 3 | 2026-12-09 (Wed) | exact-string assertion becomes a property assertion | Token counter (characters per token, format conversions) | engineers whose LLM tests pass on one run and fail on the next |
 
 ## Design (applied in beehiiv 2026-11-22)
 Saved in beehiiv as the post template "Weekly Brief (banner + Rewrite card + footer)". Start each new issue from it, then replace the body.

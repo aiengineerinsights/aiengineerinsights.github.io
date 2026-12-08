@@ -126,6 +126,19 @@ issues:
     file: issues/2026-11-25.md
     subject: "Claude Code's /goal checker doesn't run your tests"
     beehiiv_post_id: e31a8e17-8bb5-41db-b2bf-dedf619d7797
-    status: scheduled             # draft | scheduled | sent
+    status: sent                  # draft | scheduled | sent
     scheduled_for: "2026-11-25 19:00 IST"
     test_email_sent: 2026-11-24
+  - number: 2
+    send_date: 2026-12-02
+    file: issues/2026-12-02.md
+    subject: "Our pipeline spent $10,000 and nothing broke"
+    status: sent
+    scheduled_for: "2026-12-02 19:00 IST"
+  - number: 3
+    send_date: 2026-12-09
+    file: issues/2026-12-09.md
+    subject: "Temperature 0, 1,000 identical requests, 80 answers"
+    beehiiv_post_id: 45bf93be-bcba-4d93-9878-b46e701142df
+    status: scheduled
+    scheduled_for: "2026-12-09 19:00 IST"
