@@ -1,5 +1,5 @@
 
-import { Github, Mail, Heart } from "lucide-react";
+import { Github, Linkedin, Mail, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Link } from "@/components/SiteLink";
@@ -52,12 +52,14 @@ const Footer = () => {
             <h2 className="font-semibold mb-4">Quick Links</h2>
             <ul className="space-y-2 text-sm">
               <li>
-                <button 
-                  onClick={() => handleAnchorNavigation('#about')}
-                  className="text-muted-foreground hover:text-primary transition-colors text-left"
-                >
+                <Link to="/about" className="text-muted-foreground hover:text-primary transition-colors">
                   About
-                </button>
+                </Link>
+              </li>
+              <li>
+                <Link to="/authors" className="text-muted-foreground hover:text-primary transition-colors">
+                  Authors
+                </Link>
               </li>
               <li>
                 <Link to="/blogs" className="text-muted-foreground hover:text-primary transition-colors">
@@ -130,6 +132,15 @@ const Footer = () => {
               >
                 <Github className="h-5 w-5" aria-hidden="true" />
               </a>
+              <a
+                href="https://www.linkedin.com/in/poornagurram"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Poorna Prudhvi Gurram on LinkedIn"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Linkedin className="h-5 w-5" aria-hidden="true" />
+              </a>
               <button
                 onClick={handleEmailClick}
                 aria-label="Email AI Engineer Insights"
@@ -154,7 +165,11 @@ const Footer = () => {
           <p className="text-sm text-muted-foreground flex items-center justify-center">
             Made with <Heart className="h-4 w-4 text-red-500 mx-1" /> for the AI community
           </p>
-          <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+            <Link to="/editorial-policy" className="hover:text-primary transition-colors">
+              How we check facts
+            </Link>
+            <span aria-hidden="true">·</span>
             <Link to="/privacy" className="hover:text-primary transition-colors">
               Privacy Policy
             </Link>

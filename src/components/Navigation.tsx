@@ -9,7 +9,7 @@ const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { name: "About", href: "#about", icon: Brain },
+    { name: "About", href: "/about", icon: Brain },
     { name: "Roadmap", href: "/ai-engineering-roadmap", icon: Code },
     { name: "Blogs", href: "/blogs", icon: BookOpen },
     { name: "Newsletter", href: "/newsletter", icon: Mail },

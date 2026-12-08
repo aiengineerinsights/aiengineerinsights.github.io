@@ -1,3 +1,4 @@
+import AuthorAvatar from "@/components/AuthorAvatar";
 import { ArrowLeft, Clock, User, Calendar, Bot, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -123,9 +124,7 @@ const ClaudeManagedAgentsPost = () => {
 
               <Card className="p-4 sm:p-6 bg-gradient-card border-border">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-700 flex items-center justify-center flex-shrink-0">
-                    <User className="h-6 w-6 text-white" />
-                  </div>
+                  <AuthorAvatar />
                   <div className="flex-1 min-w-0">
                     <Link to="/authors" className="hover:text-primary transition-colors">
                       <div className="font-semibold text-base sm:text-lg hover:underline">Poorna Prudhvi Gurram</div>

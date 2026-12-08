@@ -54,6 +54,8 @@ const Projects = lazyWithReload(() => import("./pages/Projects"));
 const TokenCounterPage = lazyWithReload(() => import("./pages/TokenCounterPage"));
 const Authors = lazyWithReload(() => import("./pages/Authors"));
 const PrivacyPolicy = lazyWithReload(() => import("./pages/PrivacyPolicy"));
+const AboutPage = lazyWithReload(() => import("./pages/AboutPage"));
+const EditorialPolicyPage = lazyWithReload(() => import("./pages/EditorialPolicyPage"));
 const RoadmapPage = lazyWithReload(() => import("./pages/RoadmapPage"));
 const NewsletterPage = lazyWithReload(() => import("./pages/NewsletterPage"));
 const SubscribedPage = lazyWithReload(() => import("./pages/SubscribedPage"));
@@ -104,6 +106,8 @@ const AppRoutes = () => (
       <Route path="/tools/token-counter" element={<TokenCounterPage />} />
       <Route path="/authors" element={<Authors />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/editorial-policy" element={<EditorialPolicyPage />} />
       <Route path="/ai-engineering-roadmap" element={<RoadmapPage />} />
       <Route path="/newsletter" element={<NewsletterPage />} />
       <Route path="/subscribed" element={<SubscribedPage />} />

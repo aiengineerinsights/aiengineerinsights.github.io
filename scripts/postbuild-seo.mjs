@@ -171,6 +171,19 @@ const pages = [
       'The AI Engineer\'s Brief: a 5-minute weekly newsletter on AI engineering — agents, LLMs, tools, and career notes. Plus the free AI Engineering Roadmap PDF.',
   },
   {
+    path: '/about',
+    title: 'About AI Engineer Insights',
+    description:
+      'Who writes AI Engineer Insights, how the guides are checked, how the site earns money, and how to get in touch or report a mistake.',
+  },
+  {
+    path: '/editorial-policy',
+    title: 'How We Check Facts: Editorial Policy | AI Engineer Insights',
+    seoTitle: 'How We Check Facts: Editorial Policy',
+    description:
+      'The rules our guides are written to: primary sources checked on the day, our own tests published with scripts, how AI tools are used, and corrections.',
+  },
+  {
     path: '/privacy',
     title: 'Privacy Policy | AI Engineer Insights',
     description:

@@ -1,76 +1,93 @@
-import { Heart, Users, Lightbulb, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, Github, Linkedin, Video } from "lucide-react";
+import { Link } from "@/components/SiteLink";
+import AuthorAvatar from "@/components/AuthorAvatar";
+import { topmateUrl } from "@/config/topmate";
+
+// Who writes the site and how the content is checked. Sits directly under the
+// hero so a first-time visitor sees a named person and the checking rules
+// before being asked for anything.
+const checks = [
+  {
+    title: "Claims are checked at the source",
+    text: "Prices, limits, dates and quotes are read from the vendor's own page or the paper on the day a guide is written, and linked.",
+  },
+  {
+    title: "Tests you can rerun",
+    text: "Where a guide gives a number of our own, the script and the raw results are in the site's public repository.",
+  },
+  {
+    title: "Figures we cannot trace are cut",
+    text: "If a statistic has no study behind it, it is left out, or the guide says it could not be traced.",
+  },
+];
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-20">
+    <section id="about" className="py-16 sm:py-20">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8">
-            About <span className="bg-gradient-hero bg-clip-text text-transparent">This Journey</span>
-          </h2>
-          
-          <div className="text-lg text-muted-foreground leading-relaxed mb-12 space-y-6">
-            <p>
-              Welcome to a space where AI engineering becomes clearer, more approachable, and deeply practical. 
-              This isn't just another tech blog—it's your companion on the winding path of AI engineering mastery.
-            </p>
-            
-            <p>
-              Having navigated the transition from traditional software engineering to the fascinating world of AI, 
-              I understand the challenges of keeping up with rapidly evolving technologies, unclear role definitions, 
-              and the gap between theoretical knowledge and real-world application.
-            </p>
-            
-            <p>
-              Here, you'll find honest discussions about what's working now, practical roadmaps that actually make sense, 
-              and insights from the trenches of building AI systems that matter.
-            </p>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Who writes this</h2>
+
+          <div className="rounded-xl border border-border bg-gradient-card p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start">
+            <AuthorAvatar size="lg" />
+            <div className="min-w-0">
+              <p className="text-xl font-semibold">Poorna Prudhvi Gurram</p>
+              <p className="text-muted-foreground mb-4">AI Engineering Lead · Hyderabad, India</p>
+              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-5">
+                I have spent a decade building applied AI and ML systems: NLP, LLM applications and agents, from data
+                pipelines and model training through to production. I write these guides for engineers doing the same
+                work, and for people working to get hired into it.
+              </p>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <a
+                  href="https://www.linkedin.com/in/poornagurram"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-primary hover:underline"
+                >
+                  <Linkedin className="h-4 w-4" aria-hidden="true" />
+                  LinkedIn
+                </a>
+                <a
+                  href="https://github.com/poornagurram"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-primary hover:underline"
+                >
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                  GitHub
+                </a>
+                <a
+                  href={topmateUrl("home-about")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-primary hover:underline"
+                >
+                  <Video className="h-4 w-4" aria-hidden="true" />
+                  Book a 1:1 call
+                </a>
+                <Link to="/about" className="inline-flex items-center gap-1.5 text-primary hover:underline">
+                  About the site
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
 
-          {/* Mission Cards */}
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <div className="bg-gradient-card rounded-lg p-6 border border-border">
-              <Heart className="h-8 w-8 text-primary mb-4 mx-auto" />
-              <h3 className="text-lg font-semibold mb-3">Personal Touch</h3>
-              <p className="text-muted-foreground">
-                Real experiences, honest reflections, and practical wisdom from an engineer's perspective
-              </p>
-            </div>
-            
-            <div className="bg-gradient-card rounded-lg p-6 border border-border">
-              <Users className="h-8 w-8 text-accent mb-4 mx-auto" />
-              <h3 className="text-lg font-semibold mb-3">Community Focused</h3>
-              <p className="text-muted-foreground">
-                Building a supportive network where AI engineers can learn, share, and grow together
-              </p>
-            </div>
-            
-            <div className="bg-gradient-card rounded-lg p-6 border border-border">
-              <Lightbulb className="h-8 w-8 text-primary-glow mb-4 mx-auto" />
-              <h3 className="text-lg font-semibold mb-3">Practical Insights</h3>
-              <p className="text-muted-foreground">
-                Actionable advice, real projects, and curated resources that actually move the needle
-              </p>
-            </div>
+          <div className="grid md:grid-cols-3 gap-6 mt-8">
+            {checks.map((check) => (
+              <div key={check.title} className="rounded-lg border border-border p-5">
+                <h3 className="text-base font-semibold mb-2">{check.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{check.text}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="bg-gradient-accent rounded-lg p-8 border border-border">
-            <h3 className="text-2xl font-semibold mb-4">Let's Connect</h3>
-            <p className="text-muted-foreground mb-6">
-              Whether you're just starting your AI journey or you're a seasoned practitioner, 
-              I'd love to hear from you. Share your experiences, ask questions, or just say hello.
-            </p>
-            <Button 
-              variant="hero" 
-              size="lg" 
-              className="group"
-              onClick={() => window.location.href = 'mailto:aiengineerinsights@gmail.com'}
-            >
-              Get In Touch
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </div>
+          <p className="text-center text-sm mt-6">
+            <Link to="/editorial-policy" className="text-primary hover:underline">
+              How we check facts and handle corrections
+            </Link>
+          </p>
         </div>
       </div>
     </section>
