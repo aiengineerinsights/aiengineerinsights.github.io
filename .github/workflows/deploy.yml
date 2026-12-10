@@ -16,6 +16,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow_urls: ${{ steps.indexnow.outputs.urls }}
     steps:
     - name: Checkout
       uses: actions/checkout@v4
@@ -31,6 +33,12 @@ jobs:
       
     - name: Build
       run: npm run build
+
+    # Compare the built pages with the ones live now, so only changed URLs are
+    # sent to IndexNow after the deploy.
+    - name: Find changed pages
+      id: indexnow
+      run: node scripts/indexnow.mjs prepare
       
     - name: Setup Pages
       uses: actions/configure-pages@v4
@@ -51,11 +59,11 @@ jobs:
       id: deployment
       uses: actions/deploy-pages@v4
 
-  # Ping IndexNow (Bing, Yandex, Seznam, Naver, ...) after the site is live so
-  # engines fetch the fresh URLs immediately instead of waiting for a crawl.
+  # Tell IndexNow (Bing, Yandex, Seznam, Naver, ...) which pages changed, after
+  # the site is live, so engines fetch them without waiting for a crawl.
   indexnow:
     runs-on: ubuntu-latest
-    needs: deploy
+    needs: [build, deploy]
     steps:
     - name: Checkout
       uses: actions/checkout@v4
@@ -63,5 +71,7 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: '18'
-    - name: Submit URLs to IndexNow
-      run: node scripts/indexnow.mjs
+    - name: Submit changed URLs to IndexNow
+      env:
+        INDEXNOW_URLS: ${{ needs.build.outputs.indexnow_urls }}
+      run: node scripts/indexnow.mjs submit
