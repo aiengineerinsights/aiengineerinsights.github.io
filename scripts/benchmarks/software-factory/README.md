@@ -44,6 +44,40 @@ times are not comparable with task 1.
 | gstack | 415 s | $0.63 | 21 of 21 | yes |
 | speckit | 952 s | $0.71 | 21 of 21 | yes (installed Playwright itself) |
 
+## OpenCode on its free model (10 Dec 2026)
+
+Behind the post "OpenCode vs Claude Code". The same two tasks, commit and hidden
+checks, run with OpenCode 2.5.1 on its default free model (reported by the tool as
+`big-pickle`), with no account and no API key. No credentials are passed to the
+container. One run per task.
+
+- `inner-opencode.sh`, `run-opencode.sh`: the steps and the launcher. The image is the
+  base image with OpenCode installed by its official installer.
+- `results/task1-opencode.diff`, `results/task2-opencode.diff`: the code changes.
+
+| Task | Time | Cost | Hidden checks | Notes |
+|---|---|---|---|---|
+| 1 | 455 s | $0 | 14 of 14 | No hydration error on a shared link |
+| 2 | 5,267 s | $0 | 21 of 21 | Installed Playwright itself and measured the page; three retries in the log |
+
+`opencode run` produced nothing when started with standard input left open, so the
+script closes it (`< /dev/null`).
+
+## Install checks without signing in (10 Dec 2026)
+
+Run in the same base image, for the Codex, OpenCode and Cursor (Grok Build) posts.
+
+- Grok Build 2.0.15: `grok --trust inspect` in a repository holding `CLAUDE.md`,
+  `AGENTS.md`, `.claude/rules/style.md`, `.cursor/rules/style.mdc`, `.mcp.json` and a
+  user-level `~/.claude.json` listed all four instruction files and both MCP servers.
+  Without `--trust` it listed no project instructions. `grok mcp list` listed no servers.
+- Codex CLI 0.175.0: `codex exec` without signing in ended with 401 Unauthorized.
+  `codex sandbox -- <command>` failed to start in a default container, with seccomp and
+  AppArmor unconfined, and with `--privileged` (bubblewrap errors).
+- OpenCode 2.5.1: ran prompts on a free model without signing in. With only `CLAUDE.md`
+  in the folder it followed it; with `AGENTS.md` and `CLAUDE.md` it followed `AGENTS.md`.
+  `opencode mcp list` did not list servers from `.mcp.json`.
+
 ## Limits
 
 One run per arm per task, two small tasks, one model, unattended. Treat the

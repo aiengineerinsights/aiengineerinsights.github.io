@@ -23,6 +23,24 @@ export interface ExploreConfig {
 }
 
 export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
+  "/blog/codex-vs-claude-code": {
+    topic: "Codex vs Claude Code",
+    questions: [
+      { q: "Should I use Codex or Claude Code for my project?", askFor: "my stack, whether I already pay for ChatGPT or Claude, and how much I want the agent to run unattended" },
+      { q: "How should I set up sandboxing for a coding agent in CI?", askFor: "my CI system, whether jobs run in containers, and what the agent needs network access for" },
+      { q: "Write one AGENTS.md that works for both Codex and Claude Code", askFor: "my project's stack, commands and coding conventions" },
+      { q: "Which plan do I need for how much I code with an agent?", askFor: "how many hours a day I use a coding agent and which models I prefer" },
+    ],
+  },
+  "/blog/opencode-vs-claude-code": {
+    topic: "OpenCode vs Claude Code",
+    questions: [
+      { q: "Should I use OpenCode or Claude Code for my project?", askFor: "my stack, my budget for models, and whether my code can be sent to a free hosted model" },
+      { q: "Which model should I put behind OpenCode for my work?", askFor: "the kind of tasks I give a coding agent, my budget, and whether I can run a local model" },
+      { q: "Write a permission allowlist so I can run OpenCode unattended", askFor: "my project's build, test and lint commands and what the agent must never touch" },
+      { q: "How do I move my Claude Code setup (CLAUDE.md, skills, MCP servers) to OpenCode?", askFor: "which of those I use today and whether I will keep using Claude Code alongside" },
+    ],
+  },
   "/blog/software-factory-tools": {
     topic: "software factory tools",
     questions: [
@@ -217,7 +235,7 @@ export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
     questions: [
       { q: "Should I use Claude Code or Cursor for my project?", askFor: "my stack, repo size, and whether I prefer delegating tasks or editing hands-on" },
       { q: "How do I set up Claude Code inside Cursor?", askFor: "my OS and whether I already have a Claude plan or API key" },
-      { q: "Write an AGENTS.md that works for both Claude Code and Cursor", askFor: "my project's stack, commands and coding conventions" },
+      { q: "Write one CLAUDE.md that works for both Claude Code and Grok Build (Cursor)", askFor: "my project's stack, commands and coding conventions" },
       { q: "Which is cheaper for how I work, Claude Code or Cursor?", askFor: "how many hours a day I code with AI and which models I use" },
     ],
   },

@@ -1,0 +1,125 @@
+diff --git a/src/pages/BlogsPage.tsx b/src/pages/BlogsPage.tsx
+index 02e631a..a6abc4f 100644
+--- a/src/pages/BlogsPage.tsx
++++ b/src/pages/BlogsPage.tsx
+@@ -1,5 +1,6 @@
+ 
+-import { useState } from "react";
++import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
++import { useSearchParams } from "react-router-dom";
+ import { Clock, Search, Filter, TrendingUp, Zap, Database, ArrowRight, X, Brain, Bot, ShieldAlert, Bug, Settings, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { Card } from "@/components/ui/card";
+@@ -9,10 +10,85 @@ import Navigation from "@/components/Navigation";
+ import Footer from "@/components/Footer";
+ import { Link } from "@/components/SiteLink";
+ 
++// Typing is debounced before it reaches the URL, so one pause in typing adds
++// one history entry instead of one per keystroke.
++const SEARCH_DEBOUNCE_MS = 300;
++
++// The search and category live in the URL as ?q=...&category=..., so a filtered
++// view can be bookmarked, shared, and restored with Back/Forward. Default
++// values are left out, which keeps the unfiltered /blogs URL clean.
++const buildFilterParams = (searchTerm: string, category: string) => {
++  const params = new URLSearchParams();
++  if (searchTerm.trim() !== "") params.set("q", searchTerm);
++  if (category !== "All") params.set("category", category);
++  return params;
++};
++
++// useLayoutEffect warns when it runs during the static prerender; falling back
++// to useEffect on the server keeps the build output quiet.
++const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
++
+ const BlogsPage = () => {
++  const [searchParams, setSearchParams] = useSearchParams();
+   const [searchTerm, setSearchTerm] = useState("");
+   const [selectedCategory, setSelectedCategory] = useState("All");
+ 
++  // Latest filter state for the debounced commit, which fires after the render
++  // that scheduled it.
++  const filtersRef = useRef({ searchTerm, selectedCategory });
++  filtersRef.current = { searchTerm, selectedCategory };
++
++  const pendingCommit = useRef<number | null>(null);
++
++  const cancelPendingCommit = useCallback(() => {
++    if (pendingCommit.current !== null) {
++      window.clearTimeout(pendingCommit.current);
++      pendingCommit.current = null;
++    }
++  }, []);
++
++  // Drop a pending debounced commit if the page unmounts first.
++  useEffect(() => () => cancelPendingCommit(), [cancelPendingCommit]);
++
++  // URL -> state: opening a shared link or pressing Back/Forward restores the
++  // filters. This has to run after hydration (not during the first render), or
++  // the client tree would not match the prerendered HTML, which is always
++  // unfiltered.
++  useIsomorphicLayoutEffect(() => {
++    cancelPendingCommit();
++    setSearchTerm(searchParams.get("q") ?? "");
++    setSelectedCategory(searchParams.get("category") ?? "All");
++  }, [searchParams, cancelPendingCommit]);
++
++  // State -> URL. Pushing (rather than replacing) is what lets Back/Forward
++  // step through earlier searches and categories.
++  const commitFilters = useCallback((searchTerm: string, category: string) => {
++    const next = buildFilterParams(searchTerm, category);
++    if (next.toString() === searchParams.toString()) return;
++    setSearchParams(next);
++  }, [searchParams, setSearchParams]);
++
++  const handleSearchChange = (value: string) => {
++    setSearchTerm(value);
++    cancelPendingCommit();
++    pendingCommit.current = window.setTimeout(() => {
++      pendingCommit.current = null;
++      commitFilters(value, filtersRef.current.selectedCategory);
++    }, SEARCH_DEBOUNCE_MS);
++  };
++
++  const handleClearSearch = () => {
++    setSearchTerm("");
++    cancelPendingCommit();
++    commitFilters("", filtersRef.current.selectedCategory);
++  };
++
++  const handleCategoryChange = (category: string) => {
++    setSelectedCategory(category);
++    cancelPendingCommit();
++    commitFilters(filtersRef.current.searchTerm, category);
++  };
++
+   const blogPosts = [
+     {
+       id: 79,
+@@ -887,7 +963,7 @@ const BlogsPage = () => {
+                 <Input
+                   placeholder="Search articles..."
+                   value={searchTerm}
+-                  onChange={(e) => setSearchTerm(e.target.value)}
++                  onChange={(e) => handleSearchChange(e.target.value)}
+                   className="pl-10"
+                 />
+                 {searchTerm && (
+@@ -895,7 +971,7 @@ const BlogsPage = () => {
+                     variant="ghost"
+                     size="sm"
+                     className="absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0"
+-                    onClick={() => setSearchTerm("")}
++                    onClick={handleClearSearch}
+                   >
+                     <X className="h-4 w-4" />
+                   </Button>
+@@ -916,7 +992,7 @@ const BlogsPage = () => {
+                   key={category}
+                   variant={selectedCategory === category ? "default" : "outline"}
+                   className="cursor-pointer hover:bg-primary/10 transition-colors"
+-                  onClick={() => setSelectedCategory(category)}
++                  onClick={() => handleCategoryChange(category)}
+                 >
+                   {category}
+                 </Badge>

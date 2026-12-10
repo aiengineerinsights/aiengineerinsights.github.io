@@ -46,6 +46,8 @@ const RagChunkingStrategiesPost = lazyWithReload(() => import("./pages/RagChunki
 const HybridSearchRagPost = lazyWithReload(() => import("./pages/HybridSearchRagPost"));
 const AISystemDesignStagesPost = lazyWithReload(() => import("./pages/AISystemDesignStagesPost"));
 const SoftwareFactoryToolsPost = lazyWithReload(() => import("./pages/SoftwareFactoryToolsPost"));
+const OpenCodeVsClaudeCodePost = lazyWithReload(() => import("./pages/OpenCodeVsClaudeCodePost"));
+const CodexVsClaudeCodePost = lazyWithReload(() => import("./pages/CodexVsClaudeCodePost"));
 const VectorDatabaseForRagPost = lazyWithReload(() => import("./pages/VectorDatabaseForRagPost"));
 const AgentFrameworksComparedPost = lazyWithReload(() => import("./pages/AgentFrameworksComparedPost"));
 const AIEngineerInterviewQuestionsPost = lazyWithReload(() => import("./pages/AIEngineerInterviewQuestionsPost"));
@@ -189,6 +191,8 @@ const AppRoutes = () => (
       <Route path="/blog/ai-engineer-resume" element={<AIEngineerResumePost />} />
       <Route path="/blog/claude-md-template" element={<ClaudeMdTemplatePost />} />
       <Route path="/blog/software-factory-tools" element={<SoftwareFactoryToolsPost />} />
+      <Route path="/blog/opencode-vs-claude-code" element={<OpenCodeVsClaudeCodePost />} />
+      <Route path="/blog/codex-vs-claude-code" element={<CodexVsClaudeCodePost />} />
       <Route path="/blog/ai-system-design-stages" element={<AISystemDesignStagesPost />} />
       <Route path="/blog/agentic-ai-system-design" element={<AgenticSystemDesignPost />} />
       <Route path="/blog/agent-zero-vs-hermes-agent" element={<AgentZeroVsHermesPost />} />

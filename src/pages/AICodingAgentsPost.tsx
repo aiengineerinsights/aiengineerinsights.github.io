@@ -12,19 +12,19 @@ import PostByline from "@/components/PostByline";
 
 const AICodingAgentsPost = () => {
   const toolData = [
-    { tool: "Claude Code", type: "Terminal agent", model: "Claude (Opus/Sonnet/Haiku)", cost: "Subscription + API", best: "Delegated refactors, git-heavy work, autonomy" },
-    { tool: "Cursor", type: "AI-first IDE (VS Code fork)", model: "Multi-provider (Claude, GPT, Gemini…)", cost: "Free tier + paid", best: "Daily interactive editing, tab-complete, control" },
+    { tool: "Claude Code", type: "Terminal agent (also IDE, desktop, web)", model: "Claude (Opus/Sonnet/Haiku/Fable)", cost: "Subscription + API", best: "Delegated refactors, git-heavy work, autonomy" },
+    { tool: "Cursor (now Grok Build)", type: "AI-first IDE (VS Code fork)", model: "Multi-provider (Claude, GPT, Gemini…)", cost: "Free tier + paid", best: "Daily interactive editing, tab-complete, control" },
     { tool: "GitHub Copilot", type: "Extension + agent mode", model: "Multi-provider", cost: "Free tier + paid; enterprise", best: "Teams already on GitHub; SSO/compliance" },
     { tool: "OpenAI Codex CLI", type: "Terminal agent", model: "OpenAI GPT (Codex)", cost: "Included with ChatGPT plans", best: "ChatGPT subscribers; sandboxed autonomy" },
     { tool: "Aider", type: "Terminal pair-programmer", model: "BYO key (any)", cost: "Open-source (Apache-2.0) + your API", best: "Git-first, scriptable, cost control" },
-    { tool: "Cline", type: "VS Code agent extension", model: "BYO key (any)", cost: "Open-source (MIT) + your API", best: "Agentic edits inside VS Code, transparency" },
+    { tool: "Cline", type: "Agent as IDE extension, CLI or SDK", model: "BYO key (any)", cost: "Open-source (Apache-2.0) + your API", best: "Agentic edits inside VS Code, transparency" },
     { tool: "OpenCode / Kilo Code", type: "Terminal / multi-IDE agent", model: "BYO key (many providers)", cost: "Open-source + your API", best: "Model flexibility, no lock-in" },
-    { tool: "Devin / Amp / Jules", type: "Autonomous / cloud", model: "Vendor-managed", cost: "Paid", best: "Async background tasks, overnight runs" },
+    { tool: "Devin / Amp / Jules", type: "Autonomous / cloud", model: "Vendor-managed", cost: "Free tier + paid", best: "Async background tasks, overnight runs" },
     { tool: "Zed", type: "Native editor (Rust)", model: "Configurable", cost: "Free editor + paid AI", best: "Speed, low memory, a fast AI-aware editor" },
   ];
 
   const sentimentData = [
-    { tool: "Claude Code", praise: "Genuinely agentic — hand it a task and it implements across files; strong on big refactors; you can watch and interrupt its plan", gripe: "Terminal-only (no IDE) is friction for some; Anthropic-only models = lock-in" },
+    { tool: "Claude Code", praise: "Genuinely agentic — hand it a task and it implements across files; strong on big refactors; you can watch and interrupt its plan", gripe: "Terminal-first workflow is friction for some, though IDE extensions and a desktop app exist; Anthropic-only models = lock-in" },
     { tool: "Cursor", praise: "Best-loved UI; inline diffs, fast interactive editing, and its review agent get repeated praise for careful, reviewable work", gripe: "Resource-heavy (CPU/RAM) for a VS Code fork; pricing/quota changes have drawn backlash" },
     { tool: "GitHub Copilot", praise: "Fastest completions; the most mature enterprise controls (SSO, audit, policy); low entry price", gripe: "Smaller context than Claude; occasional mid-stream usage-limit cuts; plugin, not CLI-first" },
     { tool: "Aider", praise: "Git-native — every edit is a commit; architect mode and lint-on-save win over terminal purists", gripe: "Trails frontier agents on the hardest reasoning; smaller ecosystem" },
@@ -85,7 +85,7 @@ const AICodingAgentsPost = () => {
                 delegation, in-editor control, team platform), not competitors on one axis.
               </p>
 
-              <PostByline date="Updated Dec 3, 2026" readTime="15 min read" />
+              <PostByline date="Updated Dec 10, 2026" readTime="15 min read" />
             </header>
 
             <PostQuickPick
@@ -204,7 +204,7 @@ const AICodingAgentsPost = () => {
                   you want to see and shape everything. Claude Code shines for larger, well-specified tasks — a refactor across
                   a dozen files, a migration — where babysitting each edit is the slow part. Cursor is also model-agnostic
                   (Claude, GPT, Gemini, and more), while Claude Code runs Anthropic's models, which currently sit at the top of
-                  the SWE-bench Verified coding benchmark. A widely-repeated forum observation: once you give either tool a
+                  the SWE-bench Verified coding benchmark. One observation from a Hacker News thread, which matches our experience: once you give either tool a
                   clear spec, the <em>output quality converges</em> — the real difference is the workflow. That's why the most
                   common answer among working engineers isn't one or the other: <strong>they run Cursor for everyday editing
                   and reach for Claude Code on the heavy, delegate-able jobs.</strong>
@@ -216,7 +216,7 @@ const AICodingAgentsPost = () => {
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   If a subscription and vendor lock-in bother you, the open-source tier is genuinely competitive.
                   <strong> Aider</strong> (Apache-2.0) is a terminal pair-programmer with excellent git integration;
-                  <strong> Cline</strong> (MIT) brings agentic, transparent edits inside VS Code; <strong>OpenCode</strong> and
+                  <strong> Cline</strong> (Apache-2.0) brings agentic, transparent edits inside VS Code; <strong>OpenCode</strong> and
                   <strong> Kilo Code</strong> are terminal/multi-IDE agents that speak to many model providers. All are
                   <strong> bring-your-own-key</strong>: you pay only for the tokens you use, choose any model — including a
                   local one — and keep your code and data under your control. For cost-conscious or privacy-sensitive teams,
@@ -310,7 +310,7 @@ const AICodingAgentsPost = () => {
                 </p>
                 <ul className="space-y-2 text-sm sm:text-base text-muted-foreground mb-4 list-disc pl-5">
                   <li><strong>Cost is model-driven, not tool-driven.</strong> Send routine work to cheaper models; reserve the top model for the ~20% that needs real reasoning. Gate escalation by file count or keywords like "refactor."</li>
-                  <li><strong>Plan, then edit.</strong> Separating a strong planner from a cheaper editor (Aider's "architect mode" is the canonical example) is reported to cut cost 30–50% and improve results on multi-file work.</li>
+                  <li><strong>Plan, then edit.</strong> Separating a strong planner from a cheaper editor (Aider's "architect mode" is the canonical example) can improve results on multi-file work. It is not a cost saver by default: Aider's own docs say the two requests "can take longer and increase costs."</li>
                   <li><strong>Keep context small.</strong> Models degrade well before the window fills. Curate what you feed the agent (use <code>/add</code>, MCP, retrieval) instead of dumping the repo — the same lesson as{" "}
                     <Link to="/blog/context-engineering-graperoot" className="text-primary hover:underline">context engineering for AI coding</Link>.</li>
                   <li><strong>Write a rules file and commit it.</strong> <code>AGENTS.md</code>, <code>.cursor/rules</code>, <code>.aider.conf.yml</code>, <code>copilot-instructions.md</code> — pick your tool's and version it so the whole team gets consistent behavior. (Note: Cursor's legacy <code>.cursorrules</code> doesn't run in Agent mode; <code>AGENTS.md</code> does.)</li>
@@ -329,7 +329,7 @@ const AICodingAgentsPost = () => {
                   <li><strong>Windsurf / Devin Desktop</strong> — a polished AI IDE with multi-step orchestration; note the community friction around recent pricing/quota changes (community reports).</li>
                 </ul>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-xs sm:text-sm italic">
-                  Consolidation is real: some once-popular projects (e.g. Continue.dev) are now archived or absorbed. Confirm a
+                  Consolidation is real. In 2026 Cursor was bought by SpaceX and renamed Grok Build (November 30), Windsurf became Devin Desktop, Continue was acquired by Cursor, and Aider has had no release since August 2025. Confirm a
                   tool is actively maintained before you adopt it.
                 </p>
               </section>
@@ -376,21 +376,20 @@ const AICodingAgentsPost = () => {
                 </p>
                 <h3 id="benchmarks-updated" className="text-lg sm:text-xl font-semibold mt-4 sm:mt-6 mb-2">SWE-bench Verified is effectively saturated</h3>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
-                  As of the leaderboard update on November 6, 2026, the top score on SWE-bench Verified is{" "}
-                  <strong>Claude Opus 5 at 96.0%</strong> (provider-reported), with <strong>Claude Fable 5 at 95.0%</strong>{" "}
-                  the best independently-measured result. Vals AI, which runs an independent SWE-bench Verified board, has
-                  stopped scoring new model releases on it, saying performance has saturated. SWE-bench's own co-creator
-                  made the same point back when the board hit the low-90s. The practical upshot: for frontier-model
+                  On Vals AI's independent SWE-bench Verified board, <strong>Claude Opus 5 ranks first at 97.00%</strong>,
+                  with the next two models within one point (as of its last update, September 1, 2026). Vals AI has
+                  archived the board and no longer runs it on new model releases, saying performance has saturated.
+                  The practical upshot: for frontier-model
                   comparisons, the community has shifted to harder, fresher boards — <strong>SWE-bench Pro</strong> (Scale
-                  AI, 1,865 real-repo tasks), <strong>Terminal-Bench 4.0</strong> (Stanford/Laude Institute, terminal-agent
-                  work), and tool-specific boards like Cursor's own <strong>CursorBench 4.0</strong>. Treat any single
+                  AI, 1,865 real-repo tasks), <strong>Terminal-Bench 4.1</strong> (Stanford/Laude Institute, terminal-agent
+                  work), and tool-specific boards like Cursor's own <strong>CursorBench</strong> (version 3.1 at the time of writing). Treat any single
                   SWE-bench Verified number you see quoted after mid-2026 as near the ceiling of what that test can tell you
                   — it no longer separates the frontier.
                 </p>
                 <h3 id="adoption-updated" className="text-lg sm:text-xl font-semibold mt-4 sm:mt-6 mb-2">Claude Code and Copilot are the adoption leaders, not just the benchmark leaders</h3>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
-                  The Stack Overflow 2026 Developer Survey (over 17,000 respondents) found <strong>65.9% of developers now
-                  use an AI coding assistant or coding agent</strong> — ahead of general-purpose chat tools (62.5%). Among
+                  The Stack Overflow 2026 Developer Survey (30,903 responses) found <strong>66% of respondents now
+                  use an AI coding assistant or coding agent</strong> — ahead of general-purpose chat tools (63%). Among
                   coding-agent users specifically, <strong>Claude Code leads at 66% and GitHub Copilot follows at 59%</strong>,
                   making this the first year coding agents have clearly separated from the broader "I use ChatGPT sometimes"
                   category. The same survey found only 6% of respondents switched tools over the past year specifically to
@@ -450,7 +449,7 @@ const AICodingAgentsPost = () => {
 
                 <h3 id="faq-free" className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">What's the best free or open-source AI coding agent?</h3>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
-                  Aider (Apache-2.0), Cline (MIT), OpenCode, and Kilo Code are the strongest open-source options. They're
+                  Aider (Apache-2.0), Cline (Apache-2.0), OpenCode, and Kilo Code are the strongest open-source options. They're
                   bring-your-own-key, so the tool is free and you pay only for model tokens — and you can point them at a local
                   model for near-zero marginal cost.
                 </p>
@@ -469,10 +468,10 @@ const AICodingAgentsPost = () => {
                   <li>• <a href="https://cursor.com/docs" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Cursor — docs, models &amp; rules</a></li>
                   <li>• <a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">GitHub Copilot — features &amp; instruction files</a></li>
                   <li>• <a href="https://aider.chat/docs/usage/modes.html" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Aider — architect mode &amp; config (Apache-2.0)</a></li>
-                  <li>• <a href="https://github.com/cline/cline" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Cline — VS Code agent, Plan/Act (MIT)</a></li>
+                  <li>• <a href="https://github.com/cline/cline" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Cline — coding agent as IDE extension, CLI or SDK (Apache-2.0)</a></li>
                   <li>• <a href="https://opencode.ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">OpenCode — multi-provider open-source agent</a></li>
                   <li>• <a href="https://www.swebench.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">SWE-bench — the coding benchmark leaderboard</a></li>
-                  <li>• <a href="https://llmlearner.com/rankings/swe-bench-verified" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">LLMLearner — SWE-bench Verified leaderboard (Nov 2026)</a></li>
+                  <li>• <a href="https://www.vals.ai/benchmarks/swebench" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Vals AI — SWE-bench Verified leaderboard (archived, updated Sep 1, 2026)</a> · <a href="https://www.tbench.ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Terminal-Bench</a> · <a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Cursor is now Grok Build</a></li>
                   <li>• <a href="https://survey.stackoverflow.co/2026/ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Stack Overflow — 2026 Developer Survey, AI section</a></li>
                   <li>• <a href="https://www.sitepoint.com/claude-code-vs-cursor-vs-copilot-the-2026-developer-comparison/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">SitePoint — Claude Code vs Cursor vs Copilot (2026)</a></li>
                   <li>• <a href="https://news.ycombinator.com/item?id=46563650" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Hacker News — Cursor vs Claude Code workflow thread</a></li>

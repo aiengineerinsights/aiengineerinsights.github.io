@@ -1,14 +1,14 @@
 // Hero diagram for the AI engineer salary post: a salary ladder showing
-// big-tech median total compensation by level (Levels.fyi, Nov 2026), with the
+// big-tech median total compensation by level (Levels.fyi, Dec 2026), with the
 // broad-market Glassdoor median total pay marked as a reference line.
 // Pure inline SVG — prerenders statically, crawler-visible, zero JS.
 
 const bars = [
   { label: "Entry", sub: "Google L3 ML engineer", value: 208, display: "$208K" },
   { label: "Mid-level", sub: "Google L4 ML engineer", value: 316, display: "$316K" },
-  { label: "Senior", sub: "Meta E5 ML engineer", value: 457, display: "$457K" },
-  { label: "Staff", sub: "Meta E6 ML engineer", value: 787, display: "$787K" },
-  { label: "Frontier lab", sub: "Anthropic SWE median", value: 870, display: "$870K" },
+  { label: "Senior", sub: "Meta E5 ML engineer", value: 492, display: "$492K" },
+  { label: "Staff", sub: "Meta E6 ML engineer", value: 740, display: "$740K" },
+  { label: "Frontier lab", sub: "Anthropic SWE median", value: 850, display: "$850K" },
 ];
 
 const MAX = 870;
@@ -22,7 +22,7 @@ const SalaryHeroDiagram = () => (
     <svg
       viewBox="0 0 1200 560"
       role="img"
-      aria-label="AI engineer pay ladder, November 2026, US median total compensation per Levels.fyi: entry level about $208K (Google L3 machine learning engineer), mid-level about $316K (Google L4), senior about $457K (Meta E5), staff about $787K (Meta E6), and frontier labs about $870K (Anthropic software engineer median). A dashed reference line marks Glassdoor's broad-market US median total pay of about $170K."
+      aria-label="AI engineer pay ladder, December 2026, US median total compensation per Levels.fyi: entry level about $208K (Google L3 machine learning engineer), mid-level about $316K (Google L4), senior about $492K (Meta E5), staff about $740K (Meta E6), and frontier labs about $850K (Anthropic software engineer median). A dashed reference line marks Glassdoor's broad-market US median total pay of about $170K."
       className="w-full h-auto block"
     >
       <defs>
@@ -47,7 +47,7 @@ const SalaryHeroDiagram = () => (
       </g>
 
       <text x="600" y="48" textAnchor="middle" fill="#c4b5fd" fontSize="15" fontWeight="700" letterSpacing="2">
-        THE AI ENGINEER PAY LADDER — US MEDIAN TOTAL COMP BY LEVEL (LEVELS.FYI, NOV 2026)
+        THE AI ENGINEER PAY LADDER — US MEDIAN TOTAL COMP BY LEVEL (LEVELS.FYI, DEC 2026)
       </text>
 
       {/* Baseline */}
@@ -100,7 +100,7 @@ const SalaryHeroDiagram = () => (
       </text>
 
       <text x="600" y="532" textAnchor="middle" fill="#64748b" fontSize="11.5">
-        Total compensation = base + stock + bonus. Sources: Levels.fyi company pages and Glassdoor, November 2026. Point-in-time, self-reported data.
+        Total compensation = base + stock + bonus. Sources: Levels.fyi company pages and Glassdoor, December 2026. Point-in-time, self-reported data.
       </text>
     </svg>
   </div>

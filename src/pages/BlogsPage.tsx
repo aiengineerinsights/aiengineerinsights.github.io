@@ -15,6 +15,28 @@ const BlogsPage = () => {
 
   const blogPosts = [
     {
+      id: 82,
+      title: "OpenCode vs Claude Code (2026): We Ran the Free Model on Real Tasks",
+      excerpt: "OpenCode is free, open source and works with almost any model; Claude Code runs only Claude. We ran OpenCode's free default model, with no account, on two real tasks: it passed every hidden check, including three Claude Code missed, and took 11 to 90 times longer. With the permission defaults, prices and a CLAUDE.md test.",
+      readTime: "12 min read",
+      date: "Dec 10, 2026",
+      category: "AI Coding",
+      icon: GitCompare,
+      gradient: "from-violet-600 to-indigo-800",
+      link: "/blog/opencode-vs-claude-code"
+    },
+    {
+      id: 81,
+      title: "Codex vs Claude Code (2026): Similar Features, Opposite Defaults",
+      excerpt: "Codex and Claude Code have nearly the same feature list and the same $20 starting price. The difference is the defaults: Codex starts in an OS sandbox with the network off, Claude Code starts with the sandbox off and a classifier reviewing actions. With our install test, where Codex's sandbox would not start inside Docker.",
+      readTime: "11 min read",
+      date: "Dec 10, 2026",
+      category: "AI Coding",
+      icon: GitCompare,
+      gradient: "from-violet-600 to-indigo-800",
+      link: "/blog/codex-vs-claude-code"
+    },
+    {
       id: 80,
       title: "Software Factory Tools Compared (2026): gstack, Superpowers, Spec Kit and Who Each One Fits",
       excerpt: "Most tools sold as a software factory automate only some of the stations between an idea and shipped code. What gstack, Superpowers, Spec Kit, OpenSpec, BMAD, Gas Town and Symphony each cover, what happened when I ran three of them on the same two tasks, and which one fits which team.",
@@ -214,8 +236,8 @@ const BlogsPage = () => {
     },
     {
       id: 62,
-      title: "Claude Code vs Cursor (2026): Which AI Coding Tool Should You Use?",
-      excerpt: "Claude Code is an agent you delegate whole tasks to from the terminal, IDE or CI; Cursor is an AI editor built on VS Code with completions, an agent and cloud agents. Side-by-side table, pricing, and how to run Claude Code inside Cursor.",
+      title: "Claude Code vs Cursor (Now Grok Build): What Changed and Which to Use",
+      excerpt: "Cursor was renamed Grok Build on November 30, 2026. Current names and prices, the real difference (an agent you delegate to vs an editor you work inside), and our test of how much of a Claude Code setup the new grok terminal reads.",
       readTime: "10 min read",
       date: "Nov 10, 2026",
       category: "AI Coding",
@@ -742,8 +764,8 @@ const BlogsPage = () => {
     },
     {
       id: 13,
-      title: "AI Engineer Salary (November 2026): What US Engineers Earn by Level, Company, and City",
-      excerpt: "US AI engineers earn a $170K median total pay and $152K–$185K average base as of November 2026, $251K at big tech and $640K–$870K at frontier labs, where research engineer roles are posted at $250K–$560K in salary. By lab, level, company and city, with an offer-comparison worksheet.",
+      title: "AI Engineer Salary (December 2026): What US Engineers Earn by Level, Company, and City",
+      excerpt: "US AI engineers earn a $170K median total pay and $154K–$185K average base as of December 2026, $252K at big tech and $640K–$850K at frontier labs, where research engineer roles are posted at $250K–$560K in salary. By lab, level, company and city, with an offer-comparison worksheet.",
       readTime: "15 min read",
       date: "Aug 3, 2026",
       category: "AI Engineering Careers",

@@ -37,6 +37,16 @@ const ALL_POSTS = [
     tag: "AI Agents",
   },
   {
+    slug: "/blog/codex-vs-claude-code",
+    title: "Codex vs Claude Code (2026): Similar Features, Opposite Defaults",
+    tag: "AI Coding",
+  },
+  {
+    slug: "/blog/opencode-vs-claude-code",
+    title: "OpenCode vs Claude Code (2026): We Ran the Free Model on Real Tasks",
+    tag: "AI Coding",
+  },
+  {
     slug: "/blog/software-factory-tools",
     title: "Software Factory Tools Compared (2026): gstack, Superpowers, Spec Kit and Who Each One Fits",
     tag: "AI Coding",
@@ -93,7 +103,7 @@ const ALL_POSTS = [
   },
   {
     slug: "/blog/claude-code-vs-cursor",
-    title: "Claude Code vs Cursor (2026): Which AI Coding Tool Should You Use?",
+    title: "Claude Code vs Cursor (Now Grok Build): What Changed and Which to Use",
     tag: "AI Coding",
   },
   {
@@ -338,7 +348,7 @@ const ALL_POSTS = [
   },
   {
     slug: "/blog/ai-engineer-salary",
-    title: "AI Engineer Salary (November 2026): What US Engineers Earn by Level, Company, and City",
+    title: "AI Engineer Salary (December 2026): What US Engineers Earn by Level, Company, and City",
     tag: "AI Engineering Careers",
   },
   {
@@ -419,6 +429,8 @@ const CURATED: Record<string, string[]> = {
   "/blog/ai-engineer-resume": ["/blog/ai-engineer-interview-questions", "/blog/ai-engineer-skills", "/blog/how-to-become-an-ai-engineer"],
   "/blog/claude-md-template": ["/blog/claude-code-best-practices", "/blog/claude-code-cheat-sheet", "/blog/claude-code-skills"],
   "/blog/claude-code-goal-loop": ["/blog/claude-code-best-practices", "/blog/claude-code-cheat-sheet", "/blog/what-is-an-agent-harness"],
+  "/blog/codex-vs-claude-code": ["/blog/claude-code-vs-cursor", "/blog/best-ai-coding-agents", "/blog/ai-agent-sandboxing"],
+  "/blog/opencode-vs-claude-code": ["/blog/codex-vs-claude-code", "/blog/best-ai-coding-agents", "/blog/software-factory-tools"],
   "/blog/software-factory-tools": ["/blog/best-ai-coding-agents", "/blog/claude-code-best-practices", "/blog/what-is-an-agent-harness"],
   "/blog/ai-system-design-stages": ["/blog/agentic-ai-system-design", "/blog/vector-database-for-rag", "/blog/llm-routing"],
   "/blog/agentic-ai-system-design": ["/blog/multi-agent-orchestration-patterns", "/blog/what-is-an-agent-harness", "/blog/ai-engineer-interview-questions"],
