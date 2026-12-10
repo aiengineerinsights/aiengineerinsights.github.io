@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "rows": 100000,
+  "postgres": "17.8 (Debian 17.8-1.pgdg12+1)",
+  "pgvector": "0.8.1",
+  "vector_f32": {
+    "table_mb": 836,
+    "index_build_seconds": 74.8,
+    "index_mb": 819,
+    "query": {
+      "p50_ms": 0.88,
+      "p95_ms": 1.13
+    },
+    "recall_at_10_vs_exact_same_type": 1.0
+  },
+  "halfvec_f16": {
+    "table_mb": 422,
+    "index_build_seconds": 46.8,
+    "index_mb": 410,
+    "query": {
+      "p50_ms": 0.77,
+      "p95_ms": 0.9
+    },
+    "recall_at_10_vs_exact_same_type": 1.0
+  }
+}

@@ -445,6 +445,85 @@ const AISystemDesignStagesPost = () => {
               </section>
 
               <section className="mb-6 sm:mb-8">
+                <h2 id="halfvec-test" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Does switching to halfvec actually buy you more rows before the memory wall?</h2>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  The memory wall above assumes <code>vector</code>, pgvector's 32-bit float type. pgvector 0.7.0 added{" "}
+                  <code>halfvec</code>, which stores the same embedding as a 16-bit float and, on paper, should roughly
+                  halve both the table and the index. I re-ran the 100,000-row step from the test above, same server,
+                  same synthetic vectors, loading the identical set into a <code>vector(1536)</code> table and a{" "}
+                  <code>halfvec(1536)</code> table side by side, on 10 Dec 2026:
+                </p>
+                <div className="overflow-x-auto mb-4 sm:mb-6 -mx-4 sm:mx-0">
+                  <div className="min-w-full inline-block align-middle">
+                    <div className="overflow-hidden border rounded-lg mx-4 sm:mx-0">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead className="text-xs sm:text-sm px-2 sm:px-4">Type</TableHead>
+                            <TableHead className="text-xs sm:text-sm px-2 sm:px-4">Table size</TableHead>
+                            <TableHead className="text-xs sm:text-sm px-2 sm:px-4">HNSW index size</TableHead>
+                            <TableHead className="text-xs sm:text-sm px-2 sm:px-4">Index build</TableHead>
+                            <TableHead className="text-xs sm:text-sm px-2 sm:px-4">Query (median / 95th)</TableHead>
+                            <TableHead className="text-xs sm:text-sm px-2 sm:px-4">Recall@10 vs. its own exact scan</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          <TableRow>
+                            <TableCell className="font-medium text-xs sm:text-sm px-2 sm:px-4">vector (f32), 100,000 rows</TableCell>
+                            <TableCell className="text-xs sm:text-sm px-2 sm:px-4">836 MB</TableCell>
+                            <TableCell className="text-xs sm:text-sm px-2 sm:px-4">819 MB</TableCell>
+                            <TableCell className="text-xs sm:text-sm px-2 sm:px-4">74.8 s</TableCell>
+                            <TableCell className="text-xs sm:text-sm px-2 sm:px-4">0.88 ms / 1.13 ms</TableCell>
+                            <TableCell className="text-xs sm:text-sm px-2 sm:px-4">1.000</TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell className="font-medium text-xs sm:text-sm px-2 sm:px-4">halfvec (f16), 100,000 rows</TableCell>
+                            <TableCell className="text-xs sm:text-sm px-2 sm:px-4">422 MB</TableCell>
+                            <TableCell className="text-xs sm:text-sm px-2 sm:px-4">410 MB</TableCell>
+                            <TableCell className="text-xs sm:text-sm px-2 sm:px-4">46.8 s</TableCell>
+                            <TableCell className="text-xs sm:text-sm px-2 sm:px-4">0.77 ms / 0.90 ms</TableCell>
+                            <TableCell className="text-xs sm:text-sm px-2 sm:px-4">1.000</TableCell>
+                          </TableRow>
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
+                  <ul className="space-y-2 text-sm sm:text-base">
+                    <li>• <strong>The halving is close to exact, not just directional.</strong> Table size went from 836 MB
+                      to 422 MB (49.5% smaller) and the HNSW index from 819 MB to 410 MB (49.9% smaller). Applied to the
+                      earlier memory-wall arithmetic, that roughly doubles the row count a given server can index before
+                      the index alone exceeds available memory: about 980,000 rows instead of 490,000 on this 4 GB
+                      container, for the same 1,536-dimension vectors.</li>
+                    <li>• <strong>It was not slower.</strong> The halfvec build finished in 46.8 s against 74.8 s for the
+                      same 100,000 rows (37% faster), and query latency was marginally lower (0.77 ms vs 0.88 ms median).
+                      Recall@10 was 1.000 for both, each measured against its own type's exact scan, so this run cannot
+                      say how much precision halfvec loses against a true float32 ground truth at harder, less
+                      synthetic recall targets.</li>
+                    <li>• <strong>This matches independently published numbers, not just this one run.</strong> Supabase's
+                      own 0.7.0 benchmark reports 900K OpenAI embeddings at 7 GB as <code>vector</code> and 3.5 GB as{" "}
+                      <code>halfvec</code> — also almost exactly half — with build time improved further by parallelism.{" "}
+                      <RefLink href="https://aws.amazon.com/blogs/database/load-vector-embeddings-up-to-67x-faster-with-pgvector-and-amazon-aurora/">AWS's pgvector 0.7.0 test</RefLink>{" "}
+                      on 5–10 million row Cohere/OpenAI datasets found the same 50% index-size reduction with recall
+                      within 0.002 of full precision.</li>
+                  </ul>
+                </div>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  The practical read: if your embeddings already exist as float32 (the default from OpenAI, Cohere, and
+                  most open embedding models), casting the column to <code>halfvec</code> is close to a free doubling of
+                  how far the same small server goes before you need the queue-and-replica stage. It is not a substitute
+                  for sharding past that point, and it does not fix the index-build memory spike from the previous
+                  section — the build itself briefly needs the graph in <code>maintenance_work_mem</code> regardless of
+                  element width. Limits of this run: one row count (100,000), one server, no filtering, and recall
+                  compared within each type rather than against a single float32 ground truth, so read it as confirming
+                  direction and rough magnitude, not as a precision guarantee for your embeddings.
+                  The <RefLink href={`${REPO}/pgvector_halfvec.py`}>script</RefLink> and{" "}
+                  <RefLink href={`${REPO.replace("/blob/", "/tree/")}`}>raw result</RefLink> are in this site's repository.
+                </p>
+              </section>
+
+              <section className="mb-6 sm:mb-8">
                 <h2 id="stage-3" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Stage 3: when do you split into services and add a gateway?</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   When one part needs to scale, fail or be released on its own. Three symptoms: vector search slows
@@ -560,7 +639,8 @@ const AISystemDesignStagesPost = () => {
               <section className="mb-6 sm:mb-8">
                 <h2 id="references" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">References</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
-                  All sources were read on 7 Dec 2026. The stage names follow common software architecture styles; for
+                  Sources were read on 7 Dec 2026, with the halfvec comparison and its two sources added 10 Dec 2026.
+                  The stage names follow common software architecture styles; for
                   the styles themselves, see the architecture titles in{" "}
                   <Link to="/blog/ai-engineering-books" className="text-primary hover:underline">our AI engineering books list</Link>.
                 </p>
@@ -577,6 +657,9 @@ const AISystemDesignStagesPost = () => {
                   <li>• <RefLink href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</RefLink></li>
                   <li>• <RefLink href="https://arxiv.org/abs/2401.09670">Zhong et al. 2024: DistServe, disaggregating prefill and decoding for LLM serving (arXiv)</RefLink></li>
                   <li>• <RefLink href={`${REPO}/pgvector_scale.py`}>This site: pgvector scale test script and results</RefLink></li>
+                  <li>• <RefLink href="https://supabase.com/blog/pgvector-0-7-0">Supabase: what's new in pgvector v0.7.0 (halfvec, float16 vectors)</RefLink></li>
+                  <li>• <RefLink href="https://aws.amazon.com/blogs/database/load-vector-embeddings-up-to-67x-faster-with-pgvector-and-amazon-aurora/">AWS: pgvector 0.7.0 halfvec benchmark on Aurora (5–10M rows)</RefLink></li>
+                  <li>• <RefLink href={`${REPO}/pgvector_halfvec.py`}>This site: pgvector halfvec vs. vector test script and results (10 Dec 2026)</RefLink></li>
                 </ul>
               </section>
             </article>
