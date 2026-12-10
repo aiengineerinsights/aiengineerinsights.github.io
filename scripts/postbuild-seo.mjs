@@ -211,6 +211,26 @@ const pages = [
 
 const posts = [
   {
+    path: '/blog/software-factory-tools',
+    title: 'Software Factory Tools Compared (2026): gstack, Superpowers, Spec Kit and Who Each One Fits',
+    seoTitle: 'Software Factory Tools: gstack vs Superpowers vs Spec Kit',
+    description:
+      'Software factory tools compared by the stations they cover: gstack, Superpowers, Spec Kit, OpenSpec, BMAD, Gas Town and Symphony, with a hands-on test of three.',
+    date: '2026-12-10',
+    author: 'poorna',
+    image: '/og-software-factory-tools.png',
+    faqs: [
+      { q: "What is a software factory in AI?", a: "A software factory is a setup where coding agents carry a change through a fixed line of stations (spec, plan, build, review, test, ship) with people supervising the line instead of typing the code. StrongDM, which made the term popular in February 2026, uses the strict form: specs and scenarios drive agents, and people neither write nor review the code. Most tools sold under the name automate only some of the stations." },
+      { q: "What is a dark factory in software development?", a: "A dark factory is the last of Dan Shapiro's five levels of AI coding automation: a process that turns specifications into software with nobody reading the code. The name comes from factories staffed only by robots, which can run with the lights off. Shapiro wrote that the teams he knew working this way had fewer than five people." },
+      { q: "What is gstack?", a: "gstack is an open-source set of slash commands for coding agents, published by Garry Tan under the MIT licence. Its README describes roles such as /review, which reads your diff for production bugs, /qa, which tests in a real browser, and /gstack-ship, which runs a review panel and opens the pull request. It adds review, test and ship stations around the agent you already use." },
+      { q: "gstack vs Superpowers vs Spec Kit: which should I use?", a: "Pick by the station you are missing. Spec Kit adds a written spec, plan and task list before code, which helps when the work is unclear. Superpowers is a full method from brainstorm to finished branch for one person working with an agent. gstack adds code review and browser testing after the build. In our test on two small tasks, gstack was the only one that caught a defect the others shipped on the first task, and gstack and Spec Kit both fully fixed the second." },
+      { q: "Do I need a software factory tool if I already use Claude Code or Codex?", a: "Not for small, well-described changes that you read yourself. In our first test task a plain agent produced the same code as the agents with extra tooling, in a third of the time or less. The tools start to pay when a change needs checking in a running browser, when the work needs agreeing before it is built, or when you want changes reviewed without reading every line yourself." },
+      { q: "How much does a software factory cost to run?", a: "On our two small tasks, the plain agent cost $0.17 and $0.25 per task, and the agents with review, QA or spec steps cost $0.41 to $0.71, about two to three times more. At the far end, StrongDM says a factory with less than $1,000 of tokens per engineer per day has room to improve, which Simon Willison worked out as about $20,000 a month per engineer." },
+      { q: "Is spec-driven development the same as a software factory?", a: "No. Spec-driven development covers the first stations: write the spec, plan, split into tasks, then build. A software factory is the whole line, including review, test and ship, and it says how little a person is involved. Spec Kit, OpenSpec and BMAD are spec-driven development tools that a factory can use as its front end." },
+      { q: "Is it safe to ship code that no human has reviewed?", a: "For most teams, not yet. The published objections are that agents optimise for passing the tests they are given, and that a model judging a model's work shares its blind spots. StrongDM answers with scenarios kept outside the codebase and cloned copies of the services it depends on, which is a large investment. A workable middle is to let agents review and test first, and keep a person on the pull request." },
+    ],
+  },
+  {
     path: '/blog/ai-system-design-stages',
     title: 'AI System Design: 4 Stages, and the Errors That Tell You to Move',
     seoTitle: 'AI System Design: 4 Stages and When to Move',

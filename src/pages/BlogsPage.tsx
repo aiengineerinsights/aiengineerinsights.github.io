@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Clock, Search, Filter, TrendingUp, Zap, Database, ArrowRight, X, Brain, Bot, ShieldAlert, Bug, Settings, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText } from "lucide-react";
+import { Clock, Search, Filter, TrendingUp, Zap, Database, ArrowRight, X, Brain, Bot, ShieldAlert, Bug, Settings, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText, Factory } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,17 @@ const BlogsPage = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const blogPosts = [
+    {
+      id: 80,
+      title: "Software Factory Tools Compared (2026): gstack, Superpowers, Spec Kit and Who Each One Fits",
+      excerpt: "Most tools sold as a software factory automate only some of the stations between an idea and shipped code. What gstack, Superpowers, Spec Kit, OpenSpec, BMAD, Gas Town and Symphony each cover, what happened when I ran three of them on the same two tasks, and which one fits which team.",
+      readTime: "13 min read",
+      date: "Dec 10, 2026",
+      category: "AI Coding",
+      icon: Factory,
+      gradient: "from-emerald-600 to-blue-800",
+      link: "/blog/software-factory-tools"
+    },
     {
       id: 79,
       title: "AI System Design: 4 Stages, and the Errors That Tell You to Move",

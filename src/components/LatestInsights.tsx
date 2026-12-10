@@ -1,5 +1,5 @@
 
-import { Clock, ArrowRight, TrendingUp, Zap, Database, Brain, Bot, ShieldAlert, Bug, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText, Search } from "lucide-react";
+import { Clock, ArrowRight, TrendingUp, Zap, Database, Brain, Bot, ShieldAlert, Bug, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText, Search, Factory } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
@@ -9,6 +9,16 @@ import { Link } from "@/components/SiteLink";
 // and the "Latest" banner both read from this, so adding a new post as the
 // first item here updates every surface automatically.
 export const insights = [
+    {
+      title: "Software Factory Tools Compared (2026): gstack, Superpowers, Spec Kit and Who Each One Fits",
+      excerpt: "Most tools sold as a software factory automate only some of the stations between an idea and shipped code. What gstack, Superpowers, Spec Kit, OpenSpec, BMAD, Gas Town and Symphony each cover, what happened when I ran three of them on the same two tasks, and which one fits which team.",
+      readTime: "13 min read",
+      date: "Dec 10, 2026",
+      category: "AI Coding",
+      icon: Factory,
+      gradient: "from-emerald-600 to-blue-800",
+      link: "/blog/software-factory-tools"
+    },
     {
       title: "AI System Design: 4 Stages, and the Errors That Tell You to Move",
       excerpt: "Most AI products should start as one app on one Postgres database. The four stages of an AI backend, the symptom that justifies each step (a 504 on an agent run, a burst of 429s, a vector index that outgrows memory), and a pgvector test that puts a number on it.",

@@ -1,0 +1,39 @@
+diff --git a/src/components/LatestInsights.tsx b/src/components/LatestInsights.tsx
+index a0df4ab..2cd12c1 100644
+--- a/src/components/LatestInsights.tsx
++++ b/src/components/LatestInsights.tsx
+@@ -778,7 +778,7 @@ const LatestInsights = () => {
+             <Card key={index} className="group hover:shadow-glow transition-all duration-300 bg-gradient-card border-border overflow-hidden">
+               <div className="p-6">
+                 {/* Category Badge */}
+-                <div className="flex items-center justify-between mb-4">
++                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                   <div className={`inline-flex items-center space-x-2 bg-gradient-to-r ${insight.gradient} rounded-full px-3 py-1`}>
+                     <insight.icon className="h-4 w-4 text-primary-foreground" />
+                     <span className="text-sm font-medium text-primary-foreground">{insight.category}</span>
+diff --git a/src/components/RoadmapSection.tsx b/src/components/RoadmapSection.tsx
+index 1f7c780..923f70e 100644
+--- a/src/components/RoadmapSection.tsx
++++ b/src/components/RoadmapSection.tsx
+@@ -144,7 +144,7 @@ const RoadmapSection = () => {
+             A comprehensive, step-by-step guide to building expertise in AI engineering,
+             from fundamentals to specialized mastery. Download the full roadmap as PDF or join the discussion community.
+           </p>
+-          <div className="mt-6 flex justify-center gap-4">
++          <div className="mt-6 flex flex-wrap justify-center gap-4">
+ {/*             <Button asChild variant="outline">
+               <a href="/downloads/ai-roadmap.pdf" target="_blank" rel="noopener noreferrer">
+                 <FileDown className="mr-2 h-5 w-5" />Download PDF
+diff --git a/src/pages/BlogsPage.tsx b/src/pages/BlogsPage.tsx
+index 02e631a..482fd87 100644
+--- a/src/pages/BlogsPage.tsx
++++ b/src/pages/BlogsPage.tsx
+@@ -950,7 +950,7 @@ const BlogsPage = () => {
+                   <Card key={post.id} className="group hover:shadow-glow transition-all duration-300 bg-gradient-card border-border overflow-hidden">
+                     <div className="p-6">
+                       {/* Category Badge */}
+-                      <div className="flex items-center justify-between mb-4">
++                      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                         <div className={`inline-flex items-center space-x-2 bg-gradient-to-r ${post.gradient} rounded-full px-3 py-1`}>
+                           <post.icon className="h-4 w-4 text-primary-foreground" />
+                           <span className="text-sm font-medium text-primary-foreground">{post.category}</span>

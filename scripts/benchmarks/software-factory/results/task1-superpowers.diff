@@ -1,0 +1,50 @@
+diff --git a/src/pages/BlogsPage.tsx b/src/pages/BlogsPage.tsx
+index 02e631a..50bfa27 100644
+--- a/src/pages/BlogsPage.tsx
++++ b/src/pages/BlogsPage.tsx
+@@ -1,5 +1,6 @@
+ 
+-import { useState } from "react";
++import { useRef } from "react";
++import { useSearchParams } from "react-router-dom";
+ import { Clock, Search, Filter, TrendingUp, Zap, Database, ArrowRight, X, Brain, Bot, ShieldAlert, Bug, Settings, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { Card } from "@/components/ui/card";
+@@ -10,8 +11,25 @@ import Footer from "@/components/Footer";
+ import { Link } from "@/components/SiteLink";
+ 
+ const BlogsPage = () => {
+-  const [searchTerm, setSearchTerm] = useState("");
+-  const [selectedCategory, setSelectedCategory] = useState("All");
++  // Search and category live in the URL (?q=...&category=...) so they can be shared,
++  // and Back/Forward restore them. Defaults are omitted to keep the URL clean.
++  const [searchParams, setSearchParams] = useSearchParams();
++  const searchTerm = searchParams.get("q") ?? "";
++  const categoryParam = searchParams.get("category") ?? "All";
++  // Consecutive keystrokes replace one history entry instead of adding one each.
++  const lastChangeWasTyping = useRef(false);
++
++  const updateParams = (next: { q?: string; category?: string }, typing: boolean) => {
++    const params = new URLSearchParams(searchParams);
++    const q = next.q ?? searchTerm;
++    const category = next.category ?? categoryParam;
++    if (q) params.set("q", q); else params.delete("q");
++    if (category && category !== "All") params.set("category", category); else params.delete("category");
++    setSearchParams(params, { replace: typing && lastChangeWasTyping.current });
++    lastChangeWasTyping.current = typing;
++  };
++  const setSearchTerm = (q: string) => updateParams({ q }, true);
++  const setSelectedCategory = (category: string) => updateParams({ category }, false);
+ 
+   const blogPosts = [
+     {
+@@ -854,6 +872,9 @@ const BlogsPage = () => {
+ 
+   const categories = ["All", ...Array.from(new Set(blogPosts.map(post => post.category)))];
+ 
++  // An unknown category in the URL falls back to "All".
++  const selectedCategory = categories.includes(categoryParam) ? categoryParam : "All";
++
+   const filteredPosts = blogPosts.filter(post => {
+     const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||

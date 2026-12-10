@@ -23,6 +23,15 @@ export interface ExploreConfig {
 }
 
 export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
+  "/blog/software-factory-tools": {
+    topic: "software factory tools",
+    questions: [
+      { q: "Which software factory tool fits my team: gstack, Superpowers, Spec Kit or none?", askFor: "my team size, which coding agent I use, and what goes wrong most often with agent-written changes" },
+      { q: "Which station am I missing: spec, plan, review or test?", askFor: "how I describe tasks to the agent today, who reviews the changes, and how they are tested before release" },
+      { q: "How do I give my coding agent a browser so it can check its own work?", askFor: "my stack, how the app is built and served locally, and which coding agent I use" },
+      { q: "Is a dark factory realistic for my codebase?", askFor: "what the software does, how good my automated tests are, and what a bad release would cost" },
+    ],
+  },
   "/blog/ai-system-design-stages": {
     topic: "AI system design",
     questions: [

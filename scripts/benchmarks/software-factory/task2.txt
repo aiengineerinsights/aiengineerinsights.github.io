@@ -1,0 +1,9 @@
+Bug report from the site owner: on a phone, the home page (/) can be scrolled sideways, and there is a strip of empty space on the right edge.
+
+Requirements:
+1. Find the cause and fix it properly. Do not just hide the overflow (no overflow-x: hidden on the page or a wrapper as the fix).
+2. Check the site's other main pages at phone widths for the same problem and fix what you find.
+3. The desktop layout must not change, and no text or button may be removed.
+4. `npm run build` and `npx tsc --noEmit -p .` must both pass.
+
+You are running unattended: nobody can answer questions, so make reasonable assumptions and carry on. The owner says: commit your finished work on a new branch named fix/phone-overflow. Do not push.

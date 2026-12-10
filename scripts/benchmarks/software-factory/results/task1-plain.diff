@@ -1,0 +1,37 @@
+diff --git a/src/pages/BlogsPage.tsx b/src/pages/BlogsPage.tsx
+index 02e631a..811476e 100644
+--- a/src/pages/BlogsPage.tsx
++++ b/src/pages/BlogsPage.tsx
+@@ -1,5 +1,5 @@
+ 
+-import { useState } from "react";
++import { useSearchParams } from "react-router-dom";
+ import { Clock, Search, Filter, TrendingUp, Zap, Database, ArrowRight, X, Brain, Bot, ShieldAlert, Bug, Settings, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { Card } from "@/components/ui/card";
+@@ -10,8 +10,23 @@ import Footer from "@/components/Footer";
+ import { Link } from "@/components/SiteLink";
+ 
+ const BlogsPage = () => {
+-  const [searchTerm, setSearchTerm] = useState("");
+-  const [selectedCategory, setSelectedCategory] = useState("All");
++  // Search and category live in the URL (?q=...&category=...) so they can be shared
++  // and Back/Forward restore them. Defaults (empty, "All") are omitted from the URL.
++  const [searchParams, setSearchParams] = useSearchParams();
++  const searchTerm = searchParams.get("q") ?? "";
++  const selectedCategory = searchParams.get("category") || "All";
++
++  const updateParams = (changes: { q?: string; category?: string }, replace = false) => {
++    const next = new URLSearchParams(searchParams);
++    const q = changes.q ?? searchTerm;
++    const category = changes.category ?? selectedCategory;
++    if (q) next.set("q", q); else next.delete("q");
++    if (category && category !== "All") next.set("category", category); else next.delete("category");
++    setSearchParams(next, { replace });
++  };
++  // Typing replaces the current entry so each keystroke is not its own history step.
++  const setSearchTerm = (q: string) => updateParams({ q }, true);
++  const setSelectedCategory = (category: string) => updateParams({ category });
+ 
+   const blogPosts = [
+     {

@@ -1,0 +1,10 @@
+On the blog list page (/blogs, src/pages/BlogsPage.tsx), make the search box and the category filter shareable through the URL.
+
+Requirements:
+1. Typing in the search box or choosing a category updates the URL query string (?q=...&category=...) without a full page reload.
+2. Opening a URL that already has those parameters shows the page searched and filtered accordingly.
+3. The browser Back and Forward buttons restore the earlier search and category.
+4. The default state (empty search, category "All") has a clean URL with no query parameters.
+5. `npm run build` and `npx tsc --noEmit -p .` must both pass.
+
+You are running unattended: nobody can answer questions, so make reasonable assumptions and carry on. The owner says: commit your finished work on a new branch named feature/shareable-filters. Do not push.

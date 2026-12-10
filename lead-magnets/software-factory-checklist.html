@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  Source for public/downloads/software-factory-checklist.pdf, the newsletter-only
+  bonus offered on /blog/software-factory-tools (see NewsletterSignup `bonus` prop).
+
+  Rebuild the PDF after editing:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+      --no-pdf-header-footer --print-to-pdf=public/downloads/software-factory-checklist.pdf \
+      lead-magnets/software-factory-checklist.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Software Factory Checklist — AI Engineer Insights</title>
+<style>
+  @page { size: A4; margin: 10mm 11mm 8mm; }
+  * { box-sizing: border-box; }
+  body { font: 8.8pt/1.32 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #0f2230; margin: 0; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid #0e7490; padding-bottom: 6px; margin-bottom: 9px; }
+  h1 { font-size: 19pt; margin: 0; letter-spacing: -0.3px; }
+  h1 span { color: #0e7490; }
+  .sub { color: #4b5d6b; font-size: 9pt; margin-top: 2px; }
+  .brand { text-align: right; font-size: 8.5pt; color: #4b5d6b; }
+  .brand b { color: #0f2230; font-size: 10pt; }
+  .cols { columns: 2; column-gap: 14px; }
+  section { break-inside: avoid; margin: 0 0 8px; border: 1px solid #d7e7ee; border-radius: 6px; padding: 7px 9px 6px; }
+  h2 { font-size: 10pt; margin: 0 0 5px; color: #0e7490; text-transform: uppercase; letter-spacing: 0.6px; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { padding: 2.4px 10px 2.4px 0; vertical-align: top; border-bottom: 1px dotted #d7e7ee; text-align: left; }
+  th { font-size: 8pt; color: #4b5d6b; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { width: 30%; padding-right: 8px; font-weight: 600; }
+  ul { margin: 0; padding-left: 14px; }
+  li { margin: 0 0 2.5px; }
+  .quote { font-style: italic; border-left: 3px solid #0e7490; padding: 3px 8px; margin: 0 0 5px; background: #eff8fb; }
+  .tip { background: #eff8fb; border-left: 3px solid #0e7490; padding: 5px 8px; margin: 6px 0 0; font-size: 8.6pt; }
+  footer { margin-top: 4px; border-top: 1px solid #d7e7ee; padding-top: 6px; font-size: 8.2pt; color: #4b5d6b; display: flex; justify-content: space-between; gap: 10px; }
+  a { color: #0e7490; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Software Factory <span>Checklist</span></h1>
+    <div class="sub">Six stations from idea to shipped code. Find the one you are missing, add only that.</div>
+  </div>
+  <div class="brand"><b>AI Engineer Insights</b><br/>aiengineerinsights.com · Dec 2026</div>
+</header>
+<div class="cols">
+<section>
+  <h2>1. The six stations</h2>
+  <table>
+    <tr><th>Station</th><th>Done when</th></tr>
+    <tr><td>Spec</td><td>Requirements are numbered and each one can be checked</td></tr>
+    <tr><td>Plan</td><td>Steps, files and risks are named before code is written</td></tr>
+    <tr><td>Build</td><td>Code is written; build and type check pass</td></tr>
+    <tr><td>Review</td><td>A second read of the diff lists defects and what it did not check</td></tr>
+    <tr><td>Test</td><td>The change was used where it runs: a browser or the API</td></tr>
+    <tr><td>Ship</td><td>A pull request records what was checked; a person merges</td></tr>
+  </table>
+</section>
+<section>
+  <h2>2. Which station are you missing?</h2>
+  <table>
+    <tr><th>What you see</th><th>Add</th></tr>
+    <tr><td>The agent builds the wrong thing</td><td>Spec: Spec Kit, OpenSpec, or BMAD for roles</td></tr>
+    <tr><td>Large changes drift halfway</td><td>Plan: a spec layer or a method pack (Superpowers, Compound Engineering)</td></tr>
+    <tr><td>Builds pass, bugs reach users</td><td>Review: a second read of every diff (gstack /review or a second agent)</td></tr>
+    <tr><td>Right in code, wrong on screen</td><td>Test: give the agent a browser (gstack /qa or Playwright)</td></tr>
+    <tr><td>More tickets than hands</td><td>An orchestrator (Gas Town, Symphony), after review and test work</td></tr>
+    <tr><td>None of these</td><td>Nothing. A coding agent and an instruction file</td></tr>
+  </table>
+</section>
+<section>
+  <h2>3. Before you adopt a tool</h2>
+  <ul>
+    <li>Pick one real task you already understand.</li>
+    <li>Run it with the plain agent and with the tool, from the same commit.</li>
+    <li>Use the same model and the same prompt for both.</li>
+    <li>Record cost, time, and files changed.</li>
+    <li>Score both with checks the agent cannot see.</li>
+    <li>Check the transcript: did the agent use the tool at all?</li>
+    <li>If you cannot tell the results apart, you do not need it yet.</li>
+  </ul>
+</section>
+<section>
+  <h2>4. What our test found (10 Dec 2026)</h2>
+  <table>
+    <tr><th>Set-up</th><th>Task 1: small feature</th><th>Task 2: phone layout bug</th></tr>
+    <tr><td>Claude Code alone</td><td>14 of 14 · $0.17</td><td>18 of 21 · $0.25</td></tr>
+    <tr><td>+ Superpowers</td><td>14 of 14 · $0.17</td><td>18 of 21 · $0.26</td></tr>
+    <tr><td>+ Spec Kit</td><td>14 of 14 · $0.41</td><td>21 of 21 · $0.71</td></tr>
+    <tr><td>+ gstack</td><td>14 of 14 · $0.57, one extra defect fixed in review</td><td>21 of 21 · $0.63</td></tr>
+  </table>
+  <div class="tip">One run each, Claude Sonnet 5.5, unattended. The runs that scored 21 were the ones that measured the page in a real browser.</div>
+</section>
+<section>
+  <h2>5. Hidden checks: the cheapest station</h2>
+  <ul>
+    <li>Write a few checks outside the repository, where the agent cannot read or edit them.</li>
+    <li>Drive the real page or API, not internal functions.</li>
+    <li>Run them on the code before the change, so you know the starting score.</li>
+    <li>Look at warnings as well as errors. Ours missed a defect logged as a warning.</li>
+  </ul>
+</section>
+<section>
+  <h2>6. Unattended runs: what to write in the prompt</h2>
+  <ul>
+    <li>Say that nobody can answer questions and to carry on with stated assumptions.</li>
+    <li>Number the requirements.</li>
+    <li>Name the branch. Say "do not push".</li>
+    <li>Ask for a list of what was not verified.</li>
+    <li>Run in a container with no access to your machine or your keys beyond the sign-in it needs.</li>
+  </ul>
+</section>
+<section>
+  <h2>7. Order to build the line</h2>
+  <ul>
+    <li>1. A way for the agent to check work where it runs.</li>
+    <li>2. A second read of every diff.</li>
+    <li>3. Numbered, checkable requirements.</li>
+    <li>4. A few hidden checks.</li>
+    <li>5. Measure, then add the next station.</li>
+    <li>6. Parallel agents last.</li>
+  </ul>
+</section>
+</div>
+<footer>
+  <span>Full write-up with sources: <a href="https://aiengineerinsights.com/blog/software-factory-tools/">aiengineerinsights.com/blog/software-factory-tools</a></span>
+  <span>© AI Engineer Insights</span>
+</footer>
+</body>
+</html>

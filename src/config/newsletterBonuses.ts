@@ -14,6 +14,11 @@ export const HERMES_CHEAT_SHEET: NewsletterBonus = {
   href: "/downloads/hermes-agent-cheat-sheet.pdf",
 };
 
+export const SOFTWARE_FACTORY_CHECKLIST: NewsletterBonus = {
+  label: "Software factory checklist (PDF)",
+  href: "/downloads/software-factory-checklist.pdf",
+};
+
 export const CONWAYS_LAW_AI_CHEAT_SHEET: NewsletterBonus = {
   label: "Conway's law for AI cheat sheet (PDF)",
   href: "/downloads/conways-law-ai-cheat-sheet.pdf",
