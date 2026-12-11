@@ -316,7 +316,8 @@ const AISystemDesignStagesPost = () => {
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   At this size you may not even need a vector index. In my test, an exact search across 10,000 vectors
                   with no index took 13 milliseconds. How to choose between pgvector and the dedicated options is in{" "}
-                  <Link to="/blog/vector-database-for-rag" className="text-primary hover:underline">vector databases for RAG</Link>.
+                  <Link to="/blog/vector-database-for-rag" className="text-primary hover:underline">vector databases for RAG</Link>, and once you're on pgvector,{" "}
+                  <Link to="/blog/ivfflat-vs-hnsw-pgvector" className="text-primary hover:underline">IVFFlat vs HNSW</Link> covers which index to add.
                 </p>
               </section>
 

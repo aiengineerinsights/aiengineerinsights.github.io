@@ -10,6 +10,16 @@ import { Link } from "@/components/SiteLink";
 // first item here updates every surface automatically.
 export const insights = [
     {
+      title: "IVFFlat vs HNSW for pgvector: Which Index Should You Use?",
+      excerpt: "IVFFlat vs HNSW in pgvector, compared on recall, latency, build time, build memory, and behavior after inserts, with benchmark data from independent sources and when each index actually makes sense.",
+      readTime: "9 min read",
+      date: "Dec 11, 2026",
+      category: "RAG & Retrieval",
+      icon: Database,
+      gradient: "from-violet-600 to-fuchsia-800",
+      link: "/blog/ivfflat-vs-hnsw-pgvector"
+    },
+    {
       title: "Codex vs Claude Code (2026): Similar Features, Opposite Defaults",
       excerpt: "Codex and Claude Code have nearly the same feature list and the same $20 starting price. The difference is the defaults: Codex starts in an OS sandbox with the network off, Claude Code starts with the sandbox off and a classifier reviewing actions. With our install test, where Codex's sandbox would not start inside Docker.",
       readTime: "11 min read",

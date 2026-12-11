@@ -227,6 +227,11 @@ const ALL_POSTS = [
     tag: "RAG & Retrieval",
   },
   {
+    slug: "/blog/ivfflat-vs-hnsw-pgvector",
+    title: "IVFFlat vs HNSW for pgvector: Which Index Should You Use?",
+    tag: "RAG & Retrieval",
+  },
+  {
     slug: "/blog/rag-hybrid-search-reranking",
     title: "Hybrid Search for RAG: BM25 + Vectors with Reciprocal Rank Fusion (and When to Add a Reranker)",
     tag: "RAG & Retrieval",
@@ -442,6 +447,7 @@ const CURATED: Record<string, string[]> = {
   "/blog/how-to-become-an-ai-engineer": ["/blog/ai-engineer-interview-questions", "/blog/ai-engineer-skills", "/blog/anthropic-certifications"],
   "/blog/embedding-model-for-rag": ["/blog/rag-chunking-strategies", "/blog/vector-database-for-rag", "/blog/rag-evaluation-metrics"],
   "/blog/rag-chunking-strategies": ["/blog/embedding-model-for-rag", "/blog/vector-database-for-rag", "/blog/rag-hybrid-search-reranking"],
+  "/blog/ivfflat-vs-hnsw-pgvector": ["/blog/vector-database-for-rag", "/blog/ai-system-design-stages", "/blog/rag-chunking-strategies"],
   "/blog/vector-database-for-rag": ["/blog/embedding-model-for-rag", "/blog/rag-hybrid-search-reranking", "/blog/rag-vs-fine-tuning"],
   "/blog/rag-evaluation-metrics": ["/blog/rag-hybrid-search-reranking", "/blog/embedding-model-for-rag", "/blog/rag-vs-fine-tuning"],
   "/blog/rag-hybrid-search-reranking": ["/blog/rag-chunking-strategies", "/blog/vector-database-for-rag", "/blog/rag-evaluation-metrics"],

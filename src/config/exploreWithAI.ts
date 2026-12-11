@@ -392,6 +392,15 @@ export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
       { q: "How do I test my guardrails for false positives and misses?", askFor: "my traffic and what a wrong block versus a missed attack costs me" },
     ],
   },
+  "/blog/ivfflat-vs-hnsw-pgvector": {
+    topic: "IVFFlat vs HNSW for pgvector",
+    questions: [
+      { q: "Should I use IVFFlat or HNSW for my pgvector table?", askFor: "how many rows and dimensions I have, whether the table keeps growing, and whether build time or query recall matters more" },
+      { q: "Why did my IVFFlat recall drop after I added more rows?", askFor: "roughly how many rows I added after the index was built and whether I've run a REINDEX since" },
+      { q: "What m, ef_construction, and ef_search should I use for my HNSW index?", askFor: "my vector count, dimensions, and latency budget per query" },
+      { q: "How do I measure recall of my approximate index against exact search?", askFor: "which pgvector index I'm using and how I'm running queries today" },
+    ],
+  },
   "/ai-engineering-roadmap": {
     topic: "the AI engineer roadmap",
     questions: [

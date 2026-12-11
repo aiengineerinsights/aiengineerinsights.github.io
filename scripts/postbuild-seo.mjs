@@ -1027,6 +1027,25 @@ const posts = [
     ],
   },
   {
+    path: '/blog/ivfflat-vs-hnsw-pgvector',
+    title: 'IVFFlat vs HNSW for pgvector: Which Index Should You Use?',
+    seoTitle: 'IVFFlat vs HNSW for pgvector: Index Comparison',
+    description:
+      'IVFFlat vs HNSW in pgvector: recall, latency, build time, memory, and behavior after inserts — with benchmark data and when each index makes sense.',
+    date: '2026-12-11',
+    author: 'poorna',
+    image: '/og-ivfflat-vs-hnsw-pgvector.png',
+    faqs: [
+      { q: 'Is IVFFlat or HNSW better in pgvector?', a: "HNSW wins on recall at a given latency in every independent benchmark we reviewed, can be built on an empty table, and doesn't need a rebuild after heavy inserts — which is why pgvector's own README and most practitioner guides now recommend starting with HNSW. IVFFlat's real advantages are faster build time and lower build memory, which matter when you're indexing a very large, rarely-changing corpus and build cost dominates." },
+      { q: 'What is the default pgvector index — IVFFlat or HNSW?', a: 'pgvector ships with neither index by default; without one it performs an exact nearest-neighbor scan with perfect recall. You explicitly add HNSW or IVFFlat with CREATE INDEX once a table is large enough that exact search is too slow for your latency budget.' },
+      { q: 'Why does IVFFlat recall drop after I insert new rows?', a: "IVFFlat's cluster centroids are trained once, from the rows present when the index is built. New rows get assigned to the nearest existing centroid even if the real data distribution has shifted, so recall degrades gradually as the table grows past what the original clusters represent. HNSW has no training step, so new vectors are inserted directly into the graph and recall stays close to a fresh build." },
+      { q: "What do m, ef_construction, and ef_search do in pgvector's HNSW index?", a: 'm sets how many graph connections each node keeps (higher m = better recall, bigger index, slower build). ef_construction controls how thorough the search is while building those connections (higher = better quality graph, slower build). ef_search is the query-time knob — raising it trades latency for recall on every search, with no need to rebuild the index.' },
+      { q: "What do lists and probes do in pgvector's IVFFlat index?", a: 'lists sets how many k-means clusters the index splits your vectors into at build time — a common sizing rule is roughly rows/1000 for up to a million rows, and sqrt(rows) beyond that. probes is the query-time knob: it is how many of the nearest lists to search, and raising it trades latency for recall, similar to ef_search on HNSW.' },
+      { q: 'Can I use both HNSW and IVFFlat on the same pgvector table?', a: 'Yes — pgvector lets you create more than one index on the same vector column, for example to compare recall and latency side by side, but running two approximate indexes on the same column doubles storage and write overhead for a production table. Benchmark on your own data, then keep one.' },
+      { q: 'Does pgvector support quantized vectors with HNSW or IVFFlat?', a: 'Yes. Since pgvector 0.7.0, half-precision halfvec vectors work with both index types and roughly halve memory and index size with little recall loss; binary vectors (bit) are also supported for further compression.' },
+    ],
+  },
+  {
     path: '/blog/rag-hybrid-search-reranking',
     title: 'Hybrid Search for RAG: BM25 + Vectors with Reciprocal Rank Fusion (and When to Add a Reranker)',
     seoTitle: 'Hybrid Search for RAG: BM25 + RRF + Reranking',

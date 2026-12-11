@@ -15,6 +15,17 @@ const BlogsPage = () => {
 
   const blogPosts = [
     {
+      id: 83,
+      title: "IVFFlat vs HNSW for pgvector: Which Index Should You Use?",
+      excerpt: "IVFFlat vs HNSW in pgvector, compared on recall, latency, build time, build memory, and behavior after inserts, with benchmark data from independent sources and when each index actually makes sense.",
+      readTime: "9 min read",
+      date: "Dec 11, 2026",
+      category: "RAG & Retrieval",
+      icon: Database,
+      gradient: "from-violet-600 to-fuchsia-800",
+      link: "/blog/ivfflat-vs-hnsw-pgvector"
+    },
+    {
       id: 82,
       title: "OpenCode vs Claude Code (2026): We Ran the Free Model on Real Tasks",
       excerpt: "OpenCode is free, open source and works with almost any model; Claude Code runs only Claude. We ran OpenCode's free default model, with no account, on two real tasks: it passed every hidden check, including three Claude Code missed, and took 11 to 90 times longer. With the permission defaults, prices and a CLAUDE.md test.",

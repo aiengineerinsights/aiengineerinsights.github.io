@@ -43,6 +43,7 @@ const CCATrapsPost = lazyWithReload(() => import("./pages/CCATrapsPost"));
 const ContextEngineeringGrapeRootPost = lazyWithReload(() => import("./pages/ContextEngineeringGrapeRootPost"));
 const AIEngineerSalaryPost = lazyWithReload(() => import("./pages/AIEngineerSalaryPost"));
 const RagChunkingStrategiesPost = lazyWithReload(() => import("./pages/RagChunkingStrategiesPost"));
+const IvfflatVsHnswPgvectorPost = lazyWithReload(() => import("./pages/IvfflatVsHnswPgvectorPost"));
 const HybridSearchRagPost = lazyWithReload(() => import("./pages/HybridSearchRagPost"));
 const AISystemDesignStagesPost = lazyWithReload(() => import("./pages/AISystemDesignStagesPost"));
 const SoftwareFactoryToolsPost = lazyWithReload(() => import("./pages/SoftwareFactoryToolsPost"));
@@ -167,6 +168,7 @@ const AppRoutes = () => (
       <Route path="/blog/llm-deployment-challenges" element={<BlogPost2 />} />
       <Route path="/blog/building-robust-ai-data-pipelines" element={<Navigate to="/blog/mlops-best-practices#data-pipelines" replace />} />
       <Route path="/blog/rag-chunking-strategies" element={<RagChunkingStrategiesPost />} />
+      <Route path="/blog/ivfflat-vs-hnsw-pgvector" element={<IvfflatVsHnswPgvectorPost />} />
       <Route path="/blog/rag-hybrid-search-reranking" element={<HybridSearchRagPost />} />
       <Route path="/blog/vector-database-for-rag" element={<VectorDatabaseForRagPost />} />
       <Route path="/blog/open-source-ai-agent-frameworks" element={<AgentFrameworksComparedPost />} />
