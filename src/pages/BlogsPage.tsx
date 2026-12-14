@@ -455,6 +455,17 @@ const BlogsPage = () => {
       link: "/blog/open-source-ai-agent-frameworks"
     },
     {
+      id: 84,
+      title: "Contextual Retrieval for RAG: How Prepending Context to Chunks Cuts Retrieval Failures",
+      excerpt: "Anthropic's Contextual Retrieval has an LLM prepend a short document-aware context to each chunk before it's embedded and BM25-indexed — reported to cut top-20 retrieval failure from 5.7% to 1.9% with reranking.",
+      readTime: "11 min read",
+      date: "Dec 14, 2026",
+      category: "RAG & Retrieval",
+      icon: FileText,
+      gradient: "from-violet-600 to-fuchsia-800",
+      link: "/blog/contextual-retrieval-rag"
+    },
+    {
       id: 43,
       title: "Hybrid Search for RAG: BM25 + Vectors with Reciprocal Rank Fusion (and When to Add a Reranker)",
       excerpt: "Dense embeddings match meaning but blur exact IDs and codes; BM25 matches those exactly but misses paraphrases. How hybrid search fuses both with Reciprocal Rank Fusion, and when a cross-encoder reranker is worth the added latency.",

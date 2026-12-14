@@ -1064,6 +1064,24 @@ const posts = [
     ],
   },
   {
+    path: '/blog/contextual-retrieval-rag',
+    title: 'Contextual Retrieval for RAG: How Prepending Context to Chunks Cuts Retrieval Failures',
+    seoTitle: 'Contextual Retrieval for RAG Explained (2026)',
+    description:
+      "Anthropic's Contextual Retrieval prepends an LLM-written context to each chunk before embedding and BM25-indexing it. How it works, Anthropic's reported failure-rate numbers, and what independent testing found.",
+    date: '2026-12-14',
+    author: 'poorna',
+    image: '/og-contextual-retrieval-rag.png',
+    faqs: [
+      { q: 'What is contextual retrieval in RAG?', a: 'Contextual retrieval is a technique, introduced by Anthropic, that prepends a short LLM-generated explanatory context to each chunk before it is embedded and BM25-indexed. Instead of indexing an isolated chunk like "revenue grew 3%," you index "ACME Corp Q2 2024 filing: revenue grew 3% from the prior quarter" — giving both the embedding model and the lexical index the document-level context the raw chunk lost when it was split out.' },
+      { q: 'Does contextual retrieval replace hybrid search or reranking?', a: "No — Anthropic's own results show the techniques stack: contextual embeddings alone cut Anthropic's reported failure rate from 5.7% to 3.7%, adding contextual BM25 brought it to 2.9%, and adding a reranker brought it to 1.9%. The arXiv T2-RAGBench benchmark reached the same conclusion from the opposite direction — the best overall pipeline in that study combined hybrid search (BM25 + dense with RRF) with Cohere reranking, without contextualization, beating contextual approaches tested alone. Contextualization, hybrid search, and reranking are complementary layers, not substitutes for each other." },
+      { q: 'What does contextual retrieval cost at indexing time?', a: "One LLM call per chunk, since the model must read the whole document plus the chunk to write its 50-100 token context. That's a one-time (or per-update) indexing cost, not a per-query cost, but it scales with corpus size — datapizza.tech's replication and the T2-RAGBench benchmark both frame it as a cost that's worth validating on your own corpus, especially at very large scale, rather than assuming it's free to add." },
+      { q: 'Do I need Claude specifically to generate the context, or does any LLM work?', a: "Anthropic's own post states the technique works with any sufficiently capable LLM for the context-generation step, not only Claude — the requirement is a model good enough to read a document and chunk together and write an accurate, concise explanatory summary, not a specific vendor." },
+      { q: 'Is contextual retrieval always worth the extra cost?', a: 'Not universally. The independent replication by datapizza.tech found contextual retrieval beat baseline retrieval in nearly every scenario, with the biggest gains on harder questions and at low k, but the T2-RAGBench financial-document benchmark found that hybrid search plus reranking without contextualization still won outright on recall@5 in that corpus, and that BM25 alone beat plain dense retrieval there too. Whether contextualization earns its indexing-time LLM cost is corpus-dependent — test it against your own documents and queries before committing to it at scale.' },
+      { q: "Are Anthropic's reported failure-rate numbers independently verified?", a: 'They are Anthropic\'s own internal measurements, averaged across codebases, fiction, arXiv papers, and science papers, and they measure top-20-chunk retrieval failure (1 minus recall@20) — not an independent, third-party-audited benchmark, and not a direct measure of final answer quality. Independent work, including the datapizza.tech replication (a 56-question public D&D SRD dataset plus two private datasets) and the T2-RAGBench financial-document benchmark, reproduces the direction of the effect but not Anthropic\'s exact magnitudes, and shows the size of the gain varies by corpus, difficulty, and k.' },
+    ],
+  },
+  {
     path: '/blog/remote-mcp-servers',
     title: 'Remote MCP Servers Explained: OAuth, Hosting, and When to Skip Local stdio (2026)',
     seoTitle: 'Remote MCP Servers: OAuth, Hosting & Local vs Remote',

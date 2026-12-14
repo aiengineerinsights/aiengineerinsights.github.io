@@ -16,6 +16,7 @@ const BlogPost2 = lazyWithReload(() => import("./pages/BlogPost2"));
 const OllamaBlogPost = lazyWithReload(() => import("./pages/OllamaBlogPost"));
 const HermesAgentPost = lazyWithReload(() => import("./pages/HermesAgentPost"));
 const RagPillarPost = lazyWithReload(() => import("./pages/RagPillarPost"));
+const ContextualRetrievalRagPost = lazyWithReload(() => import("./pages/ContextualRetrievalRagPost"));
 const HermesOpenClawPost = lazyWithReload(() => import("./pages/HermesOpenClawPost"));
 const ClaudeWatermarkPost = lazyWithReload(() => import("./pages/ClaudeWatermarkPost"));
 const AIDetectorsPost = lazyWithReload(() => import("./pages/AIDetectorsPost"));
@@ -170,6 +171,7 @@ const AppRoutes = () => (
       <Route path="/blog/rag-chunking-strategies" element={<RagChunkingStrategiesPost />} />
       <Route path="/blog/ivfflat-vs-hnsw-pgvector" element={<IvfflatVsHnswPgvectorPost />} />
       <Route path="/blog/rag-hybrid-search-reranking" element={<HybridSearchRagPost />} />
+      <Route path="/blog/contextual-retrieval-rag" element={<ContextualRetrievalRagPost />} />
       <Route path="/blog/vector-database-for-rag" element={<VectorDatabaseForRagPost />} />
       <Route path="/blog/open-source-ai-agent-frameworks" element={<AgentFrameworksComparedPost />} />
       <Route path="/blog/embedding-model-for-rag" element={<EmbeddingModelForRagPost />} />

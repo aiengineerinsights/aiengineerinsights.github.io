@@ -59,6 +59,15 @@ export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
       { q: "How should I walk through an AI system design question in an interview?", askFor: "the role and level I am interviewing for and a sample question I expect" },
     ],
   },
+  "/blog/contextual-retrieval-rag": {
+    topic: "contextual retrieval for RAG",
+    questions: [
+      { q: "Is contextual retrieval worth adding to my RAG pipeline?", askFor: "what my corpus looks like (long reports, code, fiction, support docs), whether chunks lose meaning out of context, and whether I already have hybrid search and reranking" },
+      { q: "How do I implement contextual retrieval without using Claude?", askFor: "which LLM provider I use for generation today and my indexing pipeline (chunker, embedding model, BM25 engine)" },
+      { q: "How much will contextualizing my chunks cost to index?", askFor: "roughly how many chunks I have, my preferred LLM, and whether I re-index the whole corpus or only updates" },
+      { q: "Should I add contextual retrieval or hybrid search and reranking first?", askFor: "what my current retrieval setup looks like today and where I'm seeing retrieval misses" },
+    ],
+  },
   "/blog/rag-hybrid-search-reranking": {
     topic: "hybrid search and reranking for RAG",
     questions: [

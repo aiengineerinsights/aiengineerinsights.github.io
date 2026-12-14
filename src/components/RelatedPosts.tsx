@@ -222,6 +222,11 @@ const ALL_POSTS = [
     tag: "RAG & Retrieval",
   },
   {
+    slug: "/blog/contextual-retrieval-rag",
+    title: "Contextual Retrieval for RAG: How Prepending Context to Chunks Cuts Retrieval Failures",
+    tag: "RAG & Retrieval",
+  },
+  {
     slug: "/blog/rag-chunking-strategies",
     title: "RAG Chunking Strategies: Fixed-Size vs Recursive vs Semantic",
     tag: "RAG & Retrieval",
@@ -450,7 +455,8 @@ const CURATED: Record<string, string[]> = {
   "/blog/ivfflat-vs-hnsw-pgvector": ["/blog/vector-database-for-rag", "/blog/ai-system-design-stages", "/blog/rag-chunking-strategies"],
   "/blog/vector-database-for-rag": ["/blog/embedding-model-for-rag", "/blog/rag-hybrid-search-reranking", "/blog/rag-vs-fine-tuning"],
   "/blog/rag-evaluation-metrics": ["/blog/rag-hybrid-search-reranking", "/blog/embedding-model-for-rag", "/blog/rag-vs-fine-tuning"],
-  "/blog/rag-hybrid-search-reranking": ["/blog/rag-chunking-strategies", "/blog/vector-database-for-rag", "/blog/rag-evaluation-metrics"],
+  "/blog/rag-hybrid-search-reranking": ["/blog/contextual-retrieval-rag", "/blog/rag-chunking-strategies", "/blog/vector-database-for-rag"],
+  "/blog/contextual-retrieval-rag": ["/blog/rag-hybrid-search-reranking", "/blog/rag-chunking-strategies", "/blog/vector-database-for-rag"],
   "/blog/rag-vs-fine-tuning": ["/blog/retrieval-augmented-generation-guide", "/blog/vector-database-for-rag", "/blog/rag-evaluation-metrics"],
   "/blog/retrieval-augmented-generation-guide": ["/blog/rag-vs-fine-tuning", "/blog/embedding-model-for-rag", "/blog/vector-database-for-rag"],
 };
