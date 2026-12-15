@@ -144,7 +144,7 @@ const RoadmapSection = () => {
             A comprehensive, step-by-step guide to building expertise in AI engineering,
             from fundamentals to specialized mastery. Download the full roadmap as PDF or join the discussion community.
           </p>
-          <div className="mt-6 flex justify-center gap-4">
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
 {/*             <Button asChild variant="outline">
               <a href="/downloads/ai-roadmap.pdf" target="_blank" rel="noopener noreferrer">
                 <FileDown className="mr-2 h-5 w-5" />Download PDF
@@ -245,7 +245,7 @@ const RoadmapSection = () => {
             <p className="text-muted-foreground mb-6">
               Get detailed guidance, practical exercises, and curated resources for each phase of your AI engineering career.
             </p>
-            <Button variant="hero" size="lg" className="group">
+            <Button variant="hero" size="lg" className="group h-auto min-h-11 whitespace-normal text-center sm:h-11 sm:whitespace-nowrap">
               Get the Complete Roadmap
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Button>

@@ -212,13 +212,13 @@ const RoadmapPage = () => {
               resources, and a free downloadable PDF. Built by practitioners, not theorists.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg">
+              <Button asChild size="lg" className="h-auto min-h-11 whitespace-normal text-center sm:h-11 sm:whitespace-nowrap">
                 <a href={PDF} download="ai-engineering-roadmap.pdf">
                   <FileDown className="mr-2 h-5 w-5" />
                   Download the free roadmap PDF
                 </a>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="h-auto min-h-11 whitespace-normal text-center sm:h-11 sm:whitespace-nowrap">
                 <Link to="/blogs">Read the latest AI engineering articles</Link>
               </Button>
             </div>
@@ -394,7 +394,7 @@ const RoadmapPage = () => {
               Prefer to follow along offline? Download the complete AI engineering roadmap — all six phases and
               resources — as a free PDF.
             </p>
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="h-auto min-h-11 whitespace-normal text-center sm:h-11 sm:whitespace-nowrap">
               <a href={PDF} download="ai-engineering-roadmap.pdf">
                 <FileDown className="mr-2 h-5 w-5" />
                 Download the roadmap PDF
