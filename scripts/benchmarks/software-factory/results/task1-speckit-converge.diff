@@ -1,0 +1,49 @@
+diff --git a/src/pages/BlogsPage.tsx b/src/pages/BlogsPage.tsx
+index 02e631a..47caa66 100644
+--- a/src/pages/BlogsPage.tsx
++++ b/src/pages/BlogsPage.tsx
+@@ -1,5 +1,5 @@
+ 
+-import { useState } from "react";
++import { useSearchParams } from "react-router-dom";
+ import { Clock, Search, Filter, TrendingUp, Zap, Database, ArrowRight, X, Brain, Bot, ShieldAlert, Bug, Settings, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { Card } from "@/components/ui/card";
+@@ -10,8 +10,26 @@ import Footer from "@/components/Footer";
+ import { Link } from "@/components/SiteLink";
+ 
+ const BlogsPage = () => {
+-  const [searchTerm, setSearchTerm] = useState("");
+-  const [selectedCategory, setSelectedCategory] = useState("All");
++  // Filter state lives in the URL (?q=...&category=...) so views are shareable
++  // and Back/Forward work. Defaults (empty search, "All") are left out of the URL.
++  const [searchParams, setSearchParams] = useSearchParams();
++  const searchTerm = searchParams.get("q") ?? "";
++  const categoryParam = searchParams.get("category") ?? "All";
++
++  const updateFilters = (changes: { q?: string; category?: string }, replace = false) => {
++    const next = new URLSearchParams(searchParams);
++    if (changes.q !== undefined) {
++      if (changes.q) next.set("q", changes.q); else next.delete("q");
++    }
++    if (changes.category !== undefined) {
++      if (changes.category && changes.category !== "All") next.set("category", changes.category); else next.delete("category");
++    }
++    setSearchParams(next, { replace });
++  };
++  // One history step per search session: the first character pushes, later keystrokes replace.
++  const setSearchTerm = (value: string) =>
++    updateFilters({ q: value }, searchTerm !== "" && value !== "");
++  const setSelectedCategory = (category: string) => updateFilters({ category });
+ 
+   const blogPosts = [
+     {
+@@ -853,6 +871,8 @@ const BlogsPage = () => {
+   ];
+ 
+   const categories = ["All", ...Array.from(new Set(blogPosts.map(post => post.category)))];
++  // An unknown category in the URL behaves as "All".
++  const selectedCategory = categories.includes(categoryParam) ? categoryParam : "All";
+ 
+   const filteredPosts = blogPosts.filter(post => {
+     const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||

@@ -21,7 +21,7 @@ $UNATT" -c
     step 3-qa "/qa Test the blog list page (/blogs) of this site, in particular the search box and category filter and their URL behaviour. Build the site and serve it locally yourself.
 
 $UNATT" -c ;;
-  speckit)
+  speckit|speckitc)
     step 1-specify "/speckit-specify $TASK"
     step 2-plan "/speckit-plan
 
@@ -33,6 +33,18 @@ $UNATT" -c
 
 $UNATT Commit the finished work on a new branch named feature/shareable-filters." -c ;;
 esac
+# speckitc: the speckit steps, then converge; if converge appended tasks, implement and converge once more.
+if [ "$ARM" = speckitc ]; then
+  step 5-converge "/speckit-converge
+
+$UNATT" -c
+  step 6-implement "/speckit-implement
+
+$UNATT If tasks.md has no unfinished tasks, change nothing and say so." -c
+  step 7-converge "/speckit-converge
+
+$UNATT" -c
+fi
 git add -A >/dev/null 2>&1; git commit -qm "leftover uncommitted work at end of run" >/dev/null 2>&1 && echo "had uncommitted work at end" >> ~/out/steps.log
 git log --oneline $BASE..HEAD > ~/out/commits.txt 2>&1
 git branch --show-current > ~/out/branch.txt

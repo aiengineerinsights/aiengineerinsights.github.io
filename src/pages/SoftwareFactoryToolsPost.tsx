@@ -34,13 +34,13 @@ const stations = [
 
 // Read from each repository's README and the GitHub API on 10 Dec 2026.
 const tools = [
-  { name: "Spec Kit", repo: "github/spec-kit", kind: "Spec layer", covers: "Constitution, specify, plan, tasks, implement", stars: "155,000", licence: "MIT" },
-  { name: "OpenSpec", repo: "Fission-AI/OpenSpec", kind: "Spec layer", covers: "Explore, propose (proposal, specs, design, tasks), apply, archive", stars: "77,000", licence: "MIT" },
+  { name: "Spec Kit", repo: "github/spec-kit", kind: "Spec layer", covers: "Constitution, specify, plan, tasks, implement, converge (checks the code against the spec). No pull request step", stars: "155,000", licence: "MIT" },
+  { name: "OpenSpec", repo: "Fission-AI/OpenSpec", kind: "Spec layer", covers: "Explore, propose (proposal, specs, design, tasks), apply, archive. A verify step is in the optional expanded workflow", stars: "77,000", licence: "MIT" },
   { name: "BMAD Method", repo: "bmad-code-org/BMAD-METHOD", kind: "Spec layer with roles", covers: "Clarify, plan, UX, architecture, tickets, build, verify", stars: "56,000", licence: "MIT, with a trademark notice" },
-  { name: "Superpowers", repo: "obra/superpowers", kind: "Method skill pack", covers: "Brainstorm and spec, plan, test-first build, code review, finish the branch", stars: "336,000", licence: "MIT" },
-  { name: "Compound Engineering", repo: "EveryInc/compound-engineering-plugin", kind: "Method skill pack", covers: "Brainstorm, plan, work (build, review, pull request), capture what was learned", stars: "26,000", licence: "MIT" },
-  { name: "gstack", repo: "garrytan/gstack", kind: "Review and QA skill pack", covers: "Plan review, code review, QA in a real browser, ship (pull request), a guard on destructive commands", stars: "143,000", licence: "MIT" },
-  { name: "Gas Town", repo: "gastownhall/gastown", kind: "Orchestrator", covers: "Runs many agents at once, tracks their work, queues merges. No spec or plan station", stars: "19,000", licence: "MIT" },
+  { name: "Superpowers", repo: "obra/superpowers", kind: "Method skill pack", covers: "Brainstorm and spec, plan, test-first build, code review, finish the branch (merge or pull request)", stars: "336,000", licence: "MIT" },
+  { name: "Compound Engineering", repo: "EveryInc/compound-engineering-plugin", kind: "Method skill pack", covers: "Brainstorm, plan, work (build, review, pull request), browser testing, capture what was learned", stars: "26,000", licence: "MIT" },
+  { name: "gstack", repo: "garrytan/gstack", kind: "Review and QA skill pack", covers: "A design doc from an idea, plan review, code review, QA in a real browser, ship (pull request), a guard on destructive commands", stars: "143,000", licence: "MIT" },
+  { name: "Gas Town", repo: "gastownhall/gastown", kind: "Orchestrator", covers: "Runs many agents at once, tracks their work, runs checks before merging from a queue. No spec or plan station", stars: "19,000", licence: "MIT" },
   { name: "OpenAI Symphony", repo: "openai/symphony", kind: "Orchestrator", covers: "Turns tickets on a Linear board into isolated runs, collects proof of work, lands the pull request", stars: "28,000", licence: "Apache-2.0" },
   { name: "StrongDM Attractor", repo: "strongdm/attractor", kind: "Dark factory specification", covers: "Three written specifications for building your own factory. No implementation code", stars: "1,400", licence: "Apache-2.0" },
 ];
@@ -51,6 +51,7 @@ const task1 = [
   { arm: "With Superpowers", steps: "1 prompt", time: "43 s", cost: "$0.17", checks: "14 of 14", defect: "Shipped it" },
   { arm: "With Spec Kit", steps: "specify, plan, tasks, implement", time: "135 s", cost: "$0.41", checks: "14 of 14", defect: "Shipped it" },
   { arm: "With gstack", steps: "build, /review, /qa", time: "175 s", cost: "$0.57", checks: "14 of 14", defect: "Found and fixed in /review" },
+  { arm: "With Spec Kit and converge (added 15 Dec)", steps: "the four Spec Kit steps, then converge, implement, converge", time: "248 s", cost: "$0.77", checks: "14 of 14", defect: "Shipped it. Listed it as an open task it could not check" },
 ];
 
 const task2 = [
@@ -58,6 +59,7 @@ const task2 = [
   { arm: "With Superpowers", cost: "$0.26", checks: "18 of 21", browser: "No. Same as above, after calling one debugging skill" },
   { arm: "With gstack", cost: "$0.63", checks: "21 of 21", browser: "Yes. Measured 12 pages at four widths, then again in /qa" },
   { arm: "With Spec Kit", cost: "$0.71", checks: "21 of 21", browser: "Yes. Installed Playwright itself and swept 87 pages at three widths" },
+  { arm: "With Spec Kit and converge (added 15 Dec)", cost: "$1.28", checks: "21 of 21", browser: "Yes. Converge then found menu links cut off at tablet widths, outside the bug report, and the next step fixed them" },
 ];
 
 const fit = [
@@ -101,7 +103,7 @@ const faqs = [
   },
   {
     q: "What is a dark factory in software development?",
-    a: "A dark factory is the last of Dan Shapiro's five levels of AI coding automation: a process that turns specifications into software with nobody reading the code. The name comes from factories staffed only by robots, which can run with the lights off. Shapiro wrote that the teams he knew working this way had fewer than five people.",
+    a: "A dark factory is the last of Dan Shapiro's five levels of AI coding automation: a process that turns specifications into software with nobody reading the code. He takes the name from a robot factory staffed by robots, a place where, in his words, humans are neither needed nor welcome. Shapiro wrote that the teams he knew working this way had fewer than five people.",
   },
   {
     q: "What is gstack?",
@@ -109,23 +111,23 @@ const faqs = [
   },
   {
     q: "gstack vs Superpowers vs Spec Kit: which should I use?",
-    a: "Pick by the station you are missing. Spec Kit adds a written spec, plan and task list before code, which helps when the work is unclear. Superpowers is a full method from brainstorm to finished branch for one person working with an agent. gstack adds code review and browser testing after the build. In our test on two small tasks, gstack was the only one that caught a defect the others shipped on the first task, and gstack and Spec Kit both fully fixed the second.",
+    a: "Pick by the station you are missing. Spec Kit adds a written spec, plan and task list before code, and a step that checks the finished code against the spec, which helps when the work is unclear. Superpowers is a full method from brainstorm to finished branch for one person working with an agent. gstack adds code review and browser testing after the build. In our test on two small tasks, gstack was the only one that caught a defect the others shipped on the first task, and gstack and Spec Kit both fully fixed the second.",
   },
   {
     q: "Do I need a software factory tool if I already use Claude Code or Codex?",
-    a: "Not for small, well-described changes that you read yourself. In our first test task a plain agent produced the same code as the agents with extra tooling, in a third of the time or less. The tools start to pay when a change needs checking in a running browser, when the work needs agreeing before it is built, or when you want changes reviewed without reading every line yourself.",
+    a: "Not for small, well-described changes that you read yourself. In our first test task a plain agent produced the same code as the agents with extra tooling. The set-ups that added steps took more than three times as long and cost more than twice as much. The tools start to pay when a change needs checking in a running browser, when the work needs agreeing before it is built, or when you want changes reviewed without reading every line yourself.",
   },
   {
     q: "How much does a software factory cost to run?",
-    a: "On our two small tasks, the plain agent cost $0.17 and $0.25 per task, and the agents with review, QA or spec steps cost $0.41 to $0.71, about two to three times more. At the far end, StrongDM says a factory with less than $1,000 of tokens per engineer per day has room to improve, which Simon Willison worked out as about $20,000 a month per engineer.",
+    a: "On our two small tasks, the plain agent cost $0.17 and $0.25 per task, and the agents with review, QA or spec steps cost $0.41 to $1.28, between 2.4 and 5.1 times more. At the far end, StrongDM says a factory with less than $1,000 of tokens per engineer per day has room to improve, a figure Simon Willison put at $20,000 a month per engineer.",
   },
   {
     q: "Is spec-driven development the same as a software factory?",
-    a: "No. Spec-driven development covers the first stations: write the spec, plan, split into tasks, then build. A software factory is the whole line, including review, test and ship, and it says how little a person is involved. Spec Kit, OpenSpec and BMAD are spec-driven development tools that a factory can use as its front end.",
+    a: "No. Spec-driven development covers the first stations: write the spec, plan, split into tasks, then build. A software factory is the whole line, including review, test and ship, and it says how little a person is involved. Spec Kit, OpenSpec and BMAD are spec-driven development tools that a factory can use as its front end. Spec Kit also has a converge step that checks the finished code against the spec, but nothing that hunts for bugs in the diff, tests in a browser or opens the pull request.",
   },
   {
     q: "Is it safe to ship code that no human has reviewed?",
-    a: "For most teams, not yet. The published objections are that agents optimise for passing the tests they are given, and that a model judging a model's work shares its blind spots. StrongDM answers with scenarios kept outside the codebase and cloned copies of the services it depends on, which is a large investment. A workable middle is to let agents review and test first, and keep a person on the pull request.",
+    a: "For most teams, not yet. The published objections are that agents optimise for passing the tests they are given, and that a model judging a model's work shares its blind spots. StrongDM answers with scenarios, often stored outside the codebase, and cloned copies of the services it depends on, which is a large investment. A workable middle is to let agents review and test first, and keep a person on the pull request.",
   },
 ];
 
@@ -202,7 +204,7 @@ const SoftwareFactoryToolsPost = () => {
                 review, test and ship. Spec Kit, OpenSpec and BMAD add the spec and plan stations. Superpowers and
                 Compound Engineering are a full method for one person. gstack adds code review and browser testing.
                 Gas Town and OpenAI Symphony run many agents at once. In my test, a plain coding agent matched the
-                others on a small, well-described feature at less than half the cost, and the only runs that fully fixed
+                others on a small, well-described feature, the set-ups that added steps cost more than twice as much, and the only runs that fully fixed
                 a visual bug were the ones that checked the page in a real browser. Pick the tool for the station you
                 are missing, and add the test station first.
               </p>
@@ -278,7 +280,8 @@ const SoftwareFactoryToolsPost = () => {
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   This table is taken from each project's own README, read on 10 December 2026. Star counts are from
                   GitHub on the same day, rounded. All nine are open source. The "covers" column is what the project
-                  says it does, not what I verified, except for the three I ran.
+                  says it does, not what I verified, except for the three I ran. I checked the column again against each
+                  repository on 15 December 2026.
                 </p>
                 <div className="overflow-x-auto mb-4 sm:mb-6 -mx-4 sm:mx-0">
                   <div className="min-w-full inline-block align-middle">
@@ -326,6 +329,7 @@ const SoftwareFactoryToolsPost = () => {
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ul className="space-y-2 text-sm sm:text-base">
                     <li>• <strong>The four set-ups:</strong> Claude Code on its own; Claude Code with Superpowers 7.0.2; with gstack 1.110.1.0 (build, then <code>/review</code>, then <code>/qa</code>); and with Spec Kit 1.5.0 (specify, plan, tasks, implement).</li>
+                    <li>• <strong>A fifth run, added 15 December:</strong> Spec Kit again with its <code>converge</code> step, which checks the finished code against the spec (specify, plan, tasks, implement, converge, implement, converge). Same image, commit, model and prompts.</li>
                     <li>• <strong>Kept the same:</strong> Claude Code 2.1.337, the model (Claude Sonnet 5.5), the prompt, and the starting commit of this site's own repository. Each run had a fresh Docker container.</li>
                     <li>• <strong>Unattended:</strong> the prompt said nobody could answer questions. That is how a factory runs, and it matters for the result.</li>
                     <li>• <strong>Scoring:</strong> browser checks I wrote and the agents never saw, plus the build and the type check. Cost is the figure Claude Code reports for the session.</li>
@@ -381,6 +385,13 @@ const SoftwareFactoryToolsPost = () => {
                   passed all four builds, because the site logs that error as a warning and I only looked for errors.
                   A review that reads the code found what a test that drives the page did not.
                 </p>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  The Spec Kit run with <code>converge</code> came close and still shipped the defect. Its task list
+                  named a possible hydration warning on links with parameters as an open task. With no browser in
+                  the container the agent could not confirm it, said so, and left the task open. Converge compared
+                  the code with the spec, found them in agreement, and added one more task: repeat the checks in a
+                  real browser. I confirmed that this build logs the same warning as the other three.
+                </p>
 
                 <h3 className="text-lg sm:text-xl font-semibold mb-2">Task 2: a bug you can only see in a browser</h3>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
@@ -422,20 +433,31 @@ const SoftwareFactoryToolsPost = () => {
                   Both said plainly that they had not been able to measure and asked the owner to check on a phone.
                   The two runs that measured found the wide button and let its text wrap.
                 </p>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  The run with <code>converge</code> went one step further. Its spec had listed phones held sideways
+                  as an edge case, so converge checked wider screens and found the top menu links running past the
+                  right edge at tablet widths, from 768 pixels. That bug was on the site before the task and nobody
+                  had reported it. The next implement step fixed it, and my check for it went from two links cut off
+                  to none. The other four runs left that file untouched. The price was time: this run took 81
+                  minutes against 16 for Spec Kit without converge, and its last converge pass still added two small
+                  documentation tasks instead of reporting that it was done.
+                </p>
 
                 <h3 className="text-lg sm:text-xl font-semibold mb-2">What the two tasks showed</h3>
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ol className="space-y-2 text-sm sm:text-base list-decimal list-inside">
-                    <li><strong>On a small, well-described task, extra stations cost two to three times more and mostly produce the same code.</strong> The one thing they bought was a real defect caught in review.</li>
+                    <li><strong>On a small, well-described task, extra stations cost 2.4 to 3.4 times more, 4.5 times with converge, and mostly produce the same code.</strong> The one thing they bought was a real defect caught in review.</li>
                     <li><strong>Checking in a real browser decided the second task, not the tool's name.</strong> gstack ships a browser and a step that uses it. The Spec Kit run got the same result because the agent chose to install one. On another day it might not have.</li>
-                    <li><strong>A tool being installed is not the same as it being used.</strong> Superpowers' README says its skills "trigger automatically". In two unattended runs the agent called one Superpowers skill in total, and its results matched the plain agent both times.</li>
-                    <li><strong>Unattended, the spec steps ran out of order.</strong> In both Spec Kit runs the agent wrote and committed the fix during the first step, <code>specify</code>. The plan and task documents were written afterwards, about 290 lines of them around a change of a few lines.</li>
+                    <li><strong>A tool being installed is not the same as it being used.</strong> Superpowers' README says its skills "trigger automatically". In two unattended runs the agent called one Superpowers skill in total, and its scores matched the plain agent both times.</li>
+                    <li><strong>A check finds what it is pointed at.</strong> Spec Kit's converge reads the code against the spec. It found a bug the spec's edge cases covered and nobody had reported, and it missed a defect the spec did not describe. gstack's review reads the diff for bugs, and on task 1 it caught the defect that converge missed.</li>
+                    <li><strong>Unattended, the spec steps ran out of order.</strong> In both of the first Spec Kit runs the agent wrote and committed the fix during the first step, <code>specify</code>. The plan and task documents were written afterwards, about 290 lines of them around a change of a few lines.</li>
                   </ol>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
                   <strong>Limits.</strong> This is one run per set-up on two small tasks with one model, so treat it
                   as a worked example and not a benchmark. Superpowers and Spec Kit are designed around a person who
-                  answers questions and approves each step, and an unattended run undersells them. The times for task
+                  answers questions and approves each step, and an unattended run undersells them. The Spec Kit run
+                  with <code>converge</code> was added five days after the others. The times for task
                   2 are not shown because the runs shared a machine. The prompts, the scripts, the hidden checks and
                   each run's code change are in{" "}
                   <RefLink href={HARNESS}>this site's repository</RefLink>.
@@ -508,9 +530,9 @@ const SoftwareFactoryToolsPost = () => {
                 </p>
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ul className="space-y-2 text-sm sm:text-base">
-                    <li>• <strong>OpenSpec.</strong> Spec-driven development with a lighter cycle than Spec Kit: explore, propose, apply, archive. Its README says it scales "from personal projects to enterprises".</li>
+                    <li>• <strong>OpenSpec.</strong> Spec-driven development with a lighter cycle than Spec Kit: explore, propose, apply, archive, with a verify step in its optional expanded workflow. Its README says it scales "from personal projects to enterprises".</li>
                     <li>• <strong>BMAD Method.</strong> An agile process acted out by agent roles, from clarifying the idea through architecture and tickets to build and verify. Its README says it is for solo builders and for teams. An unattended loop is a separate project.</li>
-                    <li>• <strong>Compound Engineering.</strong> A plugin of 39 skills from Every: brainstorm, plan, work, then a step that records what was learned so the next run starts with it. It lists 14 agent hosts.</li>
+                    <li>• <strong>Compound Engineering.</strong> A plugin of 39 skills from Every: brainstorm, plan, work, then a step that records what was learned so the next run starts with it. It also has skills for browser testing and for opening the pull request. It lists 14 agent hosts.</li>
                     <li>• <strong>Gas Town.</strong> Steve Yegge's orchestrator, now under the <code>gastownhall</code> organisation. It runs many agents at once, tracks their work and queues their merges. Its README talks of scaling to 20 to 30 agents. It has no spec or plan station of its own.</li>
                     <li>• <strong>OpenAI Symphony.</strong> Turns tickets on a Linear board into isolated agent runs, each of which has to show proof of work before its pull request lands. The README calls it an engineering preview and names Codex as the agent. Its last push was in September 2026.</li>
                     <li>• <strong>StrongDM Attractor.</strong> Not a tool you install. The repository holds three written specifications and no code, and tells you to give them to a coding agent to build your own.</li>
@@ -526,10 +548,10 @@ const SoftwareFactoryToolsPost = () => {
                 </p>
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ul className="space-y-2 text-sm sm:text-base">
-                    <li>• <strong>The checks are the hard part.</strong> StrongDM found that agents left alone passed narrow tests by returning <code>true</code>. Their answer was scenarios kept outside the codebase, where the agent cannot edit them, and working copies of Okta, Jira, Slack and Google's apps to run those scenarios against. That is a product's worth of work before the factory makes anything.</li>
-                    <li>• <strong>The cost is real.</strong> StrongDM's own yardstick is $1,000 of tokens per engineer per day. <RefLink href="https://simonwillison.net/2026/Feb/7/software-factory/">Simon Willison</RefLink>, who saw their demo, worked that out as about $20,000 a month per engineer and wrote that at that price the patterns were "far less interesting" to him.</li>
+                    <li>• <strong>The checks are the hard part.</strong> StrongDM found that agents left alone passed narrow tests by returning <code>true</code>. Their answer was scenarios, often stored outside the codebase like a held-out test set, and working copies of Okta, Jira, Slack and Google's apps to run those scenarios against. That is a product's worth of work before the factory makes anything.</li>
+                    <li>• <strong>The cost is real.</strong> StrongDM's own yardstick is $1,000 of tokens per engineer per day. <RefLink href="https://simonwillison.net/2026/Feb/7/software-factory/">Simon Willison</RefLink>, who saw their demo, put that at $20,000 a month per engineer and wrote that if the patterns really cost that much they were "far less interesting" to him.</li>
                     <li>• <strong>The judge shares the author's blind spots.</strong> Writing for Stanford Law School's CodeX, <RefLink href="https://law.stanford.edu/2026/02/08/built-by-agents-tested-by-agents-trusted-by-whom/">Eran Kahana</RefLink> argues that when one kind of model writes the code and decides whether it works, the difference in assumptions that makes testing useful shrinks, and that liability and contract rules still assume a person reviewed the code.</li>
-                    <li>• <strong>Even the tool makers measure modest gains.</strong> gstack publishes its own tests. Its review panel caught 78.9% of planted bugs against 42.2% for one plain read on one model, at about 2.4 times the cost. The same README says the result on a second model had a range that crossed zero, that the planted bugs came from gstack's own pull requests, and that two skills were deleted after they failed to beat a plain request. That candour is a reason to trust the project, and a reason not to expect miracles.</li>
+                    <li>• <strong>Even the tool makers measure modest gains.</strong> gstack publishes its own tests. Its review panel caught 78.9% of planted bugs against 42.2% for one plain read on one model, at about 2.4 times the cost. The same README says the result on a second model had a range that crossed zero, that the planted bugs came from gstack's own pull requests, that the panel was not shown to beat two plain reads plus a second-model reviewer, and that two skills were deleted after they failed to beat a plain request. That candour is a reason to trust the project, and a reason not to expect miracles.</li>
                   </ul>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">

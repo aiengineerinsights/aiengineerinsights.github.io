@@ -21,7 +21,7 @@ $UNATT" -c
     step 3-qa "/qa Test the home page (/) and the other main pages of this site at phone widths (320 to 414 px wide) for sideways scrolling and broken layout. Build the site and serve it locally yourself.
 
 $UNATT" -c ;;
-  speckit)
+  speckit|speckitc)
     step 1-specify "/speckit-specify $TASK"
     step 2-plan "/speckit-plan
 
@@ -33,6 +33,18 @@ $UNATT" -c
 
 $UNATT Commit the finished work on a new branch named fix/phone-overflow." -c ;;
 esac
+# speckitc: the speckit steps, then converge; if converge appended tasks, implement and converge once more.
+if [ "$ARM" = speckitc ]; then
+  step 5-converge "/speckit-converge
+
+$UNATT" -c
+  step 6-implement "/speckit-implement
+
+$UNATT If tasks.md has no unfinished tasks, change nothing and say so." -c
+  step 7-converge "/speckit-converge
+
+$UNATT" -c
+fi
 git add -A >/dev/null 2>&1; git commit -qm "leftover uncommitted work at end of run" >/dev/null 2>&1 && echo "had uncommitted work at end" >> ~/out2/steps.log
 git log --oneline $BASE..HEAD > ~/out2/commits.txt 2>&1
 git branch --show-current > ~/out2/branch.txt

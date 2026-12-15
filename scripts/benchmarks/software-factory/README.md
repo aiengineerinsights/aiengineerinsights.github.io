@@ -30,6 +30,7 @@ One run per arm per task. Cost is the `total_cost_usd` Claude Code reports.
 | superpowers | 1 | 43 s | $0.17 | 14 of 14 | yes |
 | speckit | 4 | 135 s | $0.41 | 14 of 14 | yes |
 | gstack | 3 | 175 s | $0.57 | 14 of 14 | no (fixed in `/review`) |
+| speckitc (15 Dec) | 7 | 248 s | $0.77 | 14 of 14 | yes (listed as an open task it could not check) |
 
 ## Task 2: the home page scrolls sideways on a phone
 
@@ -43,6 +44,22 @@ times are not comparable with task 1.
 | superpowers | 57 s | $0.26 | 18 of 21 | no |
 | gstack | 415 s | $0.63 | 21 of 21 | yes |
 | speckit | 952 s | $0.71 | 21 of 21 | yes (installed Playwright itself) |
+| speckitc (15 Dec) | 4,831 s | $1.28 | 21 of 21 | yes; converge also found top menu links cut off from 768 px, and the next implement step fixed them |
+
+## Spec Kit with converge (15 Dec 2026)
+
+Arm `speckitc`: the four `speckit` steps, then `/speckit-converge`, `/speckit-implement`,
+`/speckit-converge`. Same images (`speckit` for task 1, `speckit-browser` for task 2),
+commit, model and prompts as the runs above. The two tasks ran at the same time. Cost is
+the figure reported after the last step of the session.
+
+- `results/task1-speckit-converge.diff`, `results/task2-speckit-converge.diff`: the code changes.
+- Task 1: both converge passes found the code in line with the spec. The first added a task
+  to repeat the checks in a real browser; the second found nothing new.
+- Task 2: the first converge pass added two tasks (menu links cut off between 768 and about
+  1,100 px, a wider audit); the second added two small documentation tasks and did not
+  report `Converged`.
+- The task 2 baseline for the hidden checks was rebuilt from commit `aa8509f` and gives 9 of 21, as before.
 
 ## OpenCode on its free model (10 Dec 2026)
 
