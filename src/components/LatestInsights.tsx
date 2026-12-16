@@ -10,6 +10,16 @@ import { Link } from "@/components/SiteLink";
 // first item here updates every surface automatically.
 export const insights = [
     {
+      title: "GraphRAG vs Vector RAG: When a Knowledge Graph Actually Beats Similarity Search (2026)",
+      excerpt: "Vectors retrieve a passage; GraphRAG traverses relationships. When multi-hop and corpus-wide questions need a knowledge graph, and when plain vector search with a reranker still wins — with independent benchmarks.",
+      readTime: "10 min read",
+      date: "Dec 16, 2026",
+      category: "RAG & Retrieval",
+      icon: FileText,
+      gradient: "from-violet-600 to-fuchsia-800",
+      link: "/blog/graphrag-vs-vector-rag"
+    },
+    {
       title: "IVFFlat vs HNSW for pgvector: Which Index Should You Use?",
       excerpt: "IVFFlat vs HNSW in pgvector, compared on recall, latency, build time, build memory, and behavior after inserts, with benchmark data from independent sources and when each index actually makes sense.",
       readTime: "9 min read",

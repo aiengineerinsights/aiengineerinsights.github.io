@@ -59,6 +59,15 @@ export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
       { q: "How should I walk through an AI system design question in an interview?", askFor: "the role and level I am interviewing for and a sample question I expect" },
     ],
   },
+  "/blog/graphrag-vs-vector-rag": {
+    topic: "GraphRAG vs vector RAG",
+    questions: [
+      { q: "Should I add a knowledge graph to my RAG pipeline?", askFor: "what kinds of questions my users actually ask — single-fact lookups vs multi-hop or cross-document questions — and whether I already have hybrid search and reranking" },
+      { q: "Which GraphRAG method should I use: Microsoft GraphRAG, LightRAG, or a curated graph?", askFor: "whether my questions are corpus-wide summaries, multi-hop lookups over documents, or exact lists/counts from a fixed domain" },
+      { q: "How do I measure whether a graph is actually helping over vector search?", askFor: "my current retrieval setup and whether I can tag failures by type (single passage, list, multi-hop, time comparison)" },
+      { q: "How much will indexing a knowledge graph cost compared to my current vector index?", askFor: "roughly how many documents I have and which LLM I'd use for entity/relationship extraction" },
+    ],
+  },
   "/blog/contextual-retrieval-rag": {
     topic: "contextual retrieval for RAG",
     questions: [

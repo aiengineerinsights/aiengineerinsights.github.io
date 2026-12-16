@@ -48,6 +48,24 @@ const AUTHORS = {
 
 const pages = [
   {
+    path: '/blog/graphrag-vs-vector-rag',
+    title: 'GraphRAG vs Vector RAG: When a Knowledge Graph Actually Beats Similarity Search (2026)',
+    seoTitle: 'GraphRAG vs Vector RAG: When to Use a Graph (2026)',
+    description:
+      'GraphRAG vs vector RAG compared on cost and benchmarks: when multi-hop questions need a knowledge graph, and when plain vector search still wins.',
+    date: '2026-12-16',
+    author: 'poorna',
+    image: '/og-graphrag-vs-vector-rag.png',
+    faqs: [
+      { q: "What is GraphRAG?", a: "GraphRAG is retrieval-augmented generation that uses a knowledge graph — entities and the relationships between them — instead of, or alongside, similarity search over embedded text chunks. Microsoft's open-source GraphRAG implementation has an LLM extract entities and relationships from documents, clusters them into communities with hierarchical Leiden clustering, and has an LLM write a summary report for each community so questions can be answered either by traversing specific entities (local search) or by map-reducing over community summaries (global search)." },
+      { q: "When should I use GraphRAG instead of vector RAG?", a: "Use a graph when the answer depends on connections spread across documents that no single chunk contains — multi-hop questions (\"which suppliers depend on the same sub-supplier as Acme\"), complete lists and counts, change-over-time comparisons, or corpus-wide sensemaking (\"what themes repeat across all these incidents\"). Use vector RAG when a question maps to one or two passages of text — single-fact lookups, FAQs, standalone documents — where graph construction adds indexing cost and latency a simple lookup doesn't need." },
+      { q: "Does GraphRAG actually outperform vector RAG, or is that vendor marketing?", a: "Independent, non-vendor benchmarks back the split but with real nuance. On HotpotQA, Han et al. (arXiv 2502.11371) found HippoRAG 2 scoring 63.0 vs 60.0 for plain RAG on multi-hop questions, but graph-triples-only retrieval scored only 34.3 F1 on Natural Questions vs 64.8 for plain RAG — meaning a pure graph can badly underperform vector RAG on single-hop facts. A peer-reviewed comparison of 12 GraphRAG methods (Zhou et al., PVLDB 2025) found methods relying only on bare graph structure do poorly on document QA; the strongest methods (RAPTOR, HippoRAG) hand the model text, not bare facts. The pattern across sources: graphs help on multi-hop and global questions, vector RAG wins or ties on single-hop ones, and hybrids that combine both beat either alone." },
+      { q: "How much does GraphRAG cost to run compared to vector RAG?", a: "Microsoft's GraphRAG documentation estimates that graph extraction (entity and relationship extraction via LLM calls) makes up roughly 75% of standard GraphRAG's indexing cost, which is why Microsoft built cheaper variants: FastGraphRAG substitutes NLP libraries for some of the LLM extraction, and LazyGraphRAG reports indexing costs identical to vector RAG and about 0.1% of full GraphRAG's, while answering global queries about as well as GraphRAG's global search at over 700 times lower query cost, according to Microsoft's own published benchmarks." },
+      { q: "Can I combine GraphRAG and vector RAG in the same system?", a: "Yes, and most production systems do. The common pattern is to use vector or full-text search to find entry-point entities quickly and cheaply, then traverse the graph outward from those entities to gather connected context that similarity search alone would miss. Microsoft's own GraphRAG library includes a basic vector-search mode alongside its graph-based local and global search, explicitly so simple queries can skip the graph. Route each query to the cheapest method that can answer it rather than committing every question to one architecture." },
+      { q: "What's the hardest part of building a GraphRAG system?", a: "Turning natural-language questions into correct graph queries. On CypherBench, a benchmark of large real-world graphs, the best models of late 2024 produced a Cypher query that returned the correct result only about 61% of the time, and models under 10B parameters stayed below 20% — even though over 94% of the best models' queries ran without a syntax error, meaning most failures were valid queries that matched the wrong part of the graph. Entity resolution (deduplicating \"Google\", \"Google LLC\", and \"Alphabet\" into one node) and keeping the schema current as source documents change are the other recurring maintenance costs cited across vendor and independent write-ups." },
+    ],
+  },
+  {
     path: '/blog/autonomous-ai-agent-guardrails',
     title: "The $10,000 Folder: Runaway Automation and the Guardrails Autonomous AI Systems Need",
     seoTitle: "Autonomous AI Agents Need Guardrails: The $10,000 Folder",
