@@ -1,0 +1,6 @@
+[
+ { "setup": "none", "toolsListed": 0, "promptTokens": 2696, "costUsd": 0.0083 },
+ { "setup": "passthrough, all tools loaded", "toolsListed": 140, "promptTokens": 67038, "costUsd": 0.2682 },
+ { "setup": "gateway search (tool_search + execute_tool)", "toolsListed": 2, "promptTokens": 3293, "costUsd": 0.0132 },
+ { "setup": "passthrough with ENABLE_TOOL_SEARCH=true (not a valid result: built-in tools were off)", "toolsListed": 140, "promptTokens": 67131, "costUsd": 0.2686 }
+]

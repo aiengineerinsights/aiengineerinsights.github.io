@@ -1,0 +1,13 @@
+{
+  "name": "mcp-gateway-teardown",
+  "private": true,
+  "type": "module",
+  "description": "Small MCP gateway used for the measurements in the MCP gateway teardown post. Not production code.",
+  "scripts": {
+    "catalog": "node dump-catalog.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0"
+  }
+}

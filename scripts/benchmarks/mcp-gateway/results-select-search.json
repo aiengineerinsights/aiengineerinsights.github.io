@@ -1,0 +1,539 @@
+{
+ "summary": {
+  "mode": "search",
+  "model": "claude-sonnet-5-5",
+  "tasks": 40,
+  "correct": 34,
+  "noAnswer": 1,
+  "meanPromptTokens": 10326,
+  "meanOutputTokens": 111,
+  "meanSearches": 1.1,
+  "totalCost": 0.5393
+ },
+ "rows": [
+  {
+   "q": "what time is it in Tokyo right now",
+   "picked": "time__get_current_time",
+   "correct": true,
+   "answer": "time__get_current_time",
+   "searches": [
+    "get current time in a timezone (Tokyo)"
+   ],
+   "turns": 2,
+   "promptTokens": 8376,
+   "outputTokens": 79,
+   "cost": 0.0016351999999999998
+  },
+  {
+   "q": "convert 3pm New York time to London time",
+   "picked": "time__convert_time",
+   "correct": true,
+   "answer": "time__convert_time",
+   "searches": [
+    "convert time between timezones New York to London"
+   ],
+   "turns": 2,
+   "promptTokens": 8447,
+   "outputTokens": 74,
+   "cost": 0.0015923
+  },
+  {
+   "q": "download this web page and give me its contents",
+   "picked": "playwright__browser_navigate",
+   "correct": false,
+   "answer": "playwright__browser_navigate",
+   "searches": [
+    "download a web page and get its contents",
+    "navigate browser to a URL"
+   ],
+   "turns": 3,
+   "promptTokens": 19589,
+   "outputTokens": 277,
+   "cost": 0.0248019
+  },
+  {
+   "q": "show me the contents of notes.txt",
+   "picked": "filesystem__read_text_file",
+   "correct": true,
+   "answer": "filesystem__read_text_file",
+   "searches": [
+    "read contents of a file notes.txt"
+   ],
+   "turns": 2,
+   "promptTokens": 8036,
+   "outputTokens": 78,
+   "cost": 0.0069576
+  },
+  {
+   "q": "save this text to a new file",
+   "picked": "filesystem__write_file",
+   "correct": true,
+   "answer": "filesystem__write_file",
+   "searches": [
+    "write text to a new file"
+   ],
+   "turns": 2,
+   "promptTokens": 8128,
+   "outputTokens": 71,
+   "cost": 0.0015304
+  },
+  {
+   "q": "rename report.md to final-report.md",
+   "picked": "filesystem__move_file",
+   "correct": true,
+   "answer": "filesystem__move_file",
+   "searches": [
+    "rename a file"
+   ],
+   "turns": 2,
+   "promptTokens": 8115,
+   "outputTokens": 69,
+   "cost": 0.0015091
+  },
+  {
+   "q": "which folders am I allowed to work in",
+   "picked": "filesystem__list_allowed_directories",
+   "correct": true,
+   "answer": "filesystem__list_allowed_directories",
+   "searches": [
+    "list allowed directories / folders I can work in"
+   ],
+   "turns": 2,
+   "promptTokens": 7869,
+   "outputTokens": 83,
+   "cost": 0.0016245
+  },
+  {
+   "q": "find every file whose name contains invoice",
+   "picked": "filesystem__search_files",
+   "correct": true,
+   "answer": "filesystem__search_files",
+   "searches": [
+    "find files by name containing a pattern (glob search)"
+   ],
+   "turns": 2,
+   "promptTokens": 8290,
+   "outputTokens": 80,
+   "cost": 0.0097798
+  },
+  {
+   "q": "how big is this file and when was it last changed",
+   "picked": "filesystem__get_file_info",
+   "correct": true,
+   "answer": "filesystem__get_file_info",
+   "searches": [
+    "get file size and last modified time"
+   ],
+   "turns": 2,
+   "promptTokens": 8176,
+   "outputTokens": 75,
+   "cost": 0.0015752000000000001
+  },
+  {
+   "q": "make a new folder called drafts",
+   "picked": "filesystem__create_directory",
+   "correct": true,
+   "answer": "filesystem__create_directory",
+   "searches": [
+    "create a new folder / directory"
+   ],
+   "turns": 2,
+   "promptTokens": 8102,
+   "outputTokens": 74,
+   "cost": 0.0071972
+  },
+  {
+   "q": "what changed in the repository since the last commit",
+   "picked": "git__git_status",
+   "correct": true,
+   "answer": "git__git_status",
+   "searches": [
+    "what changed in the repository since the last commit (git diff / git status)"
+   ],
+   "turns": 2,
+   "promptTokens": 7884,
+   "outputTokens": 82,
+   "cost": 0.0081719
+  },
+  {
+   "q": "show the last ten commits",
+   "picked": "git__git_log",
+   "correct": true,
+   "answer": "git__git_log",
+   "searches": [
+    "show the last ten git commits"
+   ],
+   "turns": 2,
+   "promptTokens": 8440,
+   "outputTokens": 70,
+   "cost": 0.0102954
+  },
+  {
+   "q": "start a new branch for the login fix",
+   "picked": "git__git_create_branch",
+   "correct": true,
+   "answer": "git__git_create_branch",
+   "searches": [
+    "create a new git branch"
+   ],
+   "turns": 2,
+   "promptTokens": 8336,
+   "outputTokens": 71,
+   "cost": 0.0098777
+  },
+  {
+   "q": "switch to the main branch",
+   "picked": "git__git_branch",
+   "correct": false,
+   "answer": "git__git_branch",
+   "searches": [
+    "switch to the main git branch"
+   ],
+   "turns": 2,
+   "promptTokens": 8482,
+   "outputTokens": 199,
+   "cost": 0.0117534
+  },
+  {
+   "q": "record my staged changes with a message",
+   "picked": "git__git_commit",
+   "correct": true,
+   "answer": "git__git_commit",
+   "searches": [
+    "git commit staged changes with a message"
+   ],
+   "turns": 2,
+   "promptTokens": 7776,
+   "outputTokens": 73,
+   "cost": 0.007661599999999999
+  },
+  {
+   "q": "undo everything I staged",
+   "picked": "git__git_reset",
+   "correct": true,
+   "answer": "git__git_reset",
+   "searches": [
+    "undo everything I staged (unstage all changes)"
+   ],
+   "turns": 2,
+   "promptTokens": 7656,
+   "outputTokens": 78,
+   "cost": 0.007239399999999999
+  },
+  {
+   "q": "open a bug report on the GitHub repository",
+   "picked": "github__create_issue",
+   "correct": true,
+   "answer": "github__create_issue",
+   "searches": [
+    "open a bug report issue on GitHub repository"
+   ],
+   "turns": 2,
+   "promptTokens": 8359,
+   "outputTokens": 77,
+   "cost": 0.010017999999999999
+  },
+  {
+   "q": "reply on GitHub issue 42",
+   "picked": "github__add_issue_comment",
+   "correct": true,
+   "answer": "github__add_issue_comment",
+   "searches": [
+    "reply on GitHub issue comment"
+   ],
+   "turns": 2,
+   "promptTokens": 8198,
+   "outputTokens": 77,
+   "cost": 0.0093818
+  },
+  {
+   "q": "merge pull request 17",
+   "picked": "github__merge_pull_request",
+   "correct": true,
+   "answer": "github__merge_pull_request",
+   "searches": [
+    "merge pull request"
+   ],
+   "turns": 2,
+   "promptTokens": 8990,
+   "outputTokens": 71,
+   "cost": 0.0125054
+  },
+  {
+   "q": "which files does this pull request touch",
+   "picked": "github__get_pull_request_files",
+   "correct": true,
+   "answer": "github__get_pull_request_files",
+   "searches": [
+    "list files changed in a pull request"
+   ],
+   "turns": 2,
+   "promptTokens": 8878,
+   "outputTokens": 76,
+   "cost": 0.0120996
+  },
+  {
+   "q": "are the checks green on this pull request",
+   "picked": "github__get_pull_request_status",
+   "correct": true,
+   "answer": "github__get_pull_request_status",
+   "searches": [
+    "check status of CI checks on a pull request"
+   ],
+   "turns": 2,
+   "promptTokens": 8241,
+   "outputTokens": 79,
+   "cost": 0.0095777
+  },
+  {
+   "q": "look for repositories about vector databases",
+   "picked": "github__search_repositories",
+   "correct": true,
+   "answer": "github__search_repositories",
+   "searches": [
+    "search repositories about vector databases"
+   ],
+   "turns": 2,
+   "promptTokens": 9508,
+   "outputTokens": 73,
+   "cost": 0.0145857
+  },
+  {
+   "q": "find where parseConfig is used across GitHub",
+   "picked": "github__search_code",
+   "correct": true,
+   "answer": "github__search_code",
+   "searches": [
+    "search code across GitHub for parseConfig usage"
+   ],
+   "turns": 2,
+   "promptTokens": 8230,
+   "outputTokens": 77,
+   "cost": 0.009498099999999999
+  },
+  {
+   "q": "make my own copy of that repository",
+   "picked": "github__fork_repository",
+   "correct": true,
+   "answer": "github__fork_repository",
+   "searches": [
+    "fork a repository"
+   ],
+   "turns": 2,
+   "promptTokens": 7991,
+   "outputTokens": 69,
+   "cost": 0.0084816
+  },
+  {
+   "q": "post an update in the team chat channel",
+   "picked": "slack__slack_post_message",
+   "correct": true,
+   "answer": "slack__slack_post_message",
+   "searches": [
+    "post a message to team chat channel"
+   ],
+   "turns": 2,
+   "promptTokens": 11741,
+   "outputTokens": 75,
+   "cost": 0.0235377
+  },
+  {
+   "q": "read the latest messages in the incidents channel",
+   "picked": "slack__slack_list_channels",
+   "correct": false,
+   "answer": "slack__slack_list_channels",
+   "searches": [
+    "read latest messages in a channel (incidents channel)"
+   ],
+   "turns": 2,
+   "promptTokens": 7674,
+   "outputTokens": 169,
+   "cost": 0.008198
+  },
+  {
+   "q": "react with a thumbs up to that message",
+   "picked": "slack__slack_add_reaction",
+   "correct": true,
+   "answer": "slack__slack_add_reaction",
+   "searches": [
+    "react with a thumbs up emoji to a message"
+   ],
+   "turns": 2,
+   "promptTokens": 7888,
+   "outputTokens": 82,
+   "cost": 0.008191799999999999
+  },
+  {
+   "q": "who are the people in this workspace",
+   "picked": "slack__slack_get_users",
+   "correct": true,
+   "answer": "slack__slack_get_users",
+   "searches": [
+    "list people / members / users in the workspace"
+   ],
+   "turns": 2,
+   "promptTokens": 10683,
+   "outputTokens": 77,
+   "cost": 0.0193296
+  },
+  {
+   "q": "find the onboarding page in our wiki",
+   "picked": "notion__API-post-search",
+   "correct": true,
+   "answer": "notion__API-post-search",
+   "searches": [
+    "find onboarding page in wiki",
+    "notion search pages by title"
+   ],
+   "turns": 3,
+   "promptTokens": 33021,
+   "outputTokens": 322,
+   "cost": 0.0658447
+  },
+  {
+   "q": "add a paragraph to the end of that wiki page",
+   "picked": "notion__API-update-page-markdown",
+   "correct": false,
+   "answer": "notion__API-update-page-markdown",
+   "searches": [
+    "add a paragraph to the end of a wiki page",
+    "wiki page read or edit"
+   ],
+   "turns": 3,
+   "promptTokens": 18599,
+   "outputTokens": 242,
+   "cost": 0.0340873
+  },
+  {
+   "q": "leave a comment on the planning page",
+   "picked": "notion__API-create-a-comment",
+   "correct": true,
+   "answer": "notion__API-create-a-comment",
+   "searches": [
+    "leave a comment on the planning page"
+   ],
+   "turns": 2,
+   "promptTokens": 12613,
+   "outputTokens": 78,
+   "cost": 0.027055700000000002
+  },
+  {
+   "q": "give me that wiki page as markdown",
+   "picked": "notion__API-retrieve-page-markdown",
+   "correct": true,
+   "answer": "notion__API-retrieve-page-markdown",
+   "searches": [
+    "fetch wiki page as markdown"
+   ],
+   "turns": 2,
+   "promptTokens": 14148,
+   "outputTokens": 83,
+   "cost": 0.0332418
+  },
+  {
+   "q": "open the pricing page in a browser",
+   "picked": "playwright__browser_navigate",
+   "correct": true,
+   "answer": "playwright__browser_navigate",
+   "searches": [
+    "open a URL in a browser (pricing page)"
+   ],
+   "turns": 2,
+   "promptTokens": 7803,
+   "outputTokens": 81,
+   "cost": 0.0078457
+  },
+  {
+   "q": "capture an image of what the browser shows",
+   "picked": "playwright__browser_take_screenshot",
+   "correct": true,
+   "answer": "playwright__browser_take_screenshot",
+   "searches": [
+    "capture screenshot of what the browser shows"
+   ],
+   "turns": 2,
+   "promptTokens": 8509,
+   "outputTokens": 83,
+   "cost": 0.0106858
+  },
+  {
+   "q": "press the sign in button on the page",
+   "picked": "playwright__browser_click",
+   "correct": true,
+   "answer": "playwright__browser_click",
+   "searches": [
+    "press the sign in button on the page",
+    "browser click element"
+   ],
+   "turns": 3,
+   "promptTokens": 27218,
+   "outputTokens": 334,
+   "cost": 0.0439071
+  },
+  {
+   "q": "type my search into the box on the page",
+   "picked": "playwright__browser_type",
+   "correct": true,
+   "answer": "playwright__browser_type",
+   "searches": [
+    "type text into search box on the page"
+   ],
+   "turns": 2,
+   "promptTokens": 8322,
+   "outputTokens": 73,
+   "cost": 0.0098456
+  },
+  {
+   "q": "were there any JavaScript errors on the page",
+   "picked": "playwright__browser_console_messages",
+   "correct": true,
+   "answer": "playwright__browser_console_messages",
+   "searches": [
+    "get JavaScript errors from browser page console"
+   ],
+   "turns": 2,
+   "promptTokens": 8716,
+   "outputTokens": 81,
+   "cost": 0.011486
+  },
+  {
+   "q": "remember that Asha owns the billing service",
+   "picked": null,
+   "correct": false,
+   "answer": "Write\n\nNone of the tool_search results fit this task. The memory is saved as a file, so the first call would be the built-in Write tool, not a gateway tool.",
+   "searches": [
+    "remember that Asha owns the billing service"
+   ],
+   "turns": 2,
+   "promptTokens": 8495,
+   "outputTokens": 308,
+   "cost": 0.0128759
+  },
+  {
+   "q": "what do you know about the billing service",
+   "picked": "everything__simulate-research-query",
+   "correct": false,
+   "answer": "everything__simulate-research-query",
+   "searches": [
+    "billing service information"
+   ],
+   "turns": 2,
+   "promptTokens": 8056,
+   "outputTokens": 126,
+   "cost": 0.0093116
+  },
+  {
+   "q": "look up the current documentation for the React router library",
+   "picked": "context7__resolve-library-id",
+   "correct": true,
+   "answer": "context7__resolve-library-id",
+   "searches": [
+    "look up current documentation for React router library"
+   ],
+   "turns": 2,
+   "promptTokens": 9468,
+   "outputTokens": 77,
+   "cost": 0.0144579
+  }
+ ]
+}

@@ -10,6 +10,16 @@ import { Link } from "@/components/SiteLink";
 // first item here updates every surface automatically.
 export const insights = [
     {
+      title: "MCP Gateway: How PayPal and Snap Put Thousands of Tools Behind One Endpoint",
+      excerpt: "Teardown No. 1. PayPal runs 3,318 tools behind one MCP gateway and Snap over 1,100. How each handles identity, access and tool search, plus a test with 140 tools from open-source servers: 67,038 prompt tokens loaded directly against 3,293 through a search gateway.",
+      readTime: "13 min read",
+      date: "Dec 16, 2026",
+      category: "AI Agents",
+      icon: Network,
+      gradient: "from-indigo-600 to-violet-800",
+      link: "/blog/mcp-gateway"
+    },
+    {
       title: "GraphRAG vs Vector RAG: When a Knowledge Graph Actually Beats Similarity Search (2026)",
       excerpt: "Vectors retrieve a passage; GraphRAG traverses relationships. When multi-hop and corpus-wide questions need a knowledge graph, and when plain vector search with a reranker still wins — with independent benchmarks.",
       readTime: "10 min read",

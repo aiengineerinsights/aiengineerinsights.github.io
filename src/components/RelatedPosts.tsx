@@ -7,6 +7,11 @@ const SITE = "https://aiengineerinsights.com";
 
 const ALL_POSTS = [
   {
+    slug: "/blog/mcp-gateway",
+    title: "MCP Gateway: How PayPal and Snap Put Thousands of Tools Behind One Endpoint",
+    tag: "AI Agents",
+  },
+  {
     slug: "/blog/graphrag-vs-vector-rag",
     title: "GraphRAG vs Vector RAG: When a Knowledge Graph Actually Beats Similarity Search (2026)",
     tag: "RAG & Retrieval",
@@ -462,6 +467,7 @@ const CURATED: Record<string, string[]> = {
   "/blog/rag-evaluation-metrics": ["/blog/rag-hybrid-search-reranking", "/blog/embedding-model-for-rag", "/blog/rag-vs-fine-tuning"],
   "/blog/rag-hybrid-search-reranking": ["/blog/contextual-retrieval-rag", "/blog/rag-chunking-strategies", "/blog/vector-database-for-rag"],
   "/blog/contextual-retrieval-rag": ["/blog/rag-hybrid-search-reranking", "/blog/rag-chunking-strategies", "/blog/graphrag-vs-vector-rag"],
+  "/blog/mcp-gateway": ["/blog/remote-mcp-servers", "/blog/mcp-server-trust-permissions", "/blog/what-is-mcp"],
   "/blog/graphrag-vs-vector-rag": ["/blog/rag-hybrid-search-reranking", "/blog/contextual-retrieval-rag", "/blog/rag-evaluation-metrics"],
   "/blog/rag-vs-fine-tuning": ["/blog/retrieval-augmented-generation-guide", "/blog/vector-database-for-rag", "/blog/rag-evaluation-metrics"],
   "/blog/retrieval-augmented-generation-guide": ["/blog/rag-vs-fine-tuning", "/blog/embedding-model-for-rag", "/blog/vector-database-for-rag"],

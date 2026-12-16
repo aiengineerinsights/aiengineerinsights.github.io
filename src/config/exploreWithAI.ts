@@ -59,6 +59,15 @@ export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
       { q: "How should I walk through an AI system design question in an interview?", askFor: "the role and level I am interviewing for and a sample question I expect" },
     ],
   },
+  "/blog/mcp-gateway": {
+    topic: "MCP gateways",
+    questions: [
+      { q: "Do I need an MCP gateway yet, or should I connect servers directly?", askFor: "how many MCP servers and tools I run, who uses them (people, agents, or agents acting for people), and whether I already have single sign-on and a token service" },
+      { q: "How should my agents be identified and given permissions to tools?", askFor: "which agents I run, whether they act on their own or for a person, and how my services authenticate callers today" },
+      { q: "How do I cut the context my MCP tools take up without hurting tool choice?", askFor: "how many tools load at session start, which client I use, and whether I can measure tool selection on real tasks" },
+      { q: "Should I build an MCP gateway or adopt an open-source or vendor one?", askFor: "my team size, my existing identity and authorization systems, and which controls I must own myself" },
+    ],
+  },
   "/blog/graphrag-vs-vector-rag": {
     topic: "GraphRAG vs vector RAG",
     questions: [

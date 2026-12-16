@@ -48,6 +48,24 @@ const AUTHORS = {
 
 const pages = [
   {
+    path: '/blog/mcp-gateway',
+    title: 'MCP Gateway: How PayPal and Snap Put Thousands of Tools Behind One Endpoint',
+    seoTitle: 'MCP Gateway Explained: How PayPal and Snap Built Theirs',
+    description:
+      'What an MCP gateway is and how PayPal (3,318 tools) and Snap (1,100+ tools) built theirs: identity, access checks, tool search, and my own 140-tool test.',
+    date: '2026-12-16',
+    author: 'poorna',
+    image: '/og-mcp-gateway.png',
+    faqs: [
+      { q: "What is an MCP gateway?", a: "An MCP gateway is one MCP endpoint that sits in front of many MCP servers. A client such as Claude Desktop or an internal agent connects to the gateway once. The gateway works out who is calling, shows that caller only the tools it may use, checks access again when a tool is chosen, forwards the call to the right server with the right credential, and records what happened. PayPal calls forwarding the easy part. Most of what Snap built answers two questions on every call: who is asking, and through which agent." },
+      { q: "What is the difference between an MCP server and an MCP gateway?", a: "An MCP server exposes the tools of one service, such as Jira or a data warehouse. An MCP gateway exposes no service tools of its own, at most a search tool and an execute tool. It is a single entry point in front of many servers, and it adds the parts no single server can provide: one sign-in, one catalog, one place for access rules and one audit trail. At PayPal the servers are written by the teams that own each service, and at Snap most of them are." },
+      { q: "How is an MCP gateway different from an API gateway or an LLM gateway?", a: "An API gateway routes HTTP requests from applications to services. An LLM gateway routes model requests to model providers and tracks keys and cost. An MCP gateway routes tool calls from agents to MCP servers, so it has to handle things the other two do not: a catalog of tool descriptions that the model reads, the identity of both a person and the agent acting for them, and the size of the tool list in the model's context. A company can run all three." },
+      { q: "How many MCP servers do you need before a gateway is worth it?", a: "There is no published threshold. Snap writes that its local proxy worked well for a small set of MCP servers and got more difficult past ten, because nobody wanted to run that many containers and setup was hard for people less comfortable with the command line. PayPal writes that connecting every client to every server may work for a small pilot but not for a catalog that changes every week. Tool count alone is not the reason. In my test, 140 tools from 12 servers added about 64,000 tokens to the first request, and two search tools cut that to about 600 with no identity work at all. The stronger reason is agents that run unattended or act for people, because then you need to know who made each call." },
+      { q: "Does replacing the tool list with tool search make the model pick worse tools?", a: "Not in my test, though the test is small. I ran 40 tasks once against a catalog of 140 tools with Claude Sonnet 5.5. The model named a tool on the right server in 39 tasks with every tool loaded and in 37 through two search tools. The exact-tool scores were 28 and 34, but my question asked for the first tool to call and my answer key held only the final action, so those two scores are skewed. Search used about 10,300 prompt tokens per task against about 67,000. Keyword search missed a tool when its description used different words from the request. PayPal uses semantic search for discovery and says it measures the complete interaction rather than claiming that search is free." },
+      { q: "Should you build an MCP gateway or buy one?", a: "PayPal and Snap went different ways. Snap considered four options: build its own, adopt an open-source service, find a vendor, or turn its local proxy into a central service. It chose to become a design partner for Docker's MCP Enterprise Gateway. Docker built the gateway core and Snap integrated it into its service mesh, the layer that handles identity and routing between its internal services. PayPal's post describes its own gateway, Auth SDK and adapters and does not name a vendor. At both companies, permissions are checked against a central system of their own, and Snap built its own token that carries the person and the agent. Expect to build the identity part yourself either way." },
+    ],
+  },
+  {
     path: '/blog/graphrag-vs-vector-rag',
     title: 'GraphRAG vs Vector RAG: When a Knowledge Graph Actually Beats Similarity Search (2026)',
     seoTitle: 'GraphRAG vs Vector RAG: When to Use a Graph (2026)',
