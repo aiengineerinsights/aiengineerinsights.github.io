@@ -1,7 +1,7 @@
 // Starts every server in servers.json and returns one catalog of their tools.
 import { readFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { StdioClientTransport, getDefaultEnvironment } from "@modelcontextprotocol/sdk/client/stdio.js";
 
 export async function connectAll(file = new URL("./servers.json", import.meta.url)) {
   const servers = JSON.parse(readFileSync(file, "utf8"));
@@ -15,7 +15,9 @@ export async function connectAll(file = new URL("./servers.json", import.meta.ur
         const transport = new StdioClientTransport({
           command: spec.command,
           args: spec.args,
-          env: { ...process.env, ...(spec.env || {}) },
+          // Only the SDK's short safe list of variables (PATH, HOME and similar) plus what
+          // servers.json names for this server. Never the gateway's whole environment.
+          env: { ...getDefaultEnvironment(), ...(spec.env || {}) },
           stderr: "ignore",
         });
         client = new Client({ name: "teardown-gateway", version: "0.1.0" });

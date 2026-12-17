@@ -41,6 +41,7 @@ Run on 16 December 2026 with MCP SDK 1.32.2, Claude Code 2.1.337 and Claude Sonn
 - In the search arm the model was told to use `tool_search`.
 - The caller in every measurement was a person with access to all servers, so the access rules filtered nothing there. They are exercised only by the tests.
 - Classification still trusts server annotations for the 104 tools that have them and no hand override.
+- During the runs the gateway passed its whole environment to every upstream server. That was a mistake: any secret in the gateway's environment is readable by third-party server code. It now passes only the SDK's default safe variables plus the ones named per server. Package versions in `servers.json` are still not pinned.
 - After the runs, two small fixes were made and not re-measured: a server that fails while listing tools is now closed, and `tool_search` returns at most 10 tools.
 
 ## Run it

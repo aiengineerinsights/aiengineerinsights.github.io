@@ -31,6 +31,7 @@ Read `docs/POST-STRUCTURE.md` (what goes where on the page) and `CONTENT-CRON-SP
 - Author name everywhere on the site (byline, author markup, authors page): "Poorna Prudhvi Gurram", decided 1 Dec 2026 (issue #22). The newsletter and outreach sign-off stays "Poorna Prudhvi" unless the owner says otherwise.
 - A new post is registered in seven places plus the question list: `src/routes.tsx`, `scripts/postbuild-seo.mjs`, `public/sitemap.xml`, `public/llms.txt`, `src/components/RelatedPosts.tsx`, `src/pages/BlogsPage.tsx`, `src/components/LatestInsights.tsx`, and `src/config/exploreWithAI.ts`. It also needs a hero diagram and `public/og-<slug>.png` (1200×630).
 - FAQ text on the page must match the `faqs` entry in `scripts/postbuild-seo.mjs` exactly.
+- **Every post gets a technical review and an editorial review before it is published** (decided 16 Dec 2026). Two independent reviewers, read-only, as described in `docs/PRE-PUBLISH-REVIEW.md`. This applies to new posts and substantive refreshes, including ones written by the automated content job. No review, no push.
 
 ## Republishing a post elsewhere
 

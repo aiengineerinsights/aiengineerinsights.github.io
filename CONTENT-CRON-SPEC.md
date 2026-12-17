@@ -126,8 +126,10 @@ has already shipped posts that existed at their URL but were linked nowhere.)
 7. node scripts/sitemap-lastmod.mjs
 8. npm run build          ← HARD GATE
 9. Verify prerender: title, H1, FAQPage schema, og:image, canonical
-10. git commit && git push origin main   ← CI deploys, then pings IndexNow
-11. Report
+10. Pre-publish review   ← HARD GATE: technical + editorial, per docs/PRE-PUBLISH-REVIEW.md;
+    fix the findings, then repeat steps 8 and 9
+11. git commit && git push origin main   ← CI deploys, then pings IndexNow
+12. Report (include what the review changed and what could not be verified)
 ```
 
 **Build fails → do not push.** Report the error instead. A broken build breaks
@@ -159,6 +161,7 @@ human has to do.
 | Situation | Action |
 |---|---|
 | Build fails | Do not push. Report the error. |
+| Pre-publish review cannot be run, or a factual finding cannot be fixed | Do not push. Report what is open. |
 | Research too thin to source properly | Skip the topic. Never fabricate. |
 | No topic clears the gate | Do a refresh instead. |
 | Git conflict | `git pull --rebase`, retry once, then report. |

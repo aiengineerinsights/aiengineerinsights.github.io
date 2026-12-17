@@ -75,3 +75,4 @@ Navigation
 - [ ] Registered in all 7 places (`CONTENT-CRON-SPEC.md` §4)
 - [ ] Hero diagram + `public/og-<slug>.png`
 - [ ] `npx tsc --noEmit -p .` and `npm run build` pass with no SEO warnings
+- [ ] Technical and editorial review done and findings fixed (`docs/PRE-PUBLISH-REVIEW.md`)
