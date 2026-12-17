@@ -67,6 +67,10 @@ const faqs = [
     q: "Should I use Arize Phoenix instead of RAGAS?",
     a: "They solve different problems, not competing ones. RAGAS is an offline metrics library for scoring a pipeline against a fixed eval set during development. Arize Phoenix is a production observability platform: it traces every span (embedding, retrieval, reranking, generation) on OpenTelemetry and runs LLM-as-judge evaluators against live traffic after the fact, so you can localize a bad answer to the exact step that caused it. Most production RAG stacks run both — RAGAS or TruLens in development, Phoenix (or TruLens) watching sampled production traffic for drift.",
   },
+  {
+    q: "Do the same RAGAS/TruLens metrics work for evaluating a GraphRAG pipeline?",
+    a: "Not cleanly. Faithfulness and answer relevancy still apply once you have a final answer, but context precision/recall assume a flat list of retrieved chunks — a GraphRAG pipeline instead returns a traversed subgraph or community summary, so those metrics can't score it directly. RAGAS's own multi-hop test-set generator builds queries from entity or keyphrase overlap between document nodes rather than scoring graph traversal itself, and the dedicated GraphRAG-Bench benchmark (ICLR 2026) added separate per-stage metrics for graph construction, retrieval, and generation because generic RAG benchmarks don't isolate which stage of a graph pipeline actually failed.",
+  },
 ];
 
 const RagEvaluationMetricsPost = () => {
@@ -123,7 +127,7 @@ const RagEvaluationMetricsPost = () => {
                     </div>
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      Sep 21, 2026 · Updated Oct 15, 2026
+                      Sep 21, 2026 · Updated Dec 17, 2026
                     </div>
                     <div className="flex items-center">
                       <Clock className="h-4 w-4 mr-1" />
@@ -364,6 +368,44 @@ const RagEvaluationMetricsPost = () => {
               </section>
 
               <section className="mb-6 sm:mb-8">
+                <h2 id="graphrag-eval" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Do RAG evaluation metrics work for GraphRAG?</h2>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  Everything above assumes retrieval returns a flat ranked list of chunks — true for vector RAG, not
+                  for <Link to="/blog/graphrag-vs-vector-rag" className="text-primary hover:underline">GraphRAG</Link>,
+                  which instead traverses a knowledge graph and returns a subgraph or a community summary (an
+                  LLM-written synopsis of a cluster of related graph nodes). Context
+                  precision and context recall, as defined by RAGAS, score a ranked chunk list; they don't have a
+                  defined behavior for a traversed subgraph, so teams evaluating GraphRAG pipelines end up scoring
+                  only the final answer (faithfulness, answer relevancy) and losing visibility into whether the graph
+                  traversal itself found the right entities.
+                </p>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  RAGAS's built-in multi-hop test-set generator is a partial answer, but it addresses a different
+                  problem: it builds evaluation *questions* by finding document nodes connected through entity or
+                  keyphrase overlap, not a metric for scoring how well a system traversed a graph at inference time (
+                  <RefLink href="https://docs.ragas.io/en/stable/howtos/customizations/testgenerator/_testgen-customisation">RAGAS — multi-hop query generation</RefLink>
+                  ). The gap it leaves is why dedicated GraphRAG benchmarks exist: GraphRAG-Bench (ICLR 2026) found
+                  that generic RAG benchmarks like HotpotQA and MultiHopRAG don't isolate where a graph pipeline
+                  actually fails, so it evaluates graph construction, retrieval, and generation as three separate
+                  stages with stage-specific metrics rather than one end-to-end score (
+                  <RefLink href="https://arxiv.org/pdf/2506.05690">GraphRAG-Bench — When to Use Graphs in RAG (arXiv 2506.05690, ICLR 2026)</RefLink>
+                  ). A second 2026 benchmark, WildGraphBench, adds a complication the first didn't test for: on
+                  long, heterogeneous source documents, graph pipelines helped with multi-fact aggregation when
+                  evidence came from a moderate number of sources, but tended to overweight high-level statements at
+                  the cost of fine-grained detail, which hurt summarization-style questions specifically (
+                  <RefLink href="https://arxiv.org/abs/2602.02053">WildGraphBench — Benchmarking GraphRAG with Wild-Source Corpora (arXiv 2602.02053)</RefLink>
+                  ).
+                </p>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  The practical takeaway: for a GraphRAG or multi-hop pipeline, don't assume your RAGAS/TruLens eval
+                  set transfers. Keep faithfulness and answer relevancy at the final-answer layer — they're metric-
+                  agnostic to how context was retrieved — but add a separate check on the retrieval step itself (did
+                  the graph traversal reach the entities actually needed for the question), because none of the
+                  standard RAG frameworks compute that for you yet.
+                </p>
+              </section>
+
+              <section className="mb-6 sm:mb-8">
                 <h2 id="faq" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Frequently Asked Questions</h2>
                 {faqs.map((f) => (
                   <div key={f.q} className="mb-4">
@@ -389,6 +431,9 @@ const RagEvaluationMetricsPost = () => {
                   <li>• <RefLink href="https://lazar-milicevic.com/blog/rag-evaluation-metrics-a-12-point-checklist-2026">RAG Evaluation Metrics: A 12-Point Checklist (2026)</RefLink></li>
                   <li>• <RefLink href="https://arize.com/resources/llm-evaluation">Arize — LLM Evaluation: Methods, Metrics, RAG & Agent Evals Guide</RefLink></li>
                   <li>• <RefLink href="https://thegeocommunity.com/blogs/generative-engine-optimization/arize-phoenix-llm-observability">Arize Phoenix — Open-Source LLM Observability & Eval Guide</RefLink></li>
+                  <li>• <RefLink href="https://docs.ragas.io/en/stable/howtos/customizations/testgenerator/_testgen-customisation">RAGAS — Multi-Hop Query Generation</RefLink></li>
+                  <li>• <RefLink href="https://arxiv.org/pdf/2506.05690">GraphRAG-Bench — When to Use Graphs in RAG (ICLR 2026)</RefLink></li>
+                  <li>• <RefLink href="https://arxiv.org/abs/2602.02053">WildGraphBench — Benchmarking GraphRAG with Wild-Source Corpora</RefLink></li>
                 </ul>
               </section>
             </article>

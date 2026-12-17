@@ -917,7 +917,7 @@ const posts = [
     description:
       'RAG evaluation, explained: retrieval metrics (context precision & recall) vs generation (faithfulness, answer relevancy), the RAG triad, and RAGAS vs TruLens.',
     date: '2026-09-21',
-    dateModified: '2026-10-15',
+    dateModified: '2026-12-17',
     author: 'poorna',
     image: '/og-rag-evaluation-metrics.png',
     faqs: [
@@ -929,6 +929,7 @@ const posts = [
       { q: 'Do I need labeled ground truth to evaluate a RAG pipeline?', a: "Not for the core generation-side metrics. Faithfulness and answer relevancy are reference-free — they only need the question, retrieved context, and generated answer. Context recall is the exception: it requires a ground-truth answer to check whether retrieval pulled back everything necessary, so it's typically added once you have a labeled eval set." },
       { q: 'What is answer correctness, and how is it different from faithfulness?', a: "Faithfulness checks whether the answer is consistent with the retrieved context — internal consistency, not truth. Answer correctness checks the answer against a human-written reference answer, combining a factual F1 score over claims with semantic similarity between the two texts. A response can score high on faithfulness and still be wrong if the retrieved chunk itself was outdated or incorrect; answer correctness is the metric that catches that faithful-but-wrong case, at the cost of needing a labeled gold set." },
       { q: 'Should I use Arize Phoenix instead of RAGAS?', a: 'They solve different problems, not competing ones. RAGAS is an offline metrics library for scoring a pipeline against a fixed eval set during development. Arize Phoenix is a production observability platform: it traces every span (embedding, retrieval, reranking, generation) on OpenTelemetry and runs LLM-as-judge evaluators against live traffic after the fact, so you can localize a bad answer to the exact step that caused it. Most production RAG stacks run both — RAGAS or TruLens in development, Phoenix (or TruLens) watching sampled production traffic for drift.' },
+      { q: 'Do the same RAGAS/TruLens metrics work for evaluating a GraphRAG pipeline?', a: "Not cleanly. Faithfulness and answer relevancy still apply once you have a final answer, but context precision/recall assume a flat list of retrieved chunks — a GraphRAG pipeline instead returns a traversed subgraph or community summary, so those metrics can't score it directly. RAGAS's own multi-hop test-set generator builds queries from entity or keyphrase overlap between document nodes rather than scoring graph traversal itself, and the dedicated GraphRAG-Bench benchmark (ICLR 2026) added separate per-stage metrics for graph construction, retrieval, and generation because generic RAG benchmarks don't isolate which stage of a graph pipeline actually failed." },
     ],
   },
   {
