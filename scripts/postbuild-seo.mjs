@@ -717,9 +717,9 @@ const posts = [
     path: '/blog/anthropic-certifications',
     dateModified: '2026-11-26',
     title: 'Anthropic Certifications (2026): All 5 Claude Exams, Costs, Eligibility, and the Free Claude Academy Courses',
-    seoTitle: 'Anthropic Certifications 2026: Claude Exams & Free Courses',
+    seoTitle: 'Anthropic Certifications 2027: 5 Exams, Cost, Free Courses',
     description:
-      'All 5 Anthropic Claude certifications: cost, format, who can take them, the December 7 exam update, free Claude Academy courses, and a prep checklist.',
+      'Five Claude exams, $99 to $175 each, open only to people at Claude partner companies. What each tests, what is free at Claude Academy, and how to prepare.',
     date: '2026-10-13',
     author: 'poorna',
     image: '/og-anthropic-certifications.png',
