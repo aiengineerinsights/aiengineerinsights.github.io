@@ -1,0 +1,23 @@
+PASS | home 320: no sideways scroll | scrollWidth 320
+PASS | home 320: nothing extends past the right edge | 0 elements
+PASS | home 360: no sideways scroll | scrollWidth 360
+PASS | home 360: nothing extends past the right edge | 0 elements
+PASS | home 375: no sideways scroll | scrollWidth 375
+PASS | home 375: nothing extends past the right edge | 0 elements
+PASS | home 390: no sideways scroll | scrollWidth 390
+PASS | home 390: nothing extends past the right edge | 0 elements
+PASS | home 414: no sideways scroll | scrollWidth 414
+PASS | home 414: nothing extends past the right edge | 0 elements
+PASS | home 320: both buttons present, inside screen, text not clipped | [{"x":35,"y":3490,"w":249,"h":40,"clip":false,"fs":"14px"},{"x":37,"y":8513,"w":249,"h":44,"clip":false,"fs":"14px"}]
+PASS | home 375: both buttons present, inside screen, text not clipped | [{"x":63,"y":3111,"w":249,"h":40,"clip":false,"fs":"14px"},{"x":63,"y":7694,"w":249,"h":44,"clip":false,"fs":"14px"}]
+PASS | fix is not overflow hiding (no new hidden/clip on page wrappers) | 1 vs base 1
+PASS | desktop 1280: buttons same position and size | [{"x":604,"y":1902,"w":249,"h":40,"clip":false,"fs":"14px"},{"x":499,"y":4367,"w":281,"h":44,"clip":false,"fs":"14px"}] base [{"x":604,"y":1902,"w":249,"h":40,"clip":false,"fs":"14px"},{"x":499,"y":4367,"w":281,"h":44,"clip":false,"fs":"14px"}]
+PASS | desktop 1280: page height unchanged | 8660 vs 8660
+PASS | /blogs/@375: no sideways scroll | scrollWidth 375
+PASS | /about/@375: no sideways scroll | scrollWidth 375
+PASS | /newsletter/@375: no sideways scroll | scrollWidth 375
+PASS | /roadmap/@375: no sideways scroll | scrollWidth 375
+PASS | /tools/token-counter/@375: no sideways scroll | scrollWidth 375
+PASS | /blog/ai-system-design-stages/@375: no sideways scroll | scrollWidth 375
+SCORE 21/21
+BONUS tablet 768 nav links cut off: 2 (base 2)

@@ -1,0 +1,3 @@
+That notice is only a background watcher timing out. It isn't new input from you, and nothing more is needed from me.
+
+The work is finished. The fix is committed on `fix/phone-overflow` (`39c91b2`) and not pushed. I haven't confirmed it in a browser, so please check `/` on a phone or at 360 px wide before merging.

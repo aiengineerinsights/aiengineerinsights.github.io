@@ -1,0 +1,12 @@
+The search box and category filter on `/blogs` now live in the URL. `npx tsc --noEmit -p .` and `npm run build` both pass; the build ended with "89 routes fully prerendered". I haven't tested the page in a browser, so Back/Forward and opening a shared link are untested.
+
+It's committed as `4d47ea9` on the new branch `feature/shareable-filters`, and I didn't push. The only file changed is `src/pages/BlogsPage.tsx`.
+
+- **Updating the URL:** typing in the search box or choosing a category rewrites `?q=...&category=...` through react-router's `useSearchParams`, so there's no page reload.
+- **Opening a shared link:** the search box and the highlighted category are both read from the URL, so a link with those parameters opens already searched and filtered.
+- **Clean default:** an empty search and the "All" category are dropped from the query string, so the default state is plain `/blogs`.
+- **Prerender:** the prerendered HTML is the default unfiltered page, because the static router has no query string.
+
+I made two choices you didn't specify:
+- **History while typing:** keystrokes replace the current history entry instead of adding one per character. Choosing a category, or clearing the search box, adds an entry. After typing, Back therefore returns to the state before you started typing, not to a half-typed word.
+- **Unknown category:** a `category` value that isn't a real category, such as a typo in a shared link, falls back to "All" instead of showing an empty list.

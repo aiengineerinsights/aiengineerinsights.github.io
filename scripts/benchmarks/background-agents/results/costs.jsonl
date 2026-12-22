@@ -1,0 +1,6 @@
+{"arm":"plain","task":1,"agent_cost_usd":0.18857529999999997,"turns":7}
+{"arm":"plain","task":2,"agent_cost_usd":0.31142409999999987,"turns":19}
+{"arm":"blueprint","task":1,"agent_cost_usd":0.14001770000000002,"turns":6}
+{"arm":"blueprint","task":2,"agent_cost_usd":0.3645553999999999,"turns":27}
+{"arm":"judge","task":1,"agent_cost_usd":0.1414126,"turns":6}
+{"arm":"judge","task":2,"agent_cost_usd":0.5775801,"turns":1}

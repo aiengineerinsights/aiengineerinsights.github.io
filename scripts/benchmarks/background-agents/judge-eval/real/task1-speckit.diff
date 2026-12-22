@@ -1,0 +1,46 @@
+diff --git a/src/pages/BlogsPage.tsx b/src/pages/BlogsPage.tsx
+index 02e631a..d6510c0 100644
+--- a/src/pages/BlogsPage.tsx
++++ b/src/pages/BlogsPage.tsx
+@@ -1,5 +1,5 @@
+ 
+-import { useState } from "react";
++import { useSearchParams } from "react-router-dom";
+ import { Clock, Search, Filter, TrendingUp, Zap, Database, ArrowRight, X, Brain, Bot, ShieldAlert, Bug, Settings, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { Card } from "@/components/ui/card";
+@@ -10,8 +10,7 @@ import Footer from "@/components/Footer";
+ import { Link } from "@/components/SiteLink";
+ 
+ const BlogsPage = () => {
+-  const [searchTerm, setSearchTerm] = useState("");
+-  const [selectedCategory, setSelectedCategory] = useState("All");
++  const [searchParams, setSearchParams] = useSearchParams();
+ 
+   const blogPosts = [
+     {
+@@ -854,6 +853,24 @@ const BlogsPage = () => {
+ 
+   const categories = ["All", ...Array.from(new Set(blogPosts.map(post => post.category)))];
+ 
++  // Search and category live in the URL (?q=...&category=...) so a filtered list
++  // can be shared and Back/Forward restore it. Defaults are left out of the URL.
++  const searchTerm = searchParams.get("q") ?? "";
++  const requestedCategory = searchParams.get("category") ?? "All";
++  const selectedCategory = categories.includes(requestedCategory) ? requestedCategory : "All";
++
++  const updateParams = (changes: { q?: string; category?: string }, replace: boolean) => {
++    const next = new URLSearchParams(searchParams);
++    const q = changes.q ?? searchTerm;
++    const category = changes.category ?? selectedCategory;
++    if (q) next.set("q", q); else next.delete("q");
++    if (category !== "All") next.set("category", category); else next.delete("category");
++    setSearchParams(next, { replace });
++  };
++  // Typing replaces the history entry so Back is not flooded with one entry per keystroke.
++  const setSearchTerm = (q: string) => updateParams({ q }, true);
++  const setSelectedCategory = (category: string) => updateParams({ category }, false);
++
+   const filteredPosts = blogPosts.filter(post => {
+     const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||

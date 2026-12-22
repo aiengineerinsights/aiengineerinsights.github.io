@@ -1,0 +1,14 @@
+The search box and category filter on `/blogs` now read from and write to the URL. The change is committed on `feature/shareable-filters` and not pushed. `npx tsc --noEmit -p .` passes, and `npm run build` finishes with "89 routes fully prerendered". I didn't open the page in a browser, so none of the behaviours below have been tried by hand.
+
+The build's SEO warnings are all description-length ones on other posts. None are for `/blogs`, and I didn't touch them.
+
+The change is in `src/pages/BlogsPage.tsx`. Search and category now come from `useSearchParams` instead of local state.
+
+- **Typing and choosing:** typing or picking a category updates `?q=…&category=…` with no page reload.
+- **Opening a shared URL:** a URL with those parameters opens already searched and filtered.
+- **Default state:** an empty search and category "All" are removed from the URL, so the default page has a clean `/blogs`.
+- **Unknown category:** a category in the URL that doesn't exist falls back to "All" rather than showing an empty page.
+
+There is one limit on Back and Forward. Typing replaces the current history entry, so each keystroke doesn't add one. Choosing a category and clicking the clear (X) button do add an entry. So Back restores earlier categories and a cleared search, but it won't step back through each partial search string. Adding an entry per keystroke would fill the history, so I left it this way.
+
+I didn't register or log anything in the growth system.

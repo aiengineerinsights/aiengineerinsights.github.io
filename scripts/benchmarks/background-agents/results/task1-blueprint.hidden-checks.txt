@@ -1,0 +1,15 @@
+PASS  1 plain /blogs/ renders posts  [76 post links]
+PASS  2 no hydration error on plain page
+PASS  3 default state has clean URL  [http://127.0.0.1:55137/blogs/]
+PASS  4 typing updates ?q=  [?q=guardrails]
+PASS  5 list is filtered after typing  [4 of 76]
+PASS  6 clearing search removes q  [http://127.0.0.1:55137/blogs/]
+PASS  7 category click updates ?category=  [?category=AI+Agents]
+PASS  8 Back leaves the category URL  [/blogs/]
+PASS  9 Back restores the list on screen  [76 shown, category view had 25]
+PASS  10 deep link fills the search box  [guardrails]
+PASS  11 deep link filters the list  [3 of 76]
+PASS  12 no hydration error on deep link
+PASS  13 category deep link filters the list  [25 of 76]
+PASS  14 unknown category and odd q do not crash  [ok]
+14/14 passed

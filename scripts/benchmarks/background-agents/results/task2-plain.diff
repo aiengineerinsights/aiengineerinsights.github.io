@@ -1,0 +1,39 @@
+diff --git a/src/components/RoadmapSection.tsx b/src/components/RoadmapSection.tsx
+index 1f7c780..923f70e 100644
+--- a/src/components/RoadmapSection.tsx
++++ b/src/components/RoadmapSection.tsx
+@@ -144,7 +144,7 @@ const RoadmapSection = () => {
+             A comprehensive, step-by-step guide to building expertise in AI engineering,
+             from fundamentals to specialized mastery. Download the full roadmap as PDF or join the discussion community.
+           </p>
+-          <div className="mt-6 flex justify-center gap-4">
++          <div className="mt-6 flex flex-wrap justify-center gap-4">
+ {/*             <Button asChild variant="outline">
+               <a href="/downloads/ai-roadmap.pdf" target="_blank" rel="noopener noreferrer">
+                 <FileDown className="mr-2 h-5 w-5" />Download PDF
+diff --git a/src/components/ui/button.tsx b/src/components/ui/button.tsx
+index b42bd90..e333adc 100644
+--- a/src/components/ui/button.tsx
++++ b/src/components/ui/button.tsx
+@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
+ import { cn } from "@/lib/utils"
+ 
+ const buttonVariants = cva(
+-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
++  "inline-flex items-center justify-center gap-2 whitespace-normal text-center sm:whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+   {
+     variants: {
+       variant: {
+@@ -23,9 +23,9 @@ const buttonVariants = cva(
+         glow: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow hover:animate-glow-pulse transition-all duration-300",
+       },
+       size: {
+-        default: "h-10 px-4 py-2",
+-        sm: "h-9 rounded-md px-3",
+-        lg: "h-11 rounded-md px-8",
++        default: "min-h-10 px-4 py-2",
++        sm: "min-h-9 rounded-md px-3",
++        lg: "min-h-11 rounded-md px-8 py-2",
+         icon: "h-10 w-10",
+       },
+     },

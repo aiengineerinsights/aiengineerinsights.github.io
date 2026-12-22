@@ -1,0 +1,13 @@
+diff --git a/src/components/RoadmapSection.tsx b/src/components/RoadmapSection.tsx
+index 1f7c780..3cfe872 100644
+--- a/src/components/RoadmapSection.tsx
++++ b/src/components/RoadmapSection.tsx
+@@ -144,7 +144,7 @@ const RoadmapSection = () => {
+             A comprehensive, step-by-step guide to building expertise in AI engineering,
+             from fundamentals to specialized mastery. Download the full roadmap as PDF or join the discussion community.
+           </p>
+-          <div className="mt-6 flex justify-center gap-4">
++          <div className="mt-6 flex flex-wrap justify-center gap-3 sm:gap-4">
+ {/*             <Button asChild variant="outline">
+               <a href="/downloads/ai-roadmap.pdf" target="_blank" rel="noopener noreferrer">
+                 <FileDown className="mr-2 h-5 w-5" />Download PDF

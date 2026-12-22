@@ -59,6 +59,15 @@ export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
       { q: "How should I walk through an AI system design question in an interview?", askFor: "the role and level I am interviewing for and a sample question I expect" },
     ],
   },
+  "/blog/background-coding-agents": {
+    topic: "background coding agents",
+    questions: [
+      { q: "Should my team build a background coding agent or buy one?", askFor: "my team size, which coding agent my team already uses, how many repeatable tasks come up each week, and which parts of my stack a hosted agent cannot run" },
+      { q: "What checks should run around a coding agent before a person reviews its pull request?", askFor: "my stack, the lint, type and test commands I have today, how long CI takes, and how much of the code has tests" },
+      { q: "How do I write an LLM judge for agent pull requests, and what will it miss?", askFor: "what my agent is asked to do, examples of changes it made that nobody asked for, and whether I can label a few past diffs as good or bad" },
+      { q: "How should my team review agent pull requests without reading every diff?", askFor: "how many pull requests my team merges a week, who reviews today, which changes are high-risk for me, and whether I track reverts" },
+    ],
+  },
   "/blog/mcp-gateway": {
     topic: "MCP gateways",
     questions: [

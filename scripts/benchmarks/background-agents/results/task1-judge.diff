@@ -1,0 +1,66 @@
+diff --git a/src/pages/BlogsPage.tsx b/src/pages/BlogsPage.tsx
+index 02e631a..2abf956 100644
+--- a/src/pages/BlogsPage.tsx
++++ b/src/pages/BlogsPage.tsx
+@@ -1,5 +1,5 @@
+ 
+-import { useState } from "react";
++import { useSearchParams } from "react-router-dom";
+ import { Clock, Search, Filter, TrendingUp, Zap, Database, ArrowRight, X, Brain, Bot, ShieldAlert, Bug, Settings, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { Card } from "@/components/ui/card";
+@@ -10,8 +10,33 @@ import Footer from "@/components/Footer";
+ import { Link } from "@/components/SiteLink";
+ 
+ const BlogsPage = () => {
+-  const [searchTerm, setSearchTerm] = useState("");
+-  const [selectedCategory, setSelectedCategory] = useState("All");
++  // Search and category live in the URL (?q=...&category=...) so they can be shared
++  // and Back/Forward restore them. Defaults ("" and "All") are omitted from the URL.
++  const [searchParams, setSearchParams] = useSearchParams();
++  const searchTerm = searchParams.get("q") ?? "";
++  const categoryParam = searchParams.get("category") ?? "All";
++
++  const updateParams = (changes: { q?: string; category?: string }, replace: boolean) => {
++    setSearchParams(
++      (prev) => {
++        const next = new URLSearchParams(prev);
++        if (changes.q !== undefined) {
++          if (changes.q) next.set("q", changes.q);
++          else next.delete("q");
++        }
++        if (changes.category !== undefined) {
++          if (changes.category && changes.category !== "All") next.set("category", changes.category);
++          else next.delete("category");
++        }
++        return next;
++      },
++      { replace }
++    );
++  };
++  // Typing replaces the history entry (one entry per keystroke would make Back useless);
++  // choosing a category or clearing the search adds an entry.
++  const setSearchTerm = (q: string, replace = true) => updateParams({ q }, replace);
++  const setSelectedCategory = (category: string) => updateParams({ category }, false);
+ 
+   const blogPosts = [
+     {
+@@ -854,6 +879,9 @@ const BlogsPage = () => {
+ 
+   const categories = ["All", ...Array.from(new Set(blogPosts.map(post => post.category)))];
+ 
++  // An unknown category in a shared URL falls back to "All" instead of an empty page.
++  const selectedCategory = categories.includes(categoryParam) ? categoryParam : "All";
++
+   const filteredPosts = blogPosts.filter(post => {
+     const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
+@@ -895,7 +923,7 @@ const BlogsPage = () => {
+                     variant="ghost"
+                     size="sm"
+                     className="absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0"
+-                    onClick={() => setSearchTerm("")}
++                    onClick={() => setSearchTerm("", false)}
+                   >
+                     <X className="h-4 w-4" />
+                   </Button>

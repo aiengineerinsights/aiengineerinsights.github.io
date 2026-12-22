@@ -1,0 +1,10 @@
+The search box and category filter on `/blogs` now live in the URL as `?q=...&category=...`. It's committed on `feature/shareable-filters` (3aa328f) and not pushed. `npx tsc --noEmit -p .` and `npm run build` both pass, and the build ends with "89 routes fully prerendered". I didn't open the page in a browser, so the Back/Forward behaviour and the opened-URL case are untested.
+
+The change is in `src/pages/BlogsPage.tsx`. It reads both values from the query string with `useSearchParams` instead of local state. The default state (empty search, "All") leaves no query parameters, so `/blogs` stays clean.
+
+I made three choices you didn't specify:
+- **Typing replaces the history entry**, so Back doesn't step through every keystroke. Choosing a category adds a new entry, so Back restores the previous category.
+- **An unknown `category` value falls back to "All"**, instead of showing an empty page.
+- **Opening a filtered URL directly can log a console hydration warning.** The static HTML is prerendered with no filters, and React then re-renders on the client. The filtered view still shows correctly, but I haven't measured whether it flashes the unfiltered list first.
+
+I did not log this in the growth log. The only unrelated build output was an existing SEO warning for the `google-a2a` post's description length.

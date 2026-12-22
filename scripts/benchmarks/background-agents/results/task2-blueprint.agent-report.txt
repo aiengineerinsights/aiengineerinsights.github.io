@@ -1,0 +1,13 @@
+I fixed the sideways scroll on the home page and the same problem on `/ai-engineering-roadmap`. The fix is committed on `fix/phone-overflow` (5232d1a) and not pushed. `npx tsc --noEmit -p .` passes. `npm run build` also passes, with 89 routes fully prerendered.
+
+**Cause on the home page:** the roadmap section's two header buttons ("Download PDF" and "Read the full roadmap guide") can't wrap, and their row didn't wrap either. On a phone the row ran wider than the screen, which stretched the whole page. The "Get the Complete Roadmap" card at the bottom of that section also had fixed `p-8` padding, which added to it. Measured with a headless phone browser, the page was 383px wide on a 320px screen.
+
+**What changed:**
+- **`src/components/RoadmapSection.tsx`:** the button row now wraps (`flex-wrap`). The CTA card uses `p-5 sm:p-8`, and its button uses `px-4 sm:px-8`.
+- **`src/pages/RoadmapPage.tsx`:** the three long-label buttons can wrap their text and grow in height below the `sm` breakpoint (`max-sm:` classes). At 320px they were up to 30px too wide.
+
+No overflow-hiding was used. Desktop styles and all text and buttons are unchanged.
+
+**Checking other pages:** I loaded `/`, `/about`, `/blogs`, `/ai-engineering-roadmap`, `/newsletter`, `/projects`, `/resources`, `/authors`, `/tools/token-counter`, `/editorial-policy`, `/privacy` and `/subscribed` at 320, 360, 390 and 430px. I also loaded all 76 blog posts at those widths. After the fix, none has any page-level overflow.
+
+I couldn't run the desktop layout side by side, so that's judged from the classes only. All the new classes apply below the `sm` breakpoint. I also didn't edit the growth log, since this wasn't growth-item work.

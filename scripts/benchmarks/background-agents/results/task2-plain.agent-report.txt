@@ -1,0 +1,12 @@
+I fixed the likely cause and committed it on `fix/phone-overflow` (`e1d9e63`, not pushed). I couldn't confirm it on a phone-width screen. The headless browser download timed out, so I found the cause by reading the code.
+
+**Cause:** every button was set to never wrap its text (`whitespace-nowrap` in `src/components/ui/button.tsx`). On the home page, the roadmap section puts "Download PDF" and "Read the full roadmap guide" side by side in a row that couldn't wrap. Together they are wider than a phone screen, so the page stretched sideways and left the empty strip on the right.
+
+**Fix:**
+- **Buttons:** below 640px they may now wrap onto a second line. From 640px up they behave as before. The fixed button heights became minimum heights, which gives the same size for one-line labels.
+- **Home roadmap row:** `src/components/RoadmapSection.tsx` now lets the two buttons wrap onto separate lines.
+- **Other pages:** the same button change fixes "Read the latest AI engineering articles" on `/ai-engineering-roadmap`, which was too wide for a phone on its own. It also covers the long-label buttons on the other main pages. I read the code for `/blogs`, `/about`, `/newsletter`, `/projects`, `/resources`, `/tools/token-counter` and the roadmap page. Their tables already scroll inside their own box, and I found no other overflow.
+
+No text or button was removed. Desktop is unchanged, because the wrapping only applies below 640px. `npx tsc --noEmit -p .` passes, and `npm run build` finishes with "89 routes fully prerendered".
+
+Please check the home page and `/ai-engineering-roadmap` at 320 and 375px wide before merging. If either still scrolls sideways, tell me which page and I'll look again.

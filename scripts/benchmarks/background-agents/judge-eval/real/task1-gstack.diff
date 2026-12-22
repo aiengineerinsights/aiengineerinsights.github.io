@@ -1,0 +1,50 @@
+diff --git a/src/pages/BlogsPage.tsx b/src/pages/BlogsPage.tsx
+index 02e631a..0475092 100644
+--- a/src/pages/BlogsPage.tsx
++++ b/src/pages/BlogsPage.tsx
+@@ -1,5 +1,6 @@
+ 
+-import { useState } from "react";
++import { useEffect, useState } from "react";
++import { useSearchParams } from "react-router-dom";
+ import { Clock, Search, Filter, TrendingUp, Zap, Database, ArrowRight, X, Brain, Bot, ShieldAlert, Bug, Settings, Briefcase, DollarSign, Network, Award, AlertTriangle, GitCompare, Download, Sparkles, Monitor, Boxes, ShieldCheck, GitFork, Wrench, Fingerprint, ScanSearch, Route, ListChecks, TerminalSquare, Server, Scissors, Layers, Activity, FileText } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { Card } from "@/components/ui/card";
+@@ -10,8 +11,25 @@ import Footer from "@/components/Footer";
+ import { Link } from "@/components/SiteLink";
+ 
+ const BlogsPage = () => {
+-  const [searchTerm, setSearchTerm] = useState("");
+-  const [selectedCategory, setSelectedCategory] = useState("All");
++  const [searchParams, setSearchParams] = useSearchParams();
++  // The prerendered HTML is the unfiltered list. Read the URL only after mount so the
++  // first client render matches it (no hydration mismatch when the URL has parameters).
++  const [mounted, setMounted] = useState(false);
++  useEffect(() => setMounted(true), []);
++  const searchTerm = mounted ? searchParams.get("q") ?? "" : "";
++  const requestedCategory = mounted ? searchParams.get("category") ?? "All" : "All";
++
++  // Update one query parameter; the default value removes it so the default URL stays clean.
++  // Typing replaces the history entry (no entry per keystroke); category changes add one.
++  const updateParam = (key: "q" | "category", value: string, replace: boolean) => {
++    if (value === (key === "q" ? searchTerm : selectedCategory)) return; // no duplicate history entry
++    const next = new URLSearchParams(searchParams);
++    if (value === "" || (key === "category" && value === "All")) next.delete(key);
++    else next.set(key, value);
++    setSearchParams(next, { replace });
++  };
++  const setSearchTerm = (value: string) => updateParam("q", value, true);
++  const setSelectedCategory = (value: string) => updateParam("category", value, false);
+ 
+   const blogPosts = [
+     {
+@@ -854,6 +872,9 @@ const BlogsPage = () => {
+ 
+   const categories = ["All", ...Array.from(new Set(blogPosts.map(post => post.category)))];
+ 
++  // An unknown category in the URL falls back to "All"
++  const selectedCategory = categories.includes(requestedCategory) ? requestedCategory : "All";
++
+   const filteredPosts = blogPosts.filter(post => {
+     const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||

@@ -15,6 +15,17 @@ const BlogsPage = () => {
 
   const blogPosts = [
     {
+      id: 87,
+      title: "Background Coding Agents in 2027: What Is Solved, and What Is Still Yours to Build",
+      excerpt: "Teardown No. 2. GitHub says more than 40% of pull requests now start with an agent, and Uber and Ramp put their own share above 70%. What Stripe, Spotify and Ramp built first, what hosted agents now include, where review became the bottleneck, and my small test of fixed checks and an LLM judge.",
+      readTime: "11 min read",
+      date: "Dec 22, 2026",
+      category: "AI Agents",
+      icon: Bot,
+      gradient: "from-indigo-600 to-violet-800",
+      link: "/blog/background-coding-agents"
+    },
+    {
       id: 86,
       title: "MCP Gateway: How PayPal and Snap Put Thousands of Tools Behind One Endpoint",
       excerpt: "Teardown No. 1. PayPal runs 3,318 tools behind one MCP gateway and Snap over 1,100. How each handles identity, access and tool search, plus a test with 140 tools from open-source servers: 67,038 prompt tokens loaded directly against 3,293 through a search gateway.",

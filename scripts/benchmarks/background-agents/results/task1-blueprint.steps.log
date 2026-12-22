@@ -1,0 +1,8 @@
+agent 1-implement exit 0 secs 69
+local-checks 1 pass
+local-checks ci1 pass
+ci round 1 pass secs 44
+handback-after-ci no
+final-build exit 0
+final-tsc exit 0
+ARM DONE

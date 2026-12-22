@@ -48,6 +48,22 @@ const AUTHORS = {
 
 const pages = [
   {
+    path: '/blog/background-coding-agents',
+    title: "Background Coding Agents in 2027: What Is Solved, and What Is Still Yours to Build",
+    seoTitle: "Background Coding Agents in 2027: What to Buy and Build",
+    description:
+      "Background coding agents at the end of 2026: figures from GitHub, Uber and Ramp, what hosted agents now include, and my test of fixed checks and an LLM judge.",
+    date: '2026-12-22',
+    author: 'poorna',
+    image: '/og-background-coding-agents.png',
+    faqs: [
+      { q: "What is a background coding agent?", a: "A background coding agent is a coding agent that works without a person watching it. Someone sends a task, usually from Slack or a ticket. The agent starts in its own isolated environment with a copy of the code, makes the change, runs checks, and opens a pull request for a person to review. Stripe's Minions, Spotify's Honk, Ramp's Inspect and Shopify's River all work this way. Nobody approves each step, so the environment and the checks have to do that job." },
+      { q: "What share of pull requests involve a coding agent at the end of 2026?", a: "It depends on who is counting and what they count. GitHub's Octoverse report of 28 October 2026 says developers start more than 40% of pull requests with an agent as of September, up from 17% in March, counting only agents it can detect. Uber said in August 2026 that more than 70% of its pull requests are attributed to local or cloud agents. Ramp said in October 2026 that its agent Inspect accounts for 74% of merged pull requests. None of these sources says how many agent runs fail or what a merged pull request costs." },
+      { q: "What are Stripe's blueprints?", a: "A blueprint is a workflow written in code that directs a minion run. It mixes two kinds of step. Agent steps, such as implementing the task or fixing CI failures, let the model decide what to do. Fixed steps, such as running the configured linters or pushing the branch, run ordinary code and do not call a model at all. Stripe says handling predictable decisions in code saves tokens and CI costs at scale." },
+      { q: "Can an AI reviewer replace human code review for agent pull requests?", a: "Partly, and only by policy. Anthropic's Claude Code team runs review agents on its pull requests and lets low-risk changes from trusted authors merge without a human approval once automated review and security checks are green, while riskier changes need one or two people and an agent's approval never counts as a person's. Spotify said in December 2025 that its LLM judge vetoes about a quarter of agent sessions. In my small test, a judge that read only the task and the diff vetoed all 14 diffs with a planted out-of-scope change. It passed both diffs in that set that fail my hidden browser checks, and a third in a live run. An automated reviewer can catch a change nobody asked for. Mine had no tools and was told not to veto what it could not prove, and it did not stop a change that does not work." },
+    ],
+  },
+  {
     path: '/blog/mcp-gateway',
     title: 'MCP Gateway: How PayPal and Snap Put Thousands of Tools Behind One Endpoint',
     seoTitle: 'MCP Gateway Explained: How PayPal and Snap Built Theirs',
