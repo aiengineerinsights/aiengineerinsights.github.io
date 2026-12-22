@@ -1034,6 +1034,7 @@ const posts = [
     description:
       'Does your RAG app need a dedicated vector database? pgvector vs Chroma vs Qdrant vs Weaviate vs Milvus vs Pinecone — open-source vs managed, and how to choose.',
     date: '2026-09-30',
+    dateModified: '2026-12-22',
     author: 'poorna',
     image: '/og-vector-database-for-rag.png',
     faqs: [
@@ -1043,6 +1044,7 @@ const posts = [
       { q: 'Is pgvector good enough for RAG?', a: "Yes, for many production applications. pgvector adds a vector column type, exact nearest-neighbour search by default, and HNSW and IVFFlat indexes for approximate search, and it inherits Postgres transactions, joins, and backups. It is a strong choice up to millions of vectors, particularly if you are already on Postgres. The caveats are that ANN index build time and memory (especially for HNSW) grow with the table, and that scaling beyond one node is a Postgres scaling problem rather than a vector-database feature." },
       { q: 'Chroma vs Pinecone: which should I use for RAG?', a: "They solve different problems. Chroma is open source and local-first: it runs in-process with a persistent client, so it is great for development, prototyping, and small self-hosted apps, and it also offers a server mode and a managed cloud. Pinecone is a fully managed, closed-source service: you never run infrastructure, it scales without you operating anything, and in return you accept a proprietary store and a vendor dependency. Use Chroma to build and iterate; move to Pinecone (or a managed tier of an open-source database) when you want someone else to run production." },
       { q: 'How do I know if my vector database is returning good results?', a: "Measure retrieval directly rather than judging the final answers by eye. Build a small eval set of questions with the chunks that should be retrieved, then compute context precision (how much of what was retrieved is relevant) and context recall (how much of what was relevant was retrieved) for each configuration — index type, top-k, filters, embedding model. The database choice only matters to the extent that retrieval quality you can measure improves." },
+      { q: 'Does pgvector 1.0 change how I should tune HNSW or IVFFlat for RAG?', a: "Yes, for anyone upgrading. pgvector 1.0.0 (released December 8, 2026) turns on iterative HNSW scans by default, so filtered vector queries that previously returned fewer rows than requested now keep scanning until they satisfy the LIMIT — fixing the \"overfiltering\" problem, at the cost of extra latency on heavily filtered queries. IVFFlat's default probes also changed from 1 to sqrt(lists), trading a little latency for materially better out-of-the-box recall. If you benchmarked pgvector before this release, re-run your recall numbers; the defaults you tuned against may no longer be the defaults you're running." },
     ],
   },
   {

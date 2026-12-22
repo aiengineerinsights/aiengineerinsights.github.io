@@ -88,6 +88,10 @@ const faqs = [
     q: "How do I know if my vector database is returning good results?",
     a: "Measure retrieval directly rather than judging the final answers by eye. Build a small eval set of questions with the chunks that should be retrieved, then compute context precision (how much of what was retrieved is relevant) and context recall (how much of what was relevant was retrieved) for each configuration — index type, top-k, filters, embedding model. Our guide to RAG evaluation metrics covers how those scores are computed. The database choice only matters to the extent that retrieval quality you can measure improves.",
   },
+  {
+    q: "Does pgvector 1.0 change how I should tune HNSW or IVFFlat for RAG?",
+    a: "Yes, for anyone upgrading. pgvector 1.0.0 (released December 8, 2026) turns on iterative HNSW scans by default, so filtered vector queries that previously returned fewer rows than requested now keep scanning until they satisfy the LIMIT — fixing the \"overfiltering\" problem, at the cost of extra latency on heavily filtered queries. IVFFlat's default probes also changed from 1 to sqrt(lists), trading a little latency for materially better out-of-the-box recall. If you benchmarked pgvector before this release, re-run your recall numbers; the defaults you tuned against may no longer be the defaults you're running.",
+  },
 ];
 
 const VectorDatabaseForRagPost = () => {
@@ -144,7 +148,7 @@ const VectorDatabaseForRagPost = () => {
                     </div>
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      Sep 30, 2026
+                      Sep 30, 2026 (updated Dec 22, 2026)
                     </div>
                     <div className="flex items-center">
                       <Clock className="h-4 w-4 mr-1" />
@@ -347,6 +351,46 @@ const VectorDatabaseForRagPost = () => {
               </section>
 
               <section className="mb-6 sm:mb-8">
+                <h2 id="pgvector-1-0" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">What changed: pgvector reached 1.0, and Pinecone's pricing moved (December 2026)</h2>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  Two things worth re-checking if you last read this guide before December 2026.{" "}
+                  <strong>pgvector hit its 1.0.0 release on December 8, 2026</strong> — its first major-version tag
+                  since the project started, and a sign the extension itself considers its index behaviour
+                  production-stable (
+                  <RefLink href="https://postgresql.org/about/news/pgvector-080-released-2952">PostgreSQL.org — pgvector release announcements</RefLink>
+                  ; <RefLink href="https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md">pgvector CHANGELOG.md</RefLink>
+                  ). The release changes two defaults that matter for retrieval quality discussed earlier in this
+                  guide: <strong>iterative HNSW scans are now on by default</strong> (previously you had to opt in
+                  with <code>hnsw.iterative_scan</code>), which fixes the "overfiltering" problem where a
+                  selective <code>WHERE</code> clause combined with an ANN index silently returned fewer rows than
+                  requested — AWS's own pgvector 0.8 benchmark measured up to 100x more complete results once
+                  iterative scanning covers a filtered query, at the cost of added latency on heavily filtered
+                  queries (
+                  <RefLink href="https://aws.amazon.com/blogs/database/supercharging-vector-search-performance-and-relevance-with-pgvector-0-8-0-on-amazon-aurora-postgresql">AWS Database Blog — pgvector 0.8.0 on Aurora PostgreSQL</RefLink>
+                  ). Second, <strong>IVFFlat's default <code>probes</code> changed from 1 to <code>sqrt(lists)</code></strong>,
+                  trading a bit of query latency for materially better recall out of the box. The release also
+                  adds asynchronous I/O for index scans and drops support for Postgres 13 and 14, so check which
+                  pgvector version your managed Postgres provider ships before assuming the new defaults apply (
+                  <RefLink href="https://pgxn.org/dist/vector/1.0.0/CHANGELOG.html">PGXN — vector 1.0.0 changelog</RefLink>
+                  ).
+                </p>
+                <p className="text-muted-foreground leading-relaxed mb-4 text-sm sm:text-base">
+                  On the managed side, <strong>Pinecone's serverless pricing page</strong> (last updated November
+                  2026) now lists a <strong>Builder plan at a flat $20/month</strong> between the free Starter tier
+                  and the usage-based Standard plan ($50/month minimum), aimed at solo developers who outgrow
+                  Starter's limits but don't yet need Standard's pay-as-you-go read/write-unit billing. Standard's
+                  published rates are storage at $0.33/GB/month, write units from $4–$4.50 per million, and read
+                  units from $16–$18 per million, varying by cloud and region (
+                  <RefLink href="https://www.pinecone.io/pricing/">Pinecone — Pricing</RefLink>
+                  ; independently checked by <RefLink href="https://databaseradar.com/compare/pinecone-vs-upstash-vector/">DatabaseRadar — Pinecone vs Upstash Vector billing comparison (checked Dec 7, 2026)</RefLink>
+                  ). If you are costing out the "zero-ops, willing to accept a vendor" row in the decision guide
+                  below, use those current rates rather than older Pinecone pricing you may have seen quoted
+                  elsewhere — serverless billing units have changed more than once since Pinecone moved off
+                  pod-based pricing.
+                </p>
+              </section>
+
+              <section className="mb-6 sm:mb-8">
                 <h2 id="choosing" className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">How to choose: a decision guide by stage</h2>
                 <div className="bg-muted/50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
                   <ul className="space-y-2 text-sm sm:text-base">
@@ -419,6 +463,11 @@ const VectorDatabaseForRagPost = () => {
                   <li>• <RefLink href="https://milvus.io/docs">Milvus — Documentation</RefLink></li>
                   <li>• <RefLink href="https://docs.pinecone.io/">Pinecone — Documentation</RefLink></li>
                   <li>• <RefLink href="https://docs.ragas.io/">RAGAS — Documentation (context precision and context recall)</RefLink></li>
+                  <li>• <RefLink href="https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md">pgvector — CHANGELOG.md (1.0.0, Dec 8, 2026)</RefLink></li>
+                  <li>• <RefLink href="https://pgxn.org/dist/vector/1.0.0/CHANGELOG.html">PGXN — vector 1.0.0 release notes</RefLink></li>
+                  <li>• <RefLink href="https://aws.amazon.com/blogs/database/supercharging-vector-search-performance-and-relevance-with-pgvector-0-8-0-on-amazon-aurora-postgresql">AWS Database Blog — pgvector 0.8.0 iterative scan benchmark</RefLink></li>
+                  <li>• <RefLink href="https://www.pinecone.io/pricing/">Pinecone — Pricing (Nov 2026)</RefLink></li>
+                  <li>• <RefLink href="https://databaseradar.com/compare/pinecone-vs-upstash-vector/">DatabaseRadar — Pinecone vs Upstash Vector billing (checked Dec 7, 2026)</RefLink></li>
                 </ul>
               </section>
             </article>
