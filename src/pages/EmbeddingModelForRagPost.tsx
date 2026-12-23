@@ -89,7 +89,7 @@ const EmbeddingModelForRagPost = () => {
               </div>
 
               <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 leading-tight">
-                How to Choose an Embedding Model for RAG (2026 Guide)
+                How to Choose an Embedding Model for RAG (2026)
               </h1>
 
               <p className="text-base sm:text-lg lg:text-xl text-muted-foreground mb-6 sm:mb-8 leading-relaxed">

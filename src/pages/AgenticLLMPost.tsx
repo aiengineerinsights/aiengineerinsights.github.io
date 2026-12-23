@@ -109,7 +109,7 @@ Tools: [{"name": "live_giveaways_by_type", "description": "Retrieve live giveawa
               </div>
 
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 leading-tight">
-                What Is Agentic AI? What Makes LLMs Agentic (2026)
+                What Is Agentic AI? How LLMs Become Agents (2026)
               </h1>
 
               <p className="text-base sm:text-lg lg:text-xl text-muted-foreground mb-6 sm:mb-8 leading-relaxed">

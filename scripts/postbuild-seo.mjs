@@ -1681,7 +1681,10 @@ function writeRoute({ path, title, seoTitle, description, date, dateModified, au
   const url = path === '/' ? `${SITE}/` : `${SITE}${path}/`
   const ogImage = image ? `${SITE}${image}` : OG_IMAGE
   // <title> uses the short seoTitle (~50-60 chars, avoids SERP truncation)
-  // when provided; og/twitter titles keep the fuller headline for social.
+  // when provided. og:title, twitter:title and the schema headline use the
+  // same text: when they carried the longer on-page headline, Google replaced
+  // the title in search results with it (checked 23 Dec 2026). The longer
+  // headline stays as the visible H1.
   const tabTitle = seoTitle || title
   // NOTE: use replacer FUNCTIONS, never a template-string replacement. In
   // String.replace, "$" in the replacement string is a special backreference,
@@ -1697,10 +1700,10 @@ function writeRoute({ path, title, seoTitle, description, date, dateModified, au
   html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(tabTitle)}</title>`)
   put(/(<meta name="description" content=")[^"]*(")/, esc(clampDesc(description)))
   put(/(<link rel="canonical" href=")[^"]*(")/, url)
-  put(/(<meta property="og:title" content=")[^"]*(")/, esc(title))
+  put(/(<meta property="og:title" content=")[^"]*(")/, esc(tabTitle))
   put(/(<meta property="og:description" content=")[^"]*(")/, esc(description))
   put(/(<meta property="og:url" content=")[^"]*(")/, url)
-  put(/(<meta name="twitter:title" content=")[^"]*(")/, esc(title))
+  put(/(<meta name="twitter:title" content=")[^"]*(")/, esc(tabTitle))
   put(/(<meta name="twitter:description" content=")[^"]*(")/, esc(description))
 
   // Thank-you/confirmation routes: keep them out of search indexes.
@@ -1729,7 +1732,7 @@ function writeRoute({ path, title, seoTitle, description, date, dateModified, au
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
-      headline: title,
+      headline: tabTitle,
       description,
       url,
       image: ogImage,
