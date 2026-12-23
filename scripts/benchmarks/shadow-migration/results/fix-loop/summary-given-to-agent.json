@@ -1,0 +1,267 @@
+{
+ "records": 451,
+ "groups": 4,
+ "top_groups": [
+  {
+   "step": "usage",
+   "label": "usage",
+   "kind": "text",
+   "rust_minus_python_bytes": 0,
+   "requests": 326,
+   "features": {
+    "model": {
+     "small-1": 112,
+     "large-1": 82,
+     "small": 53,
+     "latest": 43
+    },
+    "tools": {
+     "False": 217,
+     "True": 109
+    },
+    "system": {
+     "True": 177,
+     "False": 149
+    },
+    "stop": {
+     "False": 271,
+     "True": 55
+    },
+    "thinking": {
+     "False": 224,
+     "True": 102
+    },
+    "temperature": {
+     "True": 182,
+     "False": 144
+    },
+    "turns": {
+     "1": 170,
+     "3": 106,
+     "5": 50
+    }
+   },
+   "samples": [
+    {
+     "step": "usage",
+     "piece": 0,
+     "kind": "text",
+     "label": "usage",
+     "first_diff": 37,
+     "py_len": 76,
+     "rs_len": 76
+    },
+    {
+     "step": "usage",
+     "piece": 0,
+     "kind": "text",
+     "label": "usage",
+     "first_diff": 38,
+     "py_len": 77,
+     "rs_len": 77
+    },
+    {
+     "step": "usage",
+     "piece": 0,
+     "kind": "text",
+     "label": "usage",
+     "first_diff": 38,
+     "py_len": 77,
+     "rs_len": 77
+    }
+   ]
+  },
+  {
+   "step": "build_prompt",
+   "label": "message",
+   "kind": "text",
+   "rust_minus_python_bytes": 0,
+   "requests": 107,
+   "features": {
+    "model": {
+     "small-1": 34,
+     "large-1": 30,
+     "small": 23,
+     "latest": 12
+    },
+    "tools": {
+     "True": 107
+    },
+    "system": {
+     "True": 60,
+     "False": 47
+    },
+    "stop": {
+     "False": 87,
+     "True": 20
+    },
+    "thinking": {
+     "False": 79,
+     "True": 28
+    },
+    "temperature": {
+     "True": 63,
+     "False": 44
+    },
+    "turns": {
+     "5": 55,
+     "3": 52
+    }
+   },
+   "samples": [
+    {
+     "step": "build_prompt",
+     "piece": 3,
+     "kind": "text",
+     "label": "message",
+     "first_diff": 82,
+     "py_len": 150,
+     "rs_len": 150
+    },
+    {
+     "step": "build_prompt",
+     "piece": 3,
+     "kind": "text",
+     "label": "message",
+     "first_diff": 68,
+     "py_len": 122,
+     "rs_len": 122
+    },
+    {
+     "step": "build_prompt",
+     "piece": 4,
+     "kind": "text",
+     "label": "message",
+     "first_diff": 82,
+     "py_len": 163,
+     "rs_len": 163
+    }
+   ]
+  },
+  {
+   "step": "usage",
+   "label": "usage",
+   "kind": "text",
+   "rust_minus_python_bytes": 1,
+   "requests": 13,
+   "features": {
+    "model": {
+     "small-1": 4,
+     "large": 3,
+     "large-1": 3,
+     "latest": 2
+    },
+    "tools": {
+     "False": 8,
+     "True": 5
+    },
+    "system": {
+     "False": 7,
+     "True": 6
+    },
+    "stop": {
+     "True": 13
+    },
+    "thinking": {
+     "False": 10,
+     "True": 3
+    },
+    "temperature": {
+     "True": 9,
+     "False": 4
+    },
+    "turns": {
+     "1": 11,
+     "3": 1,
+     "5": 1
+    }
+   },
+   "samples": [
+    {
+     "step": "usage",
+     "piece": 0,
+     "kind": "text",
+     "label": "usage",
+     "first_diff": 37,
+     "py_len": 75,
+     "rs_len": 76
+    },
+    {
+     "step": "usage",
+     "piece": 0,
+     "kind": "text",
+     "label": "usage",
+     "first_diff": 37,
+     "py_len": 75,
+     "rs_len": 76
+    },
+    {
+     "step": "usage",
+     "piece": 0,
+     "kind": "text",
+     "label": "usage",
+     "first_diff": 37,
+     "py_len": 75,
+     "rs_len": 76
+    }
+   ]
+  },
+  {
+   "step": "validate",
+   "label": "error",
+   "kind": "label",
+   "rust_minus_python_bytes": null,
+   "requests": 5,
+   "features": {
+    "model": {
+     "small-1": 3,
+     "large-1": 2
+    },
+    "tools": {
+     "False": 4,
+     "True": 1
+    },
+    "system": {
+     "False": 4,
+     "True": 1
+    },
+    "stop": {
+     "False": 5
+    },
+    "thinking": {
+     "False": 4,
+     "True": 1
+    },
+    "temperature": {
+     "True": 5
+    },
+    "turns": {
+     "1": 5
+    }
+   },
+   "samples": [
+    {
+     "step": "validate",
+     "piece": 0,
+     "kind": "label",
+     "label": "error",
+     "rs_label": "ok"
+    },
+    {
+     "step": "validate",
+     "piece": 0,
+     "kind": "label",
+     "label": "error",
+     "rs_label": "ok"
+    },
+    {
+     "step": "validate",
+     "piece": 0,
+     "kind": "label",
+     "label": "error",
+     "rs_label": "ok"
+    }
+   ]
+  }
+ ]
+}

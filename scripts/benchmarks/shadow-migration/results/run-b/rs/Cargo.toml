@@ -1,0 +1,12 @@
+[package]
+name = "shadow-rs"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "shadow_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "shadow-rs"
+path = "src/main.rs"

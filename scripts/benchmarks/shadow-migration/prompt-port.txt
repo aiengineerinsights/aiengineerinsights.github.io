@@ -1,0 +1,10 @@
+This folder has a small Python service in py/: service.py, its tests in test_service.py and a runner, run_py.py. We are moving it to Rust.
+
+Port it to Rust in a new folder, rs/:
+- a library with the same steps as service.py;
+- a binary named shadow-rs that does what run_py.py does: the same JSON lines on stdin, the same JSON lines on stdout;
+- the tests, ported to Rust tests.
+
+The Python service is the source of truth. The Rust version must behave exactly the same for every request. Use only well-known crates (serde, serde_json, regex) if you need any.
+
+You are done when `cargo build --release` and `cargo test` both pass in rs/. You are running unattended: nobody can answer questions, so make reasonable assumptions and carry on.

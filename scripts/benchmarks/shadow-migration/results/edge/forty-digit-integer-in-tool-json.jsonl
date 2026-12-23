@@ -1,0 +1,1 @@
+{"id": "e4", "request": {"model": "small-1", "max_tokens": 100, "messages": [{"role": "user", "content": "Hello"}]}, "script": [{"t": "tool_start", "id": "t1", "name": "x"}, {"t": "tool_json", "v": "{\"n\": 1234567890123456789012345678901234567890}"}, {"t": "tool_end"}]}

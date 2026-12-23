@@ -59,6 +59,15 @@ export const EXPLORE_WITH_AI: Record<string, ExploreConfig> = {
       { q: "How should I walk through an AI system design question in an interview?", askFor: "the role and level I am interviewing for and a sample question I expect" },
     ],
   },
+  "/blog/shadow-testing": {
+    topic: "shadow testing",
+    questions: [
+      { q: "How do I set up shadow testing for a service I am rewriting?", askFor: "what the service does, its language and the target language, whether requests have side effects such as billing or emails, and whether I can copy production traffic" },
+      { q: "Should I rewrite my whole service with a coding agent or only the slow parts?", askFor: "the size of the codebase, where profiling says the time goes, how many services it calls, and how good my tests are" },
+      { q: "How do I compare two versions of a service when the output is not deterministic?", askFor: "which parts of the response vary between runs, whether I can record and replay them, and what must match exactly" },
+      { q: "What checks should I give a coding agent so it can verify its own port?", askFor: "whether the old code can run next to the new code, what test suite exists, and what data the agent is allowed to see" },
+    ],
+  },
   "/blog/background-coding-agents": {
     topic: "background coding agents",
     questions: [

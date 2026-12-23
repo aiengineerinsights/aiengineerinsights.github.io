@@ -48,6 +48,23 @@ const AUTHORS = {
 
 const pages = [
   {
+    path: '/blog/shadow-testing',
+    title: "Shadow Testing: How Anthropic Verified a Python-to-Rust Rewrite of Its API",
+    seoTitle: "Shadow Testing: How Anthropic Verified Its Rust Rewrite",
+    description:
+      "How Anthropic used shadow testing to check its Python-to-Rust API rewrite, and my small test, where 3 of 9 planted bugs passed every test.",
+    date: '2026-12-22',
+    author: 'poorna',
+    image: '/og-shadow-testing.png',
+    faqs: [
+      { q: "What is shadow testing?", a: "Shadow testing sends a copy of real requests to a new version of a service while the current version keeps answering users. The new version's responses are not returned to anyone. They are collected and compared with the current version's responses, and the differences show where the new code behaves differently. It is also called shadow deployment, shadowing traffic or traffic shadowing. Teams use it before replacing a service, because real traffic contains combinations of inputs that a test suite does not." },
+      { q: "How is shadow testing different from a canary release?", a: "In a canary release a small share of real users is served by the new version, so a bug in it reaches those users. In shadow testing the new version receives a copy of the traffic and its responses are thrown away after they are compared, so users only ever see the current version. Shadow testing checks that behaviour matches. It cannot tell you how users react to a change, and it needs care with anything that has a side effect, such as billing, because the request is handled twice." },
+      { q: "Why did Anthropic move its Messages API from Python to Rust?", a: "For efficiency. Anthropic says API traffic grew roughly 1,800 times from early 2024 to fall 2026, and that Python added overhead to every step of every request. A first attempt rewrote only the output parser in Rust and called it from Python, which cut CPU use by about 8% to 10% but made each token cross between the two languages three times. After the full move, Anthropic reports about 70% less CPU per request, measured in one region, and a median time to first token about 20% lower for Claude Code requests." },
+      { q: "Can a coding agent port a service to another language without shadow testing?", a: "For a small, self-contained service, almost, in my test. Claude Code with Claude Sonnet 5.5 ported a 282-line Python service to Rust twice, once able to run the Python and once working only from the source. Both ports matched the Python on 2,000 of 2,000 requests I generated, and one of them differed on two of 10 edge cases I wrote by hand. That service had no dependencies, no network calls and no live users. Anthropic's service had all three, and its Rust code passed about 98% of tests while about a quarter of inputs matched on production traffic. The larger and less testable the system, the more the comparison against real traffic matters." },
+      { q: "What is a fingerprint in Anthropic's migration?", a: "A fingerprint is a small record of where the old and new code first differed on a request, without the request's text. Anthropic recorded the step in the service, the piece of the prompt, the byte where the difference began and the length of each version. It found that one bug tends to leave the same fingerprint on every request it affects, so records could be grouped and each group handed to an agent. In my own test that held for two of nine planted bugs. With a coarser grouping that leaves out the byte position, it held for six." },
+    ],
+  },
+  {
     path: '/blog/background-coding-agents',
     title: "Background Coding Agents in 2027: What Is Solved, and What Is Still Yours to Build",
     seoTitle: "Background Coding Agents in 2027: What to Buy and Build",

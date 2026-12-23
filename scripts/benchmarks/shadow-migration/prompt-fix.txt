@@ -1,0 +1,14 @@
+The Rust port in rs/ is being compared with the Python service in py/ on live-like traffic. You cannot see that traffic. For every request where the two versions differed, a record was kept of where the first difference is and how big it is, but not the text. diffs/summary.json groups those records: the step, the piece label, the size difference in bytes, how many requests were affected, which features those requests used, and a few sample records.
+
+For each group, most common first:
+1. Guess the cause from the record and the two codebases.
+2. Write your own request (and scripted reply, if needed) that should trigger it, in a JSON-lines file, and run `./check.sh your-file.jsonl`. It runs your cases through both versions and prints both texts in full. If they match, your guess was wrong: try another.
+3. Once you can reproduce the difference, change the Rust until the two versions match, and add a Rust test that fails on the old code and passes on the new.
+
+Rules:
+- Change only rs/. The Python service is the source of truth, including where its behaviour looks odd.
+- Fix causes. Do not special-case particular inputs.
+- Keep NOTES.md up to date: one line per cause found, with the fix. Read it first if it exists.
+- `cargo test` must pass when you finish.
+
+You are running unattended: nobody can answer questions, so make reasonable assumptions and carry on.

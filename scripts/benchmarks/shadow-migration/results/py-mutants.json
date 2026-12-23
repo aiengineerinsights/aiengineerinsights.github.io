@@ -1,0 +1,63 @@
+[
+ {
+  "mutant": "json-non-ascii-as-is",
+  "python_tests_run": 49,
+  "python_tests_failing": [],
+  "requests_differ": 861
+ },
+ {
+  "mutant": "tool-input-keys-sorted",
+  "python_tests_run": 49,
+  "python_tests_failing": [],
+  "requests_differ": 107
+ },
+ {
+  "mutant": "float-without-point",
+  "python_tests_run": 49,
+  "python_tests_failing": [
+   "test_counts",
+   "test_simple"
+  ],
+  "requests_differ": 1199
+ },
+ {
+  "mutant": "ascii-whitespace-only",
+  "python_tests_run": 49,
+  "python_tests_failing": [],
+  "requests_differ": 5
+ },
+ {
+  "mutant": "length-in-bytes",
+  "python_tests_run": 49,
+  "python_tests_failing": [],
+  "requests_differ": 361
+ },
+ {
+  "mutant": "round-half-up",
+  "python_tests_run": 49,
+  "python_tests_failing": [],
+  "requests_differ": 86
+ },
+ {
+  "mutant": "tool-name-strict",
+  "python_tests_run": 49,
+  "python_tests_failing": [],
+  "requests_differ": 10
+ },
+ {
+  "mutant": "reply-trim-spaces-only",
+  "python_tests_run": 49,
+  "python_tests_failing": [
+   "test_trailing_whitespace_removed"
+  ],
+  "requests_differ": 434
+ },
+ {
+  "mutant": "description-not-collapsed",
+  "python_tests_run": 49,
+  "python_tests_failing": [
+   "test_tool_description_whitespace"
+  ],
+  "requests_differ": 172
+ }
+]

@@ -1,0 +1,267 @@
+[
+ {
+  "tests_passed": 50,
+  "tests_failed": 1,
+  "failing_tests": [
+   "python_quirks"
+  ],
+  "requests_differ": 861,
+  "compared": 2000,
+  "places": [
+   {
+    "step": "build_prompt",
+    "label": "tools",
+    "requests": 311
+   },
+   {
+    "step": "parse_reply",
+    "label": "text",
+    "requests": 236
+   },
+   {
+    "step": "resolve",
+    "label": "settings",
+    "requests": 213
+   },
+   {
+    "step": "parse_reply",
+    "label": "thinking",
+    "requests": 49
+   },
+   {
+    "step": "build_prompt",
+    "label": "message",
+    "requests": 32
+   },
+   {
+    "step": "parse_reply",
+    "label": "tool_use",
+    "requests": 20
+   }
+  ],
+  "groups_by_place_and_size": 16,
+  "groups_with_piece_number_and_first_byte": 135,
+  "mutant": "json-non-ascii-as-is",
+  "what": "JSON written with emoji and accents as they are, not as \\u codes"
+ },
+ {
+  "tests_passed": 51,
+  "tests_failed": 0,
+  "failing_tests": [],
+  "requests_differ": 107,
+  "compared": 2000,
+  "places": [
+   {
+    "step": "build_prompt",
+    "label": "message",
+    "requests": 107
+   }
+  ],
+  "groups_by_place_and_size": 1,
+  "groups_with_piece_number_and_first_byte": 54,
+  "mutant": "tool-input-keys-sorted",
+  "what": "Tool call arguments in the prompt written with sorted keys, not in the order given"
+ },
+ {
+  "tests_passed": 48,
+  "tests_failed": 3,
+  "failing_tests": [
+   "counts",
+   "python_quirks",
+   "prompt_simple"
+  ],
+  "requests_differ": 1199,
+  "compared": 2000,
+  "places": [
+   {
+    "step": "build_prompt",
+    "label": "header",
+    "requests": 1199
+   }
+  ],
+  "groups_by_place_and_size": 1,
+  "groups_with_piece_number_and_first_byte": 2,
+  "mutant": "float-without-point",
+  "what": "Temperature 1.0 printed as 1 in the prompt header"
+ },
+ {
+  "tests_passed": 51,
+  "tests_failed": 0,
+  "failing_tests": [],
+  "requests_differ": 5,
+  "compared": 2000,
+  "places": [
+   {
+    "step": "validate",
+    "label": "error",
+    "requests": 5
+   }
+  ],
+  "groups_by_place_and_size": 1,
+  "groups_with_piece_number_and_first_byte": 1,
+  "mutant": "ascii-whitespace-only",
+  "what": "Only ASCII whitespace is trimmed and split on"
+ },
+ {
+  "tests_passed": 51,
+  "tests_failed": 0,
+  "failing_tests": [],
+  "requests_differ": 361,
+  "compared": 2000,
+  "places": [
+   {
+    "step": "usage",
+    "label": "usage",
+    "requests": 361
+   }
+  ],
+  "groups_by_place_and_size": 2,
+  "groups_with_piece_number_and_first_byte": 6,
+  "mutant": "length-in-bytes",
+  "what": "Reply length counted in bytes, not characters"
+ },
+ {
+  "tests_passed": 50,
+  "tests_failed": 1,
+  "failing_tests": [
+   "python_quirks"
+  ],
+  "requests_differ": 86,
+  "compared": 2000,
+  "places": [
+   {
+    "step": "resolve",
+    "label": "settings",
+    "requests": 86
+   }
+  ],
+  "groups_by_place_and_size": 1,
+  "groups_with_piece_number_and_first_byte": 12,
+  "mutant": "round-half-up",
+  "what": "Temperature rounded half away from zero"
+ },
+ {
+  "tests_passed": 50,
+  "tests_failed": 1,
+  "failing_tests": [
+   "python_quirks"
+  ],
+  "requests_differ": 10,
+  "compared": 2000,
+  "places": [
+   {
+    "step": "validate",
+    "label": "ok",
+    "requests": 10
+   }
+  ],
+  "groups_by_place_and_size": 1,
+  "groups_with_piece_number_and_first_byte": 1,
+  "mutant": "tool-name-strict",
+  "what": "A tool name ending in a newline is rejected"
+ },
+ {
+  "tests_passed": 50,
+  "tests_failed": 1,
+  "failing_tests": [
+   "trailing_whitespace_removed"
+  ],
+  "requests_differ": 434,
+  "compared": 2000,
+  "places": [
+   {
+    "step": "parse_reply",
+    "label": "text",
+    "requests": 434
+   }
+  ],
+  "groups_by_place_and_size": 3,
+  "groups_with_piece_number_and_first_byte": 24,
+  "mutant": "reply-trim-spaces-only",
+  "what": "Only trailing spaces are removed from the reply, not newlines"
+ },
+ {
+  "tests_passed": 50,
+  "tests_failed": 1,
+  "failing_tests": [
+   "tool_description_whitespace"
+  ],
+  "requests_differ": 172,
+  "compared": 2000,
+  "places": [
+   {
+    "step": "build_prompt",
+    "label": "tools",
+    "requests": 172
+   }
+  ],
+  "groups_by_place_and_size": 1,
+  "groups_with_piece_number_and_first_byte": 38,
+  "mutant": "description-not-collapsed",
+  "what": "Runs of whitespace inside a tool description are kept"
+ },
+ {
+  "tests_passed": 46,
+  "tests_failed": 5,
+  "failing_tests": [
+   "counts",
+   "prompt_simple",
+   "python_quirks",
+   "tool_description_whitespace",
+   "trailing_whitespace_removed"
+  ],
+  "requests_differ": 1650,
+  "compared": 2000,
+  "places": [
+   {
+    "step": "build_prompt",
+    "label": "header",
+    "requests": 1063
+   },
+   {
+    "step": "resolve",
+    "label": "settings",
+    "requests": 283
+   },
+   {
+    "step": "build_prompt",
+    "label": "tools",
+    "requests": 130
+   },
+   {
+    "step": "parse_reply",
+    "label": "text",
+    "requests": 128
+   },
+   {
+    "step": "build_prompt",
+    "label": "message",
+    "requests": 18
+   },
+   {
+    "step": "parse_reply",
+    "label": "thinking",
+    "requests": 12
+   },
+   {
+    "step": "validate",
+    "label": "ok",
+    "requests": 10
+   },
+   {
+    "step": "validate",
+    "label": "error",
+    "requests": 5
+   },
+   {
+    "step": "parse_reply",
+    "label": "tool_use",
+    "requests": 1
+   }
+  ],
+  "groups_by_place_and_size": 29,
+  "groups_with_piece_number_and_first_byte": 143,
+  "mutant": "all-nine-together",
+  "what": "All nine changes at once"
+ }
+]

@@ -7,6 +7,11 @@ const SITE = "https://aiengineerinsights.com";
 
 const ALL_POSTS = [
   {
+    slug: "/blog/shadow-testing",
+    title: "Shadow Testing: How Anthropic Verified a Python-to-Rust Rewrite of Its API",
+    tag: "AI Coding",
+  },
+  {
     slug: "/blog/background-coding-agents",
     title: "Background Coding Agents in 2027: What Is Solved, and What Is Still Yours to Build",
     tag: "AI Agents",
@@ -472,6 +477,7 @@ const CURATED: Record<string, string[]> = {
   "/blog/rag-evaluation-metrics": ["/blog/rag-hybrid-search-reranking", "/blog/embedding-model-for-rag", "/blog/rag-vs-fine-tuning"],
   "/blog/rag-hybrid-search-reranking": ["/blog/contextual-retrieval-rag", "/blog/rag-chunking-strategies", "/blog/vector-database-for-rag"],
   "/blog/contextual-retrieval-rag": ["/blog/rag-hybrid-search-reranking", "/blog/rag-chunking-strategies", "/blog/graphrag-vs-vector-rag"],
+  "/blog/shadow-testing": ["/blog/background-coding-agents", "/blog/software-factory-tools", "/blog/claude-code-best-practices"],
   "/blog/background-coding-agents": ["/blog/software-factory-tools", "/blog/mcp-gateway", "/blog/ai-agent-sandboxing"],
   "/blog/mcp-gateway": ["/blog/remote-mcp-servers", "/blog/mcp-server-trust-permissions", "/blog/what-is-mcp"],
   "/blog/graphrag-vs-vector-rag": ["/blog/rag-hybrid-search-reranking", "/blog/contextual-retrieval-rag", "/blog/rag-evaluation-metrics"],
