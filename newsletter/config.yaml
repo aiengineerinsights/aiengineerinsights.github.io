@@ -147,5 +147,12 @@ issues:
     file: issues/2026-12-16.md
     subject: "StrongDM's rule: no human writes or reviews code"
     beehiiv_post_id: 1eab9e01-b668-4009-9d38-4e0325eea999
-    status: scheduled
+    status: sent
     scheduled_for: "2026-12-16 19:00 IST"
+  - number: 5
+    send_date: 2026-12-23
+    file: issues/2026-12-23.md
+    subject: "What a 98% pass rate hid in Anthropic's Rust rewrite"
+    beehiiv_post_id: 3d8b8097-05ae-4c5b-89a7-feb1f9b447b6
+    status: sent
+    scheduled_for: "2026-12-23 19:30 IST"   # published immediately, no test email

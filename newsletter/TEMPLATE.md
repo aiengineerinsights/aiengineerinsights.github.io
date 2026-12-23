@@ -86,6 +86,8 @@ Rule of thumb: the subject names the cold-open fact or the Rewrite, in plain wor
 | 1 | 2026-11-25 (Wed) | "all tests pass" /goal condition | Claude Code cheat sheet (removed commands table) | engineers running Claude Code unattended |
 | 2 | 2026-12-02 (Wed) | "95% accurate" becomes selective automation | The $10,000 Folder (provider spend limits) | engineers about to demo an AI pilot to an operations team |
 | 3 | 2026-12-09 (Wed) | exact-string assertion becomes a property assertion | Token counter (characters per token, format conversions) | engineers whose LLM tests pass on one run and fail on the next |
+| 4 | 2026-12-16 (Wed) | "Review this diff" becomes defects only plus what was not checked | IVFFlat vs HNSW for pgvector (999,000-row benchmark, halfvec index size) | engineers about to install a skill pack for their coding agent |
+| 5 | 2026-12-23 (Wed) | none; story-led issue, the porting prompt is one line inside the steps | Background coding agents in 2027 (GitHub's 40% figure, what no source publishes) | engineers about to let an agent rewrite a service in another language |
 
 ## Design (applied in beehiiv 2026-11-22)
 Saved in beehiiv as the post template "Weekly Brief (banner + Rewrite card + footer)". Start each new issue from it, then replace the body.
