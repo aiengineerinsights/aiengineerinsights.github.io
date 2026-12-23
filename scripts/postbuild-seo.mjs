@@ -53,7 +53,7 @@ const pages = [
     seoTitle: "Shadow Testing: How Anthropic Verified Its Rust Rewrite",
     description:
       "How Anthropic used shadow testing to check its Python-to-Rust API rewrite, and my small test, where 3 of 9 planted bugs passed every test.",
-    date: '2026-12-22',
+    date: '2026-12-23',
     author: 'poorna',
     image: '/og-shadow-testing.png',
     faqs: [

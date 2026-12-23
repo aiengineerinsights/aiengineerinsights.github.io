@@ -13,7 +13,7 @@ export const insights = [
       title: "Shadow Testing: How Anthropic Verified a Python-to-Rust Rewrite of Its API",
       excerpt: "Teardown No. 3. Anthropic's Rust rewrite of its Messages API passed about 98% of tests while about a quarter of inputs matched on production traffic. How it compared the two versions without reading requests and let agents fix the differences, plus my test: two agent ports matched on 2,000 of 2,000 generated requests, and three of nine planted bugs passed every test.",
       readTime: "12 min read",
-      date: "Dec 22, 2026",
+      date: "Dec 23, 2026",
       category: "AI Coding",
       icon: GitCompare,
       gradient: "from-violet-600 to-indigo-800",
