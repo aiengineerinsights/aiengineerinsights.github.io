@@ -401,9 +401,9 @@ const BlogsPage = () => {
     },
     {
       id: 51,
-      title: "Anthropic Certifications (2026): All 5 Claude Exams, Costs, Eligibility, and the Free Claude Academy Courses",
-      excerpt: "Five proctored Claude certifications (Associate, Developer and Architect at Foundations and Professional level), what each tests and costs, who is allowed to sit them, what changes on December 7, which free Claude Academy courses prepare you for which exam, and an exam-prep checklist.",
-      readTime: "11 min read",
+      title: "Anthropic Certifications (2027): All 5 Claude Exams, Costs, Eligibility, and the Free Claude Academy Courses",
+      excerpt: "Five proctored Claude certifications (Associate, Developer and Architect at Foundations and Professional level), what each tests and costs, who is allowed to sit them, what changed on December 7, 2026, which free Claude Academy courses prepare you for which exam, and an exam-prep checklist.",
+      readTime: "18 min read",
       date: "Oct 13, 2026",
       category: "AI Engineering Careers",
       icon: Award,

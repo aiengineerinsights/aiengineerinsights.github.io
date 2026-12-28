@@ -6,11 +6,11 @@
 // and Professional level), and the nomination-only Claude Frontier Academy on top.
 // Targets "anthropic certifications" / "anthropic academy courses" intent.
 const certs = [
-  { x: 40, code: "CCAO-F", name: "Associate", tier: "Foundations", who: "Business users of Claude", note: "No code needed", price: "$99", color: "#38bdf8" },
+  { x: 40, code: "CCAO-F", name: "Associate", tier: "Foundations", who: "Business users of Claude", note: "Prompts, outputs, workflows", price: "$99", color: "#38bdf8" },
   { x: 267, code: "CCDV-F", name: "Developer", tier: "Foundations", who: "Engineers building on the API", note: "Python / TypeScript", price: "$125", color: "#a78bfa" },
   { x: 494, code: "CCDV-P", name: "Developer", tier: "Professional", who: "Running Claude in production", note: "Reliability, evals, cost", price: "$175", color: "#818cf8" },
   { x: 721, code: "CCAR-F", name: "Architect", tier: "Foundations", who: "Builders of agent systems", note: "Agents, MCP, Claude Code", price: "$125", color: "#f472b6" },
-  { x: 948, code: "CCAR-P", name: "Architect", tier: "Professional", who: "Senior solution architects", note: "Full solution lifecycle", price: "$175", color: "#fb923c" },
+  { x: 948, code: "CCAR-P", name: "Architect", tier: "Professional", who: "Architects and tech leads", note: "Full solution lifecycle", price: "$175", color: "#fb923c" },
 ];
 const CARD_W = 212;
 
@@ -20,7 +20,7 @@ const AnthropicCertificationsHeroDiagram = () => {
       <svg
         viewBox="0 0 1200 630"
         role="img"
-        aria-label="Map of Anthropic's Claude certifications in 2026. Bottom layer: the free Claude Academy courses at academy.claude.com, open to anyone, such as Claude 101, AI Fluency, Building with the Claude API, Model Context Protocol, and Claude Code in action; they give completion badges, not certifications. Middle layer: five proctored Claude certification exams delivered by Pearson VUE and open to organizations in the Claude Partner Network: Claude Certified Associate Foundations (CCAO-F) for business users, $99; Claude Certified Developer Foundations (CCDV-F) for engineers building on the API, $125; Claude Certified Developer Professional (CCDV-P) for engineers running Claude in production, $175; Claude Certified Architect Foundations (CCAR-F) for builders of agent systems, $125; and Claude Certified Architect Professional (CCAR-P) for senior solution architects, $175. Each is a 120-minute exam, pass mark 720 of 1000, valid 12 months, up to 4 attempts in 12 months. Top layer: Claude Frontier Academy, nomination only, which awards the Claude Resident Engineer badge followed by a 12-week residency."
+        aria-label="Map of Anthropic's Claude certifications, checked December 2026. Bottom layer: the free Claude Academy courses at academy.claude.com, open to anyone, such as Claude 101, AI Fluency, Building with the Claude API, Model Context Protocol, and Claude Code in action; they give completion badges, not certifications. Middle layer: five proctored Claude certification exams delivered by Pearson VUE and open to organizations in the Claude Partner Network: Claude Certified Associate Foundations (CCAO-F) for business users, $99; Claude Certified Developer Foundations (CCDV-F) for engineers building on the API, $125; Claude Certified Developer Professional (CCDV-P) for engineers running Claude in production, $175; Claude Certified Architect Foundations (CCAR-F) for builders of agent systems, $125; and Claude Certified Architect Professional (CCAR-P) for mid- to senior-level architects and technical leads, $175. Each is a 120-minute exam, pass mark 720 on a 100–1,000 scale, valid 12 months, up to 4 attempts in 12 months. Top layer: Claude Frontier Academy, nomination only, which awards the Claude Resident Engineer badge followed by a 12-week residency."
         fontFamily="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
         className="w-full h-auto block"
       >
@@ -35,7 +35,7 @@ const AnthropicCertificationsHeroDiagram = () => {
         <rect width="1200" height="630" fill="url(#anthCertBg)" />
 
         <text x="600" y="48" textAnchor="middle" fill="#f5f0ff" fontSize="22" fontWeight="800" letterSpacing="1">
-          ANTHROPIC CERTIFICATIONS 2026: THE FULL MAP
+          ANTHROPIC CERTIFICATIONS: THE FULL MAP
         </text>
         <text x="600" y="74" textAnchor="middle" fill="#b9a9d6" fontSize="13">
           free courses for anyone → five proctored Claude exams (partner-gated) → nomination-only Frontier Academy
@@ -68,7 +68,7 @@ const AnthropicCertificationsHeroDiagram = () => {
         ))}
 
         <text x="600" y="446" textAnchor="middle" fill="#b9a9d6" fontSize="12.5">
-          each exam: 120 min · scaled pass 720 / 1000 · valid 12 months · up to 4 attempts per 12 months · OnVUE online or test center
+          each exam: 120 min · pass mark 720 on a 100–1,000 scale · valid 12 months · up to 4 attempts per 12 months · OnVUE online or test center
         </text>
 
         {/* bottom: Academy */}
@@ -84,7 +84,7 @@ const AnthropicCertificationsHeroDiagram = () => {
         <text x="1140" y="500" textAnchor="end" fill="#86efac" fontSize="12" fontWeight="700">completion badge ≠ certification</text>
 
         <text x="600" y="606" textAnchor="middle" fill="#7d6f99" fontSize="12">
-          aiengineerinsights.com · prices from Anthropic's certification FAQ, Nov 2026 · three exams update on Dec 7, 2026
+          aiengineerinsights.com · prices from Anthropic's certification FAQ, Dec 2026 · three exams moved to new guides on Dec 7, 2026
         </text>
       </svg>
     </div>
