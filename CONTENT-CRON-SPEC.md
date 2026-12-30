@@ -116,8 +116,25 @@ has already shipped posts that existed at their URL but were linked nowhere.)
 
 ## 5. Run sequence
 
+**Step 0, before anything else: leave other people's work alone.** Run
+`git status --porcelain`. If it prints anything, those files are someone
+else's unfinished work (the owner's, or another session's). In that case:
+
+- Never run `git stash`, `git reset --hard`, `git checkout -- <path>`,
+  `git clean`, `git add -A`, `git add .` or `git commit -a` in this folder.
+- Do the whole run in a separate worktree, so those files are neither
+  shipped nor lost:
+  `git fetch origin && git worktree add ../aei-content-run origin/main`,
+  then `cd ../aei-content-run && npm ci`. Run every later step there, push with
+  `git push origin HEAD:main`, then `git worktree remove ../aei-content-run`.
+- In the report, list the uncommitted files that were found and left untouched.
+
+If `git status --porcelain` prints nothing, run in this folder as usual.
+Either way, the commit in step 11 stages only the files this run wrote,
+by path.
+
 ```
-1. git pull --rebase origin main
+1. git pull --rebase origin main      (in the worktree: already at origin/main, skip)
 2. Read this spec + CONTENT-AEO-PLAYBOOK.md + TOPICAL-AUTHORITY-PLAN.md
 3. Pick lane by weekday; select topic / refresh target; validate against the gate
 4. Research — 2+ sources per factual claim, collect URLs for References
@@ -128,7 +145,7 @@ has already shipped posts that existed at their URL but were linked nowhere.)
 9. Verify prerender: title, H1, FAQPage schema, og:image, canonical
 10. Pre-publish review   ← HARD GATE: technical + editorial, per docs/PRE-PUBLISH-REVIEW.md;
     fix the findings, then repeat steps 8 and 9
-11. git commit && git push origin main   ← CI deploys, then pings IndexNow
+11. git add <the files this run wrote> && git commit && git push origin main   ← CI deploys, then pings IndexNow
 12. Report (include what the review changed and what could not be verified)
 ```
 

@@ -173,7 +173,7 @@ const BackgroundCodingAgentsPost = () => {
                 </div>
                 <div className="inline-flex items-center space-x-2 rounded-full border border-border px-3 py-1">
                   <Wrench className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-sm font-medium text-muted-foreground">Teardown No. 2</span>
+                  <a href="/teardowns/" className="text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-primary">Teardown No. 2</a>
                 </div>
               </div>
 

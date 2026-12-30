@@ -5,7 +5,7 @@
 // re-renders over the static markup on load; UX unchanged.
 //
 // Also generates llms-full.txt (plain-text of all posts) for LLM ingestion.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'fs'
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync } from 'fs'
 import { join, dirname } from 'path'
 import { createServer } from 'vite'
 
@@ -157,7 +157,7 @@ const pages = [
     title: 'AI Agent Observability: Tracing, Metrics, and Evals Explained',
     seoTitle: 'AI Agent Observability: Tracing, Metrics, Evals (2026)',
     description:
-      'AI agent observability explained: OpenTelemetry GenAI span trees (invoke_agent/chat/execute_tool), Langfuse vs LangSmith vs Arize Phoenix vs MLflow, and trajectory evals vs output-only evals.',
+      'AI agent observability: OpenTelemetry GenAI span trees, Langfuse vs LangSmith vs Arize Phoenix vs MLflow, and trajectory evals vs output-only evals.',
     date: '2026-11-09',
     author: 'poorna',
     image: '/og-ai-agent-observability.png',
@@ -217,6 +217,14 @@ const pages = [
       { q: "How is the cost per call calculated?", a: "Input tokens times the model's input price, plus the expected output tokens times its output price, using each provider's published standard price per million tokens. The monthly figure multiplies that by your calls per day and by 30. Prices were read from the Anthropic, OpenAI and Google pricing pages on 5 December 2026." },
       { q: "Is my text uploaded anywhere?", a: "No. Counting and format conversion run in your browser. Nothing you paste is sent to a server." },
     ],
+  },
+  {
+    path: '/teardowns',
+    dateModified: '2026-12-30',
+    title: 'AI Engineering Teardowns | AI Engineer Insights',
+    seoTitle: 'AI Engineering Teardowns: MCP Gateways, Agents, Rewrites',
+    description:
+      'Teardowns of AI systems that PayPal, Snap, Anthropic, Stripe and others have described in public, each with a small test of my own and its numbers.',
   },
   {
     path: '/authors',
@@ -636,7 +644,7 @@ const posts = [
     title: "AI Agent Sandboxing Explained: Process Sandboxes vs Containers vs gVisor vs microVMs (2026)",
     seoTitle: "AI Agent Sandboxing: gVisor vs microVMs (2026)",
     description:
-      "How AI agent sandboxing works: process sandboxes vs containers vs gVisor vs Firecracker microVMs, how Docker Sandboxes/E2B/Modal/K8s Agent Sandbox differ, and why sandboxing alone isn't enough.",
+      "How AI agent sandboxing works: process sandboxes, containers, gVisor and Firecracker microVMs compared, and why sandboxing alone isn't enough.",
     date: '2026-10-23',
     author: 'poorna',
     image: '/og-ai-agent-sandboxing.png',
@@ -929,7 +937,7 @@ const posts = [
     title: 'Retrieval-Augmented Generation (RAG): The Complete Guide for AI Engineers',
     seoTitle: 'RAG (Retrieval-Augmented Generation): Complete Guide',
     description:
-      'RAG pairs an LLM with a retrieval system so it answers from your documents, not just memory. How it works, Naive vs Advanced vs Modular RAG, the full stack, and when to use it over fine-tuning.',
+      'RAG pairs an LLM with retrieval so it answers from your documents. How it works, Naive vs Advanced vs Modular RAG, and when to use it over fine-tuning.',
     date: '2026-10-28',
     dateModified: '2026-12-01',
     author: 'poorna',
@@ -1123,7 +1131,7 @@ const posts = [
     title: 'Hybrid Search for RAG: BM25 + Vectors with Reciprocal Rank Fusion (and When to Add a Reranker)',
     seoTitle: 'Hybrid Search for RAG: BM25 + RRF + Reranking',
     description:
-      'How BM25 lexical search and dense vector search are fused with Reciprocal Rank Fusion (RRF), when a cross-encoder reranker is worth the added latency, and when hybrid search is not worth the complexity.',
+      'How BM25 and dense vector search are fused with Reciprocal Rank Fusion, when a reranker is worth the latency, and when hybrid search is not worth it.',
     date: '2026-12-07',
     author: 'poorna',
     image: '/og-rag-hybrid-search-reranking.png',
@@ -1141,7 +1149,7 @@ const posts = [
     title: 'Contextual Retrieval for RAG: How Prepending Context to Chunks Cuts Retrieval Failures',
     seoTitle: 'Contextual Retrieval for RAG Explained (2026)',
     description:
-      "Anthropic's Contextual Retrieval prepends an LLM-written context to each chunk before embedding and BM25-indexing it. How it works, Anthropic's reported failure-rate numbers, and what independent testing found.",
+      "Anthropic's Contextual Retrieval adds LLM-written context to each chunk before indexing. How it works, Anthropic's numbers, and what independent tests found.",
     date: '2026-12-14',
     author: 'poorna',
     image: '/og-contextual-retrieval-rag.png',
@@ -1159,7 +1167,7 @@ const posts = [
     title: 'Remote MCP Servers Explained: OAuth, Hosting, and When to Skip Local stdio (2026)',
     seoTitle: 'Remote MCP Servers: OAuth, Hosting & Local vs Remote',
     description:
-      "A remote MCP server runs over the network via Streamable HTTP and authenticates with OAuth 2.1, unlike a local stdio server that just reads credentials from the environment. How remote MCP auth works, and when to build one.",
+      "A remote MCP server runs over Streamable HTTP and authenticates with OAuth 2.1. How remote MCP auth works, and when to build one instead of a stdio server.",
     date: '2026-11-25',
     author: 'poorna',
     image: '/og-remote-mcp-servers.png',
@@ -1299,7 +1307,7 @@ const posts = [
     title: 'How to Install Hermes Agent (macOS, Windows, Linux, pip, Docker)',
     seoTitle: 'How to Install Hermes Agent (Mac, Windows, Linux)',
     description:
-      'Install Hermes Agent on macOS, Windows (PowerShell/WSL2), Linux, pip, and Docker. First-run model setup, exact commands, system requirements, platform support, and fixes for common install errors.',
+      'Install Hermes Agent on macOS, Windows (PowerShell or WSL2), Linux, pip and Docker: exact commands, first-run model setup, and fixes for install errors.',
     date: '2026-11-12',
     author: 'poorna',
     image: '/og-how-to-install-hermes-agent.png',
@@ -1560,7 +1568,7 @@ const posts = [
     title: 'What Is the A2A Protocol? Agent2Agent for Peer AI Agents, Explained',
     seoTitle: 'What Is the A2A Protocol? Agent2Agent Explained',
     description:
-      'What the A2A (Agent2Agent) protocol is: an open standard from Google for agent-to-agent communication, so AI agents collaborate as peers without exposing internals.',
+      'What the A2A (Agent2Agent) protocol is: an open standard from Google that lets AI agents collaborate as peers without exposing their internals.',
     date: '2025-07-30',
     dateModified: '2026-12-01',
     author: 'vishnu',
@@ -1872,6 +1880,17 @@ ${feedItems
   writeFileSync(join(dist, 'rss.xml'), rss)
   writeFileSync(join(dist, 'feed.xml'), rss)
   console.log(`SEO: wrote dist/rss.xml and dist/feed.xml (${feedItems.length} posts)`)
+  // Outside sites link to the roadmap PDF at an old address that carries a
+  // build hash. Rebuild that address from the current PDF on every build, so
+  // those links keep working and always serve the latest file.
+  const roadmapPdf = join(dist, 'downloads', 'ai-roadmap.pdf')
+  if (existsSync(roadmapPdf)) {
+    mkdirSync(join(dist, 'assets'), { recursive: true })
+    copyFileSync(roadmapPdf, join(dist, 'assets', 'ai-roadmap.CDNwK45O.pdf'))
+    console.log('SEO: roadmap PDF copied to its old linked address')
+  } else {
+    console.warn('SEO warn: dist/downloads/ai-roadmap.pdf is missing; the old roadmap links will break')
+  }
   console.log(`SEO: ${pages.length + posts.length} routes fully prerendered`)
 } finally {
   await vite.close()

@@ -1,84 +1,77 @@
 # The AI Engineer's Brief: weekly template
 
-Purpose: every issue has the same shape, so a reader knows what they get, can skim it in five minutes, and has a reason to forward it. Match the public promise on /newsletter: Build, Read, Career, The Take.
+Purpose: one story a week for someone building an AI product, told from the site's own tests, ending in steps the reader can use at their size. Story-led since issue 5 (owner's direction of 8 Dec 2026). The earlier fixed sections (Build: The Rewrite, Read, Career, The Take) are retired; issues 1 to 4 used them.
 
-Send slot: Thursday 7:00 PM IST (8:30 AM US Eastern). Body length: 450 to 650 words, counting prose and code.
+Send slot: Wednesday evening India time, about 7:00 PM IST (8:30 AM US Eastern). Body length: 800 to 1,300 words.
 
 ## Global rules
 - Every factual claim comes from a post on the site or a source linked in that post. If a number is someone else's, name them and say it is their figure.
-- No invented statistics, quotes, testimonials, subscriber counts, rewards or giveaways. Personal lines about Poorna are marked `[POORNA: ...]` until he supplies them.
+- No invented statistics, quotes, testimonials, subscriber counts, rewards or giveaways, and no invented lines about the author, however small. Personal lines are marked `[POORNA: ...]` until the author supplies them.
 - Plain, direct writing. Short sentences. No hype words, no opener about the pace of AI, no emoji, few em dashes.
 - Do not link the text "CLAUDE.md".
-- Every link to the site carries `?utm_source=newsletter&utm_medium=email&utm_campaign=brief-YYYY-MM-DD`. The two /downloads/ links never carry UTM. Booking link is the Topmate page, with UTM.
+- Every link to the site carries `?utm_source=newsletter&utm_medium=email&utm_campaign=brief-YYYY-MM-DD`. Links under /downloads/ never carry UTM. Booking link is the Topmate page, with UTM.
 - Reader value test: could someone get something useful from this email without clicking any link? If not, rewrite.
 
-## Fixed order
+## Topic test (before any draft)
+A topic leads an issue only if all four hold. Propose it to the owner in two lines first.
+1. The author's own test is in it: a measured number from a published post.
+2. A named actor the reader knows (a company, a tool, a team).
+3. It is a build decision for someone making an AI product. A refreshed page is not a topic; it gets one line under "Also this week".
+4. It did not lead an earlier issue. Search `newsletter/issues/` for its key nouns.
 
-### 0. Cold open (60 to 90 words)
-- One fact, tension or mistake the reader probably did not know. First sentence stands alone and is specific.
-- Then one or two sentences on why it matters.
-- Optional `[POORNA: ...]` personal line, only if true.
-- Issue 1 only: one line saying the shape is the same every week. After that, drop it.
+## Order
+
+### 1. Opening (80 to 150 words)
+- `Hi,` then one specific, checkable fact alone in its own paragraph.
+- Then how the author came to test it, with the first number.
+- The link to the full post follows straight away, worded as what the reader gets.
 - Do not open with housekeeping ("this week we published...").
 
-### 1. Build: The Rewrite (signature element, 120 to 170 words)
-Rules:
-- Format is always: **Before** (one line people really write), **After** (one line, copy-paste ready), **Why it works** (one sentence naming the parts).
-- Before and After sit in code blocks. After must work with only a find-and-replace of the reader's own names.
-- The Rewrite must come from a published post. Do not invent a "common mistake".
-- Optional one-line gotcha with a number or a default (e.g. "defaults to unlimited").
-- End with the forward ask (see below), then one link to the full post.
-- Reader replies may become future Rewrites. Credit only with permission.
+### 2. The story (two to four sections, 350 to 700 words)
+- Plain headings that say what happened.
+- What the named company did, what the author's own run showed, and the result that went against expectation.
+- Other people's numbers are named as theirs. A short code or config snippet is welcome if it is usable as is.
 
-### 2. Read (60 to 100 words)
-- ONE pick, ours or external. Say why in one sentence, then an honest verdict in one sentence. If it is our own page, say so.
-- Lead with the single most useful detail from it, not a description of the page.
-- Downloads (cheat sheet PDF, starter kit) go here while they are live, as plain direct links.
+### 3. What I would do at your size (150 to 300 words)
+- Three to five numbered steps for this week. Each stands without a click.
+- A related post may be linked from the step it supports.
 
-### 3. Career (80 to 120 words)
-- One note on getting or growing the job: an interview habit, a role, a data point.
-- Must contain one specific thing the reader can rehearse or check.
-- The Topmate line sits here: one sentence, only when the note is about interviews or career prep. Skip it on weeks where it does not fit.
+### 4. Also this week (optional, up to three lines)
+- Other new posts, a refreshed page, or a GitHub repository already named in a post. Downloads go here as plain direct links.
 
-### 4. The Take (100 to 140 words)
-- An opinion with a stated order, rule or test, not a summary. State the position in the heading.
-- Give the reason, say whose it is, and add one honest caveat if a number is used.
-- A short code or config snippet is welcome if it is usable as is.
-- One link to the full argument.
+### 5. Forward ask (one sentence)
+- Names a specific kind of engineer. Change the persona each week. One ask per issue, no rewards.
 
-### 5. Next issue (30 to 50 words)
-- Always starts with the next send date.
+### 6. Next issue (30 to 50 words)
+- Starts with the next send date.
 - One line on what is planned. Use the word "planned" for anything not published. Never promise a date for a page.
-- One reply prompt tied to the next Rewrite (e.g. "Hit reply with the mistake your agent keeps repeating"). Keep "I read every reply" only if it is true.
-- Sign-off: `Poorna Prudhvi`, then the site link with UTM.
+- One reply prompt.
 
-## Recurring signature elements (do not drop these)
-1. **The Rewrite.** Before / After / Why. Same name, same format, every issue. It is the part people screenshot and forward.
-2. **Cold open fact.** First line is a specific, checkable fact.
-3. **The forward ask.** One plain sentence placed directly after The Rewrite, naming a specific kind of engineer ("Know an engineer who lets Claude Code run unattended? Forward them this section."). Change the persona each week. One ask per issue, no rewards.
-4. **Next issue line.** Date, planned content, reply prompt. This is what creates the anticipation.
-5. **Fixed section labels.** Build, Read, Career, The Take, Next issue. Do not rename them.
+### 7. Sign-off and P.S.
+- `Poorna Prudhvi`.
+- P.S.: one sentence with the booking link, tied to the issue's topic.
 
 ## Subject line
-Rule of thumb: the subject names the cold-open fact or the Rewrite, in plain words, so a reader who opens it gets exactly what the subject promised in the first paragraph.
-- Write 8 to 10 candidates across different angles (surprising fact, consequence, how-to, contrarian take), then pick one. Do not settle on the first.
-- Under 55 characters, and put the key words in the first 35, because mobile cuts off after that. Count characters; do not guess.
-- Include one thing the reader can recognise (a command, a tool, a phrase they have typed). A subject with no recognisable noun is vague.
-- Match the subject to the first line of the email. If the cold open is about /goal, the subject is about /goal, not the Take.
-- Keep the claim exactly as strong as the post. If the post says "could", the subject says "could". No "never", "always" or "will" unless the post says so, and note that behaviour may depend on the Claude Code version.
-- Avoid: hype words, ALL CAPS, emoji, fake urgency, "this week in AI", "issue N" as the whole subject, and a leading quotation mark unless the quoted phrase is the hook (quotes give no inbox penalty that we have evidence for, but they cost a character pair and nested quotes get messy).
-- Preview text must add information the subject lacks (what you get to paste, what else is inside). Never repeat the subject. Front-load the first 90 characters.
-- Log the chosen subject in the issue log. After a few issues, compare open rates in beehiiv by angle and update this rule from the data, not from taste.
+A subject needs an actor and a tension. A number on its own is not a subject.
+- Weak: `140 MCP tools cost 67,038 tokens before any work`. Chosen for issue 6: `PayPal has 3,318 MCP tools. The model sees two.`
+- Write 8 to 10 candidates across different angles (named actor plus tension, consequence, how-to, contrarian take), then pick one. Do not settle on the first.
+- Under 55 characters, and put the key words in the first 35, because mobile cuts off after that. Count characters with a script; do not guess.
+- The first line of the email delivers what the subject promises. If the subject changes, the opening and the preview text change with it.
+- Keep the claim exactly as strong as the post. If the post says "could", the subject says "could". No "never", "always" or "will" unless the post says so.
+- Avoid: hype words, ALL CAPS, emoji, fake urgency, "this week in AI", "issue N" as the whole subject.
+- Preview text must add information the subject lacks. Never repeat the subject. Front-load the first 90 characters.
+- Log the chosen subject in the issue log. From issue 8 on, compare open and click rates in beehiiv by angle and update this rule from the data, not from taste.
 
 ## Before-send checklist (every issue)
+- [ ] Topic passed the four-part test and the owner agreed to it.
 - [ ] Every claim traceable to a post or a linked source; list them in the working notes.
 - [ ] No `[POORNA: ...]` placeholder left.
-- [ ] Word count 450 to 650.
-- [ ] Links clicked in preview; UTM campaign matches the send date; /downloads/ links have no UTM.
+- [ ] Word count 800 to 1,300.
+- [ ] Every link and anchor returns a live page; UTM campaign matches the send date; /downloads/ links have no UTM.
 - [ ] "CLAUDE.md" not linked.
 - [ ] Any page named as "planned" is still unpublished at send time; if live, link it with UTM.
 - [ ] Next issue date correct.
-- [ ] Scheduled for Thursday 7:00 PM IST.
+- [ ] In beehiiv: audience is all subscribers, subject and preview match this file, the web address is made from this issue's title.
 
 ## Issue log (add one line per issue)
 | Issue | Send date | Rewrite topic | Read pick | Forward persona |
@@ -95,7 +88,7 @@ Saved in beehiiv as the post template "Weekly Brief (banner + Rewrite card + foo
 - Header banner: `assets/brief-header-banner.png` (2400x600, also in the beehiiv media library), first block in the body.
 - Canvas `#EEF1F8`, post `#FFFFFF`, post border 1px `#D5DBEB`, corner radius 10.
 - Links: `#2563EB`, underlined, not italic.
-- The Rewrite: a section block, background `#F3F5FD`, 4px left border `#3B82F6`, padding 20, radius 10. It wraps the intro line, Before, After and "Why it works".
+- The Rewrite card (a section block, background `#F3F5FD`, 4px left border `#3B82F6`) is still in the saved template from issues 1 to 4. Story-led issues do not use it: replace everything between the banner and the footer.
 - Footer: a section block, background `#F3F5FD`, padding 18, with the "written by Poorna Prudhvi" line, the forward ask and the booking link (utm_campaign=brief-footer).
 - Profile picture: `assets/avatar-neural-orb.png`.
 - After pasting text, remove any auto-link beehiiv adds to the text "CLAUDE.md".

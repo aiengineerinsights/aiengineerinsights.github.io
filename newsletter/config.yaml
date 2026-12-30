@@ -21,29 +21,31 @@ author:
 
 schedule:
   cadence: weekly
-  day: Thursday
+  day: Wednesday               # all six issues so far went out on a Wednesday
   time_ist: "19:00"               # 8:30 AM US Eastern
   rationale: "US morning and India evening in one send."
   exceptions:
     - date: 2026-11-25            # Wednesday; Thursday 26 Nov is US Thanksgiving
       note: "Issue 1 sent a day early."
-  draft_day: Wednesday            # draft and link check the day before
+  draft_day: Tuesday              # draft and link check the day before
   covers: "Posts published since the previous issue."
 
 content:
-  length_words: [450, 650]
-  read_time_minutes: 5
-  sections:                       # fixed order; rules for each are in TEMPLATE.md
-    - cold_open
-    - "Build: The Rewrite"
-    - Read
-    - Career
-    - The Take
+  length_words: [800, 1300]
+  format: story-led               # since issue 5; rules in TEMPLATE.md
+  sections:
+    - opening
+    - story
+    - "What I would do at your size"
+    - "Also this week (optional)"
+    - forward ask
     - Next issue
+    - "sign-off and P.S."
   signature_elements:
-    - "The Rewrite (Before / After / Why it works)"
-    - "Cold open fact"
-    - "Forward ask after The Rewrite, one per issue, persona changes weekly"
+    - "Opening fact with a named actor"
+    - "The author's own test and its numbers"
+    - "Numbered steps the reader can use at their size"
+    - "Forward ask, one per issue, persona changes weekly"
     - "Next issue line: date, planned content, reply prompt"
   sourcing: "Every claim comes from a published post or a source linked in it. Claims stay exactly as strong as the post."
   never:

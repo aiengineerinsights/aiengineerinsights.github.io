@@ -62,6 +62,7 @@ const Resources = lazyWithReload(() => import("./pages/Resources"));
 const Projects = lazyWithReload(() => import("./pages/Projects"));
 const TokenCounterPage = lazyWithReload(() => import("./pages/TokenCounterPage"));
 const Authors = lazyWithReload(() => import("./pages/Authors"));
+const TeardownsPage = lazyWithReload(() => import("./pages/TeardownsPage"));
 const PrivacyPolicy = lazyWithReload(() => import("./pages/PrivacyPolicy"));
 const AboutPage = lazyWithReload(() => import("./pages/AboutPage"));
 const EditorialPolicyPage = lazyWithReload(() => import("./pages/EditorialPolicyPage"));
@@ -114,6 +115,7 @@ const AppRoutes = () => (
       <Route path="/projects" element={<Projects />} />
       <Route path="/tools/token-counter" element={<TokenCounterPage />} />
       <Route path="/authors" element={<Authors />} />
+      <Route path="/teardowns" element={<TeardownsPage />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/editorial-policy" element={<EditorialPolicyPage />} />
