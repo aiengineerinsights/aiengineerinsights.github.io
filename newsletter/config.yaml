@@ -156,3 +156,10 @@ issues:
     beehiiv_post_id: 3d8b8097-05ae-4c5b-89a7-feb1f9b447b6
     status: sent
     scheduled_for: "2026-12-23 19:30 IST"   # published immediately, no test email
+  - number: 6
+    send_date: 2026-12-30
+    file: issues/2026-12-30.md
+    subject: "PayPal has 3,318 MCP tools. The model sees two."
+    beehiiv_post_id: bdfbbcc9-595f-46ea-a40f-63683b4ad235
+    status: sent
+    scheduled_for: "2026-12-30 19:30 IST"   # published immediately, no test email

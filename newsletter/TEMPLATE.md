@@ -88,6 +88,7 @@ Rule of thumb: the subject names the cold-open fact or the Rewrite, in plain wor
 | 3 | 2026-12-09 (Wed) | exact-string assertion becomes a property assertion | Token counter (characters per token, format conversions) | engineers whose LLM tests pass on one run and fail on the next |
 | 4 | 2026-12-16 (Wed) | "Review this diff" becomes defects only plus what was not checked | IVFFlat vs HNSW for pgvector (999,000-row benchmark, halfvec index size) | engineers about to install a skill pack for their coding agent |
 | 5 | 2026-12-23 (Wed) | none; story-led issue, the porting prompt is one line inside the steps | Background coding agents in 2027 (GitHub's 40% figure, what no source publishes) | engineers about to let an agent rewrite a service in another language |
+| 6 | 2026-12-30 (Wed) | none; story-led issue, a four-step "at your size" list in place of the Rewrite | MCP Gateway teardown (PayPal's 3,318 tools behind two search tools, 67,038 tokens for 140 tools, Snap's person-and-agent check) | engineers whose agent has more than ten MCP servers connected |
 
 ## Design (applied in beehiiv 2026-11-22)
 Saved in beehiiv as the post template "Weekly Brief (banner + Rewrite card + footer)". Start each new issue from it, then replace the body.
