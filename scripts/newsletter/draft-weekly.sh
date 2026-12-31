@@ -31,7 +31,7 @@ notify() {
 }
 
 if [ "${1:-}" = "--check" ]; then
-  out=$("$CLAUDE" -p "Reply with the single word: ready" 2>&1 | tail -1)
+  out=$("$CLAUDE" -p "Reply with the single word: ready" --tools "" --strict-mcp-config --setting-sources project 2>&1 | tail -1)
   echo "$out"
   [ "$out" = "ready" ]
   exit $?
@@ -65,7 +65,18 @@ BEFORE=$(git status --porcelain)
 TMP=$(mktemp "$LOG_DIR/draft.XXXXXX")
 
 echo "$(date) starting draft for $SEND_DATE" >> "$LOG"
-"$CLAUDE" -p "$PROMPT" --allowedTools "Skill" "Read" "Grep" "Glob" > "$TMP" 2>> "$LOG"
+# --tools limits what exists for the agent (not only what is pre-approved):
+# four read-only tools, no shell, no write, no web. No MCP servers and no
+# user-level settings are loaded, so allow rules set elsewhere do not apply.
+# The deny rules keep Read away from credentials and other private files.
+DENY='{"permissions":{"deny":["Read(~/.ssh/**)","Read(~/.aws/**)","Read(~/.gnupg/**)","Read(~/.config/**)","Read(~/.composio/**)","Read(~/.claude/**)","Read(~/.claude.json)","Read(~/.netrc)","Read(~/.npmrc)","Read(~/.gitconfig)","Read(~/.zsh_history)","Read(~/Library/**)","Read(~/.*env*)","Read(**/.env)","Read(**/.env.*)"]}}'
+"$CLAUDE" -p "$PROMPT" \
+  --tools "Skill,Read,Grep,Glob" \
+  --allowedTools "Skill" "Read" "Grep" "Glob" \
+  --strict-mcp-config \
+  --setting-sources project \
+  --settings "$DENY" \
+  > "$TMP" 2>> "$LOG"
 code=$?
 
 # The agent had no write tools; if the working tree changed anyway, stop.
